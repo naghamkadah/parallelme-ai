@@ -436,42 +436,153 @@ function getFieldData(name) {
   };
 }
 
-function buildPersonalizedNote(fieldName, data) {
-  const notes = [];
+function inferTraits(name, data) {
+  if (data && data.traits) return data.traits;
+  const text = `${name} ${data.curriculum || ""} ${data.careers || ""}`.toLowerCase();
+  const has = (...words) => words.some((w) => text.includes(w));
+  return {
+    people: has("אנשים", "פסיכולוג", "טיפול", "חינוך", "ניהול", "רפואה", "ייעוץ", "people", "ناس"),
+    numbers: has("מספר", "חשבונ", "נתונים", "כלכלה", "סטטיסטיקה", "פיננס", "data", "أرقام"),
+    tech: has("מחשב", "תכנות", "טכנולוג", "הנדסה", "אלגוריתמ", "ai", "מערכות מידע", "تكنولوجيا"),
+    practical: has("מעשי", "פרויקט", "תרגול", "פיתוח", "התמחות", "קליני"),
+    theoretical: has("תיאור", "מחקר", "קריאה", "היסטור", "משפט"),
+    stability: has("רו\"ח", "חשבונ", "הנדס", "תוכנה", "רפואה", "יציבות"),
+    shortDegree: !has("4 שנים", "תואר שני", "רפואה", "התמחות")
+  };
+}
+
+function analyzeProfileFit(fieldName, data) {
   const p = state.profile;
-  if (p.interests) notes.push(`ביחס לתחומי העניין שלך (${p.interests}), כדאי לבחון אילו קורסים ב-${fieldName} נוגעים בהם ישירות.`);
-  if (p.constraints) notes.push(`בהתחשב באילוצים שציינת (${p.constraints}): ${data.costs}`);
-  if (!notes.length) notes.push("ההתאמה תתחזק ככל שתמלא/י יותר פרטים בפרופיל האישי.");
-  return notes.join(" ");
+  const t = inferTraits(fieldName, data);
+  const items = [];
+  let score = 0;
+  let maxScore = 0;
+
+  const hasAny = (val, ...words) => {
+    const v = (val || "").toLowerCase();
+    return words.some((w) => v.includes(w));
+  };
+
+  if (p.interests) {
+    maxScore += 2;
+    const likesPeople = hasAny(p.interests, "אנשים", "ناس", "people", "טיפול", "תקשורת");
+    const likesData = hasAny(p.interests, "נתונים", "מספר", "بيانات", "أرقام", "data");
+    const likesTech = hasAny(p.interests, "טכנולוג", "תכנות", "תוכנה", "تكنولوجيا", "tech");
+    const hits = [];
+    if (likesPeople && t.people) hits.push("עבודה עם אנשים");
+    if (likesData && t.numbers) hits.push("ניתוח נתונים ומספרים");
+    if (likesTech && t.tech) hits.push("טכנולוגיה ופתרון בעיות");
+    if (hits.length) {
+      score += 2;
+      items.push(`<strong>תחומי עניין (${escapeHtml(p.interests)}):</strong> התאמה ישירה — התחום כולל ${hits.join(" ו-")}.`);
+    } else {
+      score += 1;
+      items.push(`<strong>תחומי עניין (${escapeHtml(p.interests)}):</strong> התאמה חלקית — כדאי לבדוק אילו קורסי בחירה ב-${escapeHtml(fieldName)} נוגעים בזה.`);
+    }
+  }
+
+  if (p.strengths) {
+    maxScore += 2;
+    const strongAnalytical = hasAny(p.strengths, "אנליט", "מתמטי", "تحليل", "analytical");
+    const strongEmpathy = hasAny(p.strengths, "הקשבה", "אמפת", "استماع", "تعاطف", "empathy", "צוות", "جماعي");
+    const strongOrg = hasAny(p.strengths, "ארגון", "ניהול זמן", "تنظيم", "organization");
+    if ((strongAnalytical && (t.numbers || t.tech)) || (strongEmpathy && t.people) || (strongOrg && (t.numbers || t.practical))) {
+      score += 2;
+      items.push(`<strong>חוזקות (${escapeHtml(p.strengths)}):</strong> החוזקות שלך מהוות יתרון משמעותי בלימודים ובמקצוע של ${escapeHtml(fieldName)}.`);
+    } else {
+      score += 1;
+      items.push(`<strong>חוזקות (${escapeHtml(p.strengths)}):</strong> יידרש שילוב של החוזקות שלך עם מיומנויות נוספות שרוכשים במהלך התואר.`);
+    }
+  }
+
+  if (p.style) {
+    maxScore += 1;
+    const prefersPractical = hasAny(p.style, "מעשי", "פרויקט", "تطبيق", "عملي", "projects", "hands-on");
+    const prefersTheory = hasAny(p.style, "קריאה", "תיאור", "قراءة", "نظري", "reading", "theory");
+    if ((prefersPractical && t.practical) || (prefersTheory && t.theoretical)) {
+      score += 1;
+      items.push(`<strong>סגנון למידה (${escapeHtml(p.style)}):</strong> מתאים מאוד לאופי הלמידה הנהוג ב-${escapeHtml(fieldName)}.`);
+    } else {
+      items.push(`<strong>סגנון למידה (${escapeHtml(p.style)}):</strong> כדאי לשים לב שבתחום זה יש ${t.practical ? "דגש על תרגול ומעבדות" : "עומס קריאה ותיאוריה"}.`);
+    }
+  }
+
+  if (p.goals) {
+    maxScore += 2;
+    const wantsStability = hasAny(p.goals, "יציבות", "כלכל", "استقرار", "مالي", "stability");
+    const wantsMeaning = hasAny(p.goals, "שליחות", "משמעות", "رسالة", "إنساني", "meaning");
+    if ((wantsStability && t.stability) || (wantsMeaning && t.people)) {
+      score += 2;
+      items.push(`<strong>מטרות (${escapeHtml(p.goals)}):</strong> מסלול ${escapeHtml(fieldName)} תומך היטב במטרה שהגדרת.`);
+    } else {
+      score += 1;
+      items.push(`<strong>מטרות (${escapeHtml(p.goals)}):</strong> מומלץ לבדוק אילו תפקידים ספציפיים ב-${escapeHtml(fieldName)} משרתים מטרה זו.`);
+    }
+  }
+
+  if (p.constraints) {
+    maxScore += 2;
+    const budget = hasAny(p.constraints, "תקציב", "כסף", "مالي", "ميزانية", "budget");
+    const work = hasAny(p.constraints, "עבודה", "عمل", "work");
+    const shortDeg = hasAny(p.constraints, "קצר", "أقصر", "shorter");
+    const notes = [];
+    if (budget) notes.push("במגבלת תקציב — עדיפות למכללה מתוקצבת (שכ\"ל אוניברסיטאי) ובדיקת מלגות.");
+    if (work) notes.push(`לשילוב עבודה תוך כדי תואר — שימו לב לרמת העומס (${data.workload}).`);
+    if (shortDeg) notes.push(t.shortDegree ? "משך הלימודים מתאים יחסית להעדפה למסלול קצר." : "שימו לב: זהו מסלול ארוך יותר (4 שנים או דורש תואר שני/התמחות).");
+    if (notes.length) {
+      score += (!shortDeg || t.shortDegree) ? 2 : 1;
+      items.push(`<strong>אילוצים (${escapeHtml(p.constraints)}):</strong> ${notes.join(" ")}`);
+    } else {
+      score += 2;
+      items.push(`<strong>אילוצים (${escapeHtml(p.constraints)}):</strong> לא זוהה חסם מיוחד מול מסלול זה.`);
+    }
+  }
+
+  const ratio = maxScore ? Math.round((score / maxScore) * 100) : null;
+  return { items, ratio };
 }
 
 function renderComparison() {
-  const aName = els.fieldA.value.trim() || "תחום א'";
-  const bName = els.fieldB.value.trim() || "תחום ב'";
+  const aName = els.fieldA.value.trim() || "מקצוע ראשון";
+  const bName = els.fieldB.value.trim() || "מקצוע שני";
   const aData = getFieldData(aName);
   const bData = getFieldData(bName);
+  const aFit = analyzeProfileFit(aName, aData);
+  const bFit = analyzeProfileFit(bName, bData);
 
   const profileBits = [
     state.profile.interests && `עניין: ${state.profile.interests}`,
     state.profile.strengths && `חוזקות: ${state.profile.strengths}`,
+    state.profile.style && `סגנון למידה: ${state.profile.style}`,
     state.profile.goals && `מטרות: ${state.profile.goals}`,
     state.profile.constraints && `אילוצים: ${state.profile.constraints}`
   ].filter(Boolean);
 
-  els.summaryBanner.textContent = profileBits.length
-    ? `מבוסס על הפרופיל שאישרת: ${profileBits.join(" | ")}`
-    : "לא הוזנו פרטי פרופיל מיוחדים — מוצגת השוואה מאוזנת כללית.";
+  let leadText = "";
+  if (aFit.ratio !== null && bFit.ratio !== null) {
+    if (aFit.ratio > bFit.ratio) {
+      leadText = ` — לפי הפרופיל שהזנת, <strong>${escapeHtml(aName)}</strong> (${aFit.ratio}%) מציג התאמה מעט גבוהה יותר מ-<strong>${escapeHtml(bName)}</strong> (${bFit.ratio}%).`;
+    } else if (bFit.ratio > aFit.ratio) {
+      leadText = ` — לפי הפרופיל שהזנת, <strong>${escapeHtml(bName)}</strong> (${bFit.ratio}%) מציג התאמה מעט גבוהה יותר מ-<strong>${escapeHtml(aName)}</strong> (${aFit.ratio}%).`;
+    } else {
+      leadText = ` — שני התחומים מציגים התאמה דומה (${aFit.ratio}%) לפרופיל שהזנת.`;
+    }
+  }
+
+  els.summaryBanner.innerHTML = profileBits.length
+    ? `מבוסס על 5 תשובות הפרופיל שאישרת: ${escapeHtml(profileBits.join(" | "))}${leadText}`
+    : "לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית (כדאי לענות על השאלות להתאמה אישית).";
 
   els.comparisonCards.innerHTML = [
-    renderCompareCard(aName, aData, "a"),
-    renderCompareCard(bName, bData, "b")
+    renderCompareCard(aName, aData, aFit, "a"),
+    renderCompareCard(bName, bData, bFit, "b")
   ].join("");
 }
 
-function renderCompareCard(name, d, variant) {
+function renderCompareCard(name, d, fit, variant) {
   return `
     <article class="result-card ${variant}">
-      <h3>${escapeHtml(name)}</h3>
+      <h3>${escapeHtml(name)} ${fit.ratio !== null ? `<span class="college-badge">התאמה לפרופיל: ${fit.ratio}%</span>` : ""}</h3>
       <ul class="meta-list">
         <li><strong>משך לימודים:</strong> ${escapeHtml(d.duration)}</li>
         <li><strong>תוכני לימוד:</strong> ${escapeHtml(d.curriculum)}</li>
@@ -480,8 +591,10 @@ function renderCompareCard(name, d, variant) {
         <li><strong>אפשרויות המשך ועבודה:</strong> ${escapeHtml(d.careers)}</li>
       </ul>
       <div class="sub-block">
-        <h4>התאמה אישית לפרופיל שלך</h4>
-        <p class="muted">${escapeHtml(buildPersonalizedNote(name, d))}</p>
+        <h4>התאמה אישית לפי התשובות שלך</h4>
+        ${fit.items.length
+          ? `<ul>${fit.items.map((x) => `<li>${x}</li>`).join("")}</ul>`
+          : `<p class="muted">לא מולאו תשובות בשלב ההיכרות — ניתן לחזור לשלב 1 או 2 כדי לקבל ניתוח אישי.</p>`}
       </div>
       <div class="sub-block">
         <h4>יתרונות בולטים</h4>
