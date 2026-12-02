@@ -2,6 +2,11 @@ const I18N = {
   he: {
     dir: "rtl",
     subtitle: "לא רק לבחור מה ללמוד — אלא להבין איך כל בחירה עשויה להשתלב בחיים שלי.",
+    heroKicker: "✦ חקר מסלולי עתיד אישיים",
+    heroTitle: "מגלים איך כל בחירת לימודים נראית בחיים האמיתיים",
+    heroDesc: "מסע קצר ומדויק של 8 שאלות, השוואה אובייקטיבית בין מכללות, והדמיה של שני עתידים אפשריים.",
+    compassTitle: "מצפן העתיד המתגבש שלך",
+    compassSub: "כל תשובה מחדדת את ההתאמה בין שני התחומים.",
     step1Label: "היכרות",
     step2Label: "פרופיל אישי",
     step3Label: "שני תחומים",
@@ -63,6 +68,11 @@ const I18N = {
   ar: {
     dir: "rtl",
     subtitle: "ليس فقط اختيار ماذا تدرس — بل فهم كيف يمكن لكل خيار أن يندمج في حياتك.",
+    heroKicker: "✦ استكشاف مسارات المستقبل",
+    heroTitle: "اكتشف كيف يبدو كل اختيار دراسي في حياتك الحقيقية",
+    heroDesc: "رحلة قصيرة ودقيقة من 8 أسئلة، مقارنة موضوعية بين الكليات، ومحاكاة لمستقبلين محتملين.",
+    compassTitle: "بوصلة مستقبلك المتشكّلة",
+    compassSub: "كل إجابة ترفع دقة الملاءمة بين التخصصين.",
     step1Label: "التعارف",
     step2Label: "الملف الشخصي",
     step3Label: "التخصصان",
@@ -124,6 +134,11 @@ const I18N = {
   en: {
     dir: "ltr",
     subtitle: "Not just choosing what to study — understanding how each choice fits into your life.",
+    heroKicker: "✦ Explore Your Future Paths",
+    heroTitle: "Discover how each study choice fits into your real life",
+    heroDesc: "A focused 8-question journey, objective college comparisons, and two possible future simulations.",
+    compassTitle: "Your Emerging Future Compass",
+    compassSub: "Each answer sharpens the match between your two fields.",
     step1Label: "Onboarding",
     step2Label: "Profile",
     step3Label: "Two Fields",
@@ -429,6 +444,32 @@ function goToStep(stepNum) {
   if (stepNum === 5) renderFutures();
 }
 
+function renderCompass() {
+  const list = document.getElementById("compass-list");
+  if (!list) return;
+  const dict = I18N[state.lang];
+  const rows = [
+    { key: "tasks", label: dict.lblTasks },
+    { key: "academics", label: dict.lblAcademics },
+    { key: "exams", label: dict.lblExams },
+    { key: "duration", label: dict.lblDuration },
+    { key: "goals", label: dict.lblGoals },
+    { key: "budget", label: dict.lblBudget },
+    { key: "location", label: dict.lblLocation },
+    { key: "prep", label: dict.lblPrep }
+  ];
+  const emptyText = state.lang === "ar" ? "بانتظار الإجابة..." : state.lang === "en" ? "Waiting for answer..." : "ממתין לתשובה...";
+  list.innerHTML = rows.map((r) => {
+    const val = (state.profile[r.key] || "").trim();
+    return `
+      <li class="compass-item ${val ? "filled" : ""}">
+        <span class="compass-item-label">${val ? "✓ " : "○ "}${escapeHtml(r.label)}</span>
+        <span class="compass-item-val">${val ? escapeHtml(val) : emptyText}</span>
+      </li>
+    `;
+  }).join("");
+}
+
 function renderQuestion() {
   const questions = I18N[state.lang].questions;
   const q = questions[state.qIndex];
@@ -443,15 +484,25 @@ function renderQuestion() {
   q.chips.forEach((chipText) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "chip";
-    btn.textContent = chipText;
+    const isSelected = (els.qInput.value || "").includes(chipText);
+    btn.className = `choice-card ${isSelected ? "selected" : ""}`;
+    btn.innerHTML = `<span>${escapeHtml(chipText)}</span><span>${isSelected ? "✓" : "+"}</span>`;
     btn.addEventListener("click", () => {
       const current = els.qInput.value.trim();
-      els.qInput.value = current ? `${current}, ${chipText}` : chipText;
+      els.qInput.value = current ? (current.includes(chipText) ? current : `${current}, ${chipText}`) : chipText;
+      state.profile[q.key] = els.qInput.value.trim();
+      renderQuestion();
     });
     els.quickChips.appendChild(btn);
   });
+  renderCompass();
 }
+
+els.qInput.addEventListener("input", () => {
+  const q = I18N[state.lang].questions[state.qIndex];
+  state.profile[q.key] = els.qInput.value.trim();
+  renderCompass();
+});
 
 function saveCurrentQuestion() {
   const q = I18N[state.lang].questions[state.qIndex];
