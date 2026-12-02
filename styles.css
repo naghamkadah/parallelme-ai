@@ -243,10 +243,7 @@ body {
 }
 
 .exploration-stage {
-  display: grid;
-  grid-template-columns: 1.45fr 0.95fr;
-  gap: 18px;
-  align-items: start;
+  display: block;
 }
 
 .choice-grid {
