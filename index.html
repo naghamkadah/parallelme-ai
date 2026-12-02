@@ -8,30 +8,20 @@
 </head>
 <body>
   <div class="app-shell">
+    <div class="top-utility-row">
+      <button type="button" id="ai-settings-btn" class="ai-btn" hidden>
+        <span>🤖</span>
+        <span data-i18n="aiBtnLabel">חיבור Gemini AI</span>
+        <span id="ai-status-dot" class="status-dot"></span>
+      </button>
+      <button type="button" id="open-settings-btn" class="settings-btn">
+        <span>⚙️</span>
+        <span data-i18n="settingsBtn">הגדרות</span>
+      </button>
+    </div>
+
     <section class="hero-banner">
       <div class="hero-overlay">
-        <div class="hero-top-row">
-          <div class="brand">
-            <div class="logo-badge">PM</div>
-            <div>
-              <h1 id="brand-title">ParallelMe AI</h1>
-              <p id="brand-subtitle">לא רק לבחור מה ללמוד — אלא להבין איך כל בחירה עשויה להשתלב בחיים שלי.</p>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <button type="button" id="ai-settings-btn" class="ai-btn" hidden>
-              <span>🤖</span>
-              <span data-i18n="aiBtnLabel">חיבור Gemini AI</span>
-              <span id="ai-status-dot" class="status-dot"></span>
-            </button>
-            <button type="button" id="open-settings-btn" class="settings-btn">
-              <span>⚙️</span>
-              <span data-i18n="settingsBtn">הגדרות</span>
-            </button>
-          </div>
-        </div>
-
         <span class="hero-kicker" data-i18n="heroKicker">✦ חקר מסלולי עתיד אישיים</span>
         <h2 data-i18n="heroTitle">מגלים איך כל בחירת לימודים נראית בחיים האמיתיים</h2>
         <p data-i18n="heroDesc">מסע קצר ומדויק של 8 שאלות, השוואה אובייקטיבית בין מכללות, והדמיה של שני עתידים אפשריים.</p>
