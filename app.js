@@ -8,17 +8,16 @@ const I18N = {
     step4Label: "השוואה וייעוץ",
     step5Label: "שני עתידים",
     step1Tag: "שלב 1 מתוך 5",
-    step1Title: "היכרות קצרה איתך",
-    step1Desc: "שאלה אחת בכל פעם. אפשר לדלג על שאלות לא הכרחיות או להשתמש בקלט קולי בדפדפנים תומכים.",
+    step1Title: "היכרות מדויקת איתך",
+    step1Desc: "8 שאלות ממוקדות, אחת בכל פעם. אפשר לדלג על שאלות לא הכרחיות או להשתמש בקלט קולי.",
     step2Tag: "שלב 2 מתוך 5",
     step2Title: "אישור הפרופיל האישי שלך",
-    step2Desc: "בדוק/י וערכ/י את הפרטים שמסרת. המערכת אינה ממציאה עובדות — ההשוואה תתבסס רק על מה שתאשר/י כאן.",
+    step2Desc: "בדוק/י וערכ/י את הפרטים שמסרת. ההשוואה וסינון המכללות יתבססו רק על מה שתאשר/י כאן.",
     step3Tag: "שלב 3 מתוך 5",
     step3Title: "בחירה בין שני תחומי לימוד",
     step3Desc: "בחר/י זוג דוגמה מוכן או הזנ/י כל שני תחומי לימוד שברצונך להשוות.",
     step4Tag: "שלב 4 מתוך 5",
-    step4Title: "השוואה אישית וייעוץ מאוזן",
-    step4Desc: "ההשוואה משלבת נתונים לימודיים לצד התאמה לפרופיל שאישרת. נתונים רשמיים כמו סף קבלה ושכר לימוד דורשים בדיקה מול מוסד הלימודים.",
+    step4Desc: "ההשוואה משלבת את 8 תשובות הפרופיל שלך, סינון מכללות לפי מיקום והערות על פיזור המשרות בארץ.",
     step5Tag: "שלב 5 מתוך 5",
     step5Title: "שני עתידים אפשריים",
     step5Desc: "הדמיה חווייתית של יום בחיי סטודנט ויום בחיים המקצועיים בכל אחד משני המסלולים.",
@@ -33,21 +32,27 @@ const I18N = {
     studentDayBtn: "🎓 יום בחיי סטודנט",
     careerDayBtn: "💼 יום בחיים המקצועיים",
     restartBtn: "התחל השוואה חדשה",
-    lblInterests: "תחומי עניין",
-    lblStrengths: "חוזקות ויכולות",
-    lblStyle: "סגנון למידה מועדף",
-    lblGoals: "מטרות תעסוקתיות ואישיות",
-    lblConstraints: "אילוצים (תקציב, זמן, מיקום וכד')",
+    lblTasks: "סוג המשימות המועדף ביום-יום",
+    lblAcademics: "רקע אקדמי (מתמטיקה, אנגלית ופסיכומטרי)",
+    lblExams: "סגנון למידה ומבחנים",
+    lblDuration: "אורך מסלול והשקעת זמן",
+    lblGoals: "העדיפות המרכזית בקריירה",
+    lblBudget: "תקציב ושילוב עבודה בתואר",
+    lblLocation: "אזור מגורים ונכונות לנסיעה/מעבר",
+    lblPrep: "נכונות למכינה / מסלול מתוגבר",
     consentText: "אני מאשר/ת שימוש בנתונים שהזנתי לצורך ההשוואה וההדמיה (נשמר מקומית בדפדפן בלבד, וניתן לעריכה או מחיקה בכל רגע).",
     fieldALabel: "מקצוע ראשון",
     fieldBLabel: "מקצוע שני",
     disclaimerText: "⚠️ גבולות המערכת ואחריות: ההמלצות והתרחישים הם אמצעים לחשיבה ולהמחשה בלבד — לא תחזית לעתיד, לא אבחון פסיכולוגי מוסמך ולא תחליף לייעוץ לימודים אנושי. ההחלטה הסופית היא שלך בלבד.",
     questions: [
-      { key: "interests", text: "מהם תחומי העניין המרכזיים שלך? (למשל: עבודה עם אנשים, מספרים, טכנולוגיה, מחקר)", chips: ["עבודה עם אנשים", "ניתוח נתונים ומספרים", "טכנולוגיה ופתרון בעיות", "כתיבה ויצירה"] },
-      { key: "strengths", text: "במה את/ה מרגיש/ה חזק/ה במיוחד?", chips: ["חשיבה אנליטית", "הקשבה ואמפתיה", "ארגון וניהול זמן", "עבודת צוות"] },
-      { key: "style", text: "איך את/ה מעדיף/ה ללמוד?", chips: ["תרגול מעשי ופרויקטים", "קריאה והעמקה תיאורטית", "למידה בקבוצות", "למידה עצמאית בקצב אישי"] },
-      { key: "goals", text: "מה חשוב לך בעתיד המקצועי?", chips: ["יציבות כלכלית", "שליחות ומשמעות", "גמישות ואיזון בית-עבודה", "התפתחות מהירה"] },
-      { key: "constraints", text: "האם יש אילוצים שחשוב לקחת בחשבון? (אפשר לדלג)", chips: ["מגבלת תקציב", "צורך בעבודה תוך כדי התואר", "העדפה ללימודים קצרים יחסית", "אין אילוצים מיוחדים"] }
+      { key: "tasks", text: "מה סוג המשימות שהכי מתאים לך ביום-יום?", chips: ["ליווי וייעוץ לאנשים (טיפול/חינוך)", "ניתוח מספרים ודוחות כספיים", "קוד ובניית מערכות טכנולוגיות", "ניהול צוותים ופרויקטים"] },
+      { key: "academics", text: "מה הרקע שלך במתמטיקה ובאנגלית, והאם יש פסיכומטרי?", chips: ["5 יח\"ל מתמטיקה", "4 יח\"ל מתמטיקה", "3 יח\"ל מתמטיקה", "פסיכומטרי 600+", "עדיין משלים / ללא פסיכומטרי"] },
+      { key: "exams", text: "באיזה סוג מטלות ומבחנים קל לך יותר להצליח?", chips: ["חישובים, נוסחאות ופתרון בעיות לוגיות", "קריאת מחקרים וכתיבת עבודות", "פרויקטים מעשיים ועבודת צוות"] },
+      { key: "duration", text: "כמה זמן את/ה מוכן/ה להשקיע עד הכניסה המלאה למקצוע?", chips: ["3 שנים (כניסה מהירה לשוק)", "4 שנים (הנדסה או שנת השלמה)", "מסלול ארוך כולל תואר שני והתמחות"] },
+      { key: "goals", text: "מה הכי חשוב לך במקום העבודה העתידי?", chips: ["יציבות כלכלית ושכר גבוה", "תחושת שליחות ועזרה לאנשים", "גמישות ואיזון בית-עבודה", "קידום מהיר לניהול"] },
+      { key: "budget", text: "מה המגבלה הכלכלית והצורך שלך בעבודה בזמן התואר?", chips: ["חייב שכר לימוד אוניברסיטאי מתוקצב", "גמיש גם למכללה פרטית", "חייב לעבוד במשרה חלקית כבר משנה א'", "יכול להתמקד רק בלימודים"] },
+      { key: "location", text: "איפה את/ה גר/ה והאם יש לך נכונות לנסוע או לעבור לאזור רחוק?", chips: ["צפון - קרוב לבית בלבד", "מרכז - קרוב לבית בלבד", "דרום - קרוב לבית בלבד", "צפון - מוכן לנסוע/לעבור גם למרכז", "מרכז - מוכן לנסוע/לעבור לכל הארץ"] },
+      { key: "prep", text: "אם חסר תנאי סף קטן לתחום המועדף, מה תעדיף/י? (אופציונלי)", chips: ["מוכן למכינה או מסלול מתוגבר", "מעדיף להתקבל מיד עם הנתונים הקיימים"] }
     ]
   },
   ar: {
@@ -59,16 +64,16 @@ const I18N = {
     step4Label: "المقارنة والنصيحة",
     step5Label: "مستقبلان محتملان",
     step1Tag: "المرحلة 1 من 5",
-    step1Title: "تعارف قصير معك",
-    step1Desc: "سؤال واحد في كل مرة. يمكنك تخطي الأسئلة غير الضرورية أو استخدام الإدخال الصوتي.",
+    step1Title: "تعارف دقيق معك",
+    step1Desc: "8 أسئلة مركزة، سؤال واحد كل مرة. يمكنك تخطي الأسئلة الاختيارية أو استخدام الإدخال الصوتي.",
     step2Tag: "المرحلة 2 من 5",
     step2Title: "تأكيد ملفك الشخصي",
-    step2Desc: "راجع وعدّل التفاصيل التي أدخلتها. النظام لا يخترع حقائق — ستعتمد المقارنة فقط على ما تؤكده هنا.",
+    step2Desc: "راجع وعدّل التفاصيل. ستعتمد المقارنة وتصفية الكليات على ما تؤكده هنا فقط.",
     step3Tag: "المرحلة 3 من 5",
     step3Title: "الاختيار بين مجالَي دراسة",
     step3Desc: "اختر مثالاً جاهزاً أو أدخل أي تخصصين ترغب في المقارنة بينهما.",
     step4Tag: "المرحلة 4 من 5",
-    step4Desc: "تجمع المقارنة بين معلومات الدراسة ومدى ملاءمتها لملفك الشخصي.",
+    step4Desc: "تجمع المقارنة إجاباتك الـ 8 وتصفية الكليات حسب الموقع وملاحظات انتشار الوظائف.",
     step5Tag: "المرحلة 5 من 5",
     step5Title: "مستقبلان محتملان",
     step5Desc: "محاكاة ليوم في حياة الطالب ويوم في الحياة المهنية في كل من المسارين.",
@@ -83,21 +88,27 @@ const I18N = {
     studentDayBtn: "🎓 يوم في حياة الطالب",
     careerDayBtn: "💼 يوم في الحياة المهنية",
     restartBtn: "بدء مقارنة جديدة",
-    lblInterests: "الاهتمامات",
-    lblStrengths: "نقاط القوة والقدرات",
-    lblStyle: "أسلوب التعلم المفضل",
-    lblGoals: "الأهداف المهنية والشخصية",
-    lblConstraints: "القيود (الميزانية، الوقت، الموقع...)",
+    lblTasks: "نوع المهام اليومية المفضل",
+    lblAcademics: "الخلفية الأكاديمية (الرياضيات، الإنجليزي، البسيخومتري)",
+    lblExams: "أسلوب الدراسة والامتحانات",
+    lblDuration: "مدة المسار المفضلة",
+    lblGoals: "الأولوية الأساسية في المهنة",
+    lblBudget: "الميزانية والعمل أثناء الدراسة",
+    lblLocation: "منطقة السكن والاستعداد للسفر/الانتقال",
+    lblPrep: "الاستعداد لسنة تحضيرية (مخينا)",
     consentText: "أوافق على استخدام البيانات التي أدخلتها للمقارنة والمحاكاة (تُحفظ محلياً فقط ويمكن تعديلها أو حذفها في أي وقت).",
-    fieldALabel: "التخصص الأول",
-    fieldBLabel: "التخصص الثاني",
+    fieldALabel: "מקצוע ראשון",
+    fieldBLabel: "מקצוע שני",
     disclaimerText: "⚠️ حدود النظام والمسؤولية: التوصيات والسيناريوهات هي وسائل للتفكير والتوضيح فقط — وليست تنبؤاً بالمستقبل أو تشخيصاً نفسياً معتمداً. القرار النهائي لك وحدك.",
     questions: [
-      { key: "interests", text: "ما هي اهتماماتك الرئيسية؟", chips: ["العمل مع الناس", "تحليل البيانات والأرقام", "التكنولوجيا وحل المشكلات", "الكتابة والإبداع"] },
-      { key: "strengths", text: "ما هي أبرز نقاط قوتك؟", chips: ["التفكير التحليلي", "الاستماع والتعاطف", "التنظيم وإدارة الوقت", "العمل الجماعي"] },
-      { key: "style", text: "كيف تفضل أن تتعلم؟", chips: ["التطبيق العملي والمشاريع", "القراءة والتعمق النظري", "التعلم ضمن مجموعات", "التعلم الذاتي"] },
-      { key: "goals", text: "ما المهم بالنسبة لك في مستقبلك المهني؟", chips: ["الاستقرار المالي", "الرسالة والأثر الإنساني", "المرونة والتوازن", "التطور السريع"] },
-      { key: "constraints", text: "هل هناك قيود يجب مراعاتها؟", chips: ["قيود مالية", "الحاجة للعمل أثناء الدراسة", "تفضيل مدة دراسة أقصر", "لا توجد قيود خاصة"] }
+      { key: "tasks", text: "ما نوع المهام اليومية الأنسب لك؟", chips: ["مرافقة واستشارة الناس (علاج/تعليم)", "تحليل أرقام وتقارير مالية", "برمجة وبناء أنظمة تكنولوجية", "إدارة فرق ومشاريع"] },
+      { key: "academics", text: "ما مستواك في الرياضيات والإنجليزي، وهل لديك بسيخومتري؟", chips: ["5 وحدات رياضيات", "4 وحدات رياضيات", "3 وحدات رياضيات", "بسيخومتري 600+", "بدون بسيخومتري حالياً"] },
+      { key: "exams", text: "في أي نوع من الامتحانات والمهام تنجح أكثر؟", chips: ["حسابات ومعادلات وحل مشكلات منطقية", "قراءة أبحاث وكتابة أوراق", "مشاريع عملية وعمل جماعي"] },
+      { key: "duration", text: "كم سنة أنت مستعد للاستثمار قبل دخول سوق العمل؟", chips: ["3 سنوات (دخول سريع للعمل)", "4 سنوات (هندسة أو سنة استكمال)", "مسار طويل يشمل لقب ثانٍ وتخصص"] },
+      { key: "goals", text: "ما الأهم لك في عملك المستقبلي؟", chips: ["استقرار مالي وراتب عالٍ", "رسالة ومساعدة الناس", "مرونة وتوازن مع الحياة", "تطور سريع للإدارة"] },
+      { key: "budget", text: "ما وضعك من ناحية الميزانية والعمل أثناء الدراسة؟", chips: ["أحتاج قسطاً جامعياً مدعوماً (מתוקצבת)", "مرن أيضاً لكلية خاصة", "مضطر للعمل جزئياً من السنة الأولى", "أستطيع التفرغ للدراسة"] },
+      { key: "location", text: "أين تسكن وهل لديك استعداد للسفر أو الانتقال لمنطقة بعيدة؟", chips: ["الشمال - قريب من البيت فقط", "المركز - قريب من البيت فقط", "الجنوب - قريب من البيت فقط", "الشمال - مستعد للسفر/الانتقال للمركز", "مستعد لأي منطقة في البلاد"] },
+      { key: "prep", text: "إذا نقصك شرط قبول بسيط لتخصص تحبه، ماذا تفضل؟ (اختياري)", chips: ["مستعد لسنة تحضيرية / مسار مدعوم", "أفضل القبول المباشر بالمعطيات الحالية"] }
     ]
   },
   en: {
@@ -109,16 +120,16 @@ const I18N = {
     step4Label: "Comparison",
     step5Label: "Two Futures",
     step1Tag: "Step 1 of 5",
-    step1Title: "Quick Introduction",
-    step1Desc: "One short question at a time. You can skip optional questions or use voice input where supported.",
+    step1Title: "Precise Introduction",
+    step1Desc: "8 focused questions, one at a time. You can skip optional questions or use voice input.",
     step2Tag: "Step 2 of 5",
     step2Title: "Confirm Your Personal Profile",
-    step2Desc: "Review and edit your details. The system never invents personal facts — the comparison relies only on what you confirm here.",
+    step2Desc: "Review and edit your details. Comparisons and college filtering rely only on what you confirm here.",
     step3Tag: "Step 3 of 5",
     step3Title: "Choose Two Fields of Study",
     step3Desc: "Pick a preset pair or type any two fields you are considering.",
     step4Tag: "Step 4 of 5",
-    step4Desc: "Balanced academic comparison tailored to your confirmed profile. Official admissions and tuition figures should be verified with each institution.",
+    step4Desc: "Combines your 8 answers, location-based college filtering, and job market geography notes.",
     step5Tag: "Step 5 of 5",
     step5Title: "Two Possible Futures",
     step5Desc: "An illustrative simulation of a day as a student and a day at work in each path.",
@@ -133,21 +144,27 @@ const I18N = {
     studentDayBtn: "🎓 A Day as a Student",
     careerDayBtn: "💼 A Day at Work",
     restartBtn: "Start New Comparison",
-    lblInterests: "Interests",
-    lblStrengths: "Strengths",
-    lblStyle: "Preferred Learning Style",
-    lblGoals: "Personal & Career Goals",
-    lblConstraints: "Constraints (budget, time, location)",
+    lblTasks: "Preferred Daily Tasks",
+    lblAcademics: "Academic Background (Math, English, Psychometric)",
+    lblExams: "Learning & Exam Style",
+    lblDuration: "Preferred Path Length",
+    lblGoals: "Top Career Priority",
+    lblBudget: "Budget & Working While Studying",
+    lblLocation: "Location & Willingness to Commute/Relocate",
+    lblPrep: "Willingness for Prep Year (Mechina)",
     consentText: "I consent to using my entered details for this comparison and simulation (stored locally in the browser only; editable or deletable anytime).",
-    fieldALabel: "First Field of Study",
-    fieldBLabel: "Second Field of Study",
+    fieldALabel: "First Field",
+    fieldBLabel: "Second Field",
     disclaimerText: "⚠️ Disclaimer: Recommendations and future scenarios are reflective tools only — not predictions, clinical assessments, or a substitute for human academic advising.",
     questions: [
-      { key: "interests", text: "What are your main areas of interest?", chips: ["Working with people", "Data & numbers", "Technology & problem-solving", "Writing & creativity"] },
-      { key: "strengths", text: "What do you feel are your strongest abilities?", chips: ["Analytical thinking", "Empathy & listening", "Organization", "Teamwork"] },
-      { key: "style", text: "How do you learn best?", chips: ["Hands-on projects", "Deep reading & theory", "Group study", "Self-paced study"] },
-      { key: "goals", text: "What matters most in your future career?", chips: ["Financial stability", "Meaning & impact", "Work-life balance", "Fast growth"] },
-      { key: "constraints", text: "Are there any practical constraints to keep in mind?", chips: ["Budget limit", "Need to work while studying", "Prefer shorter degree", "No major constraints"] }
+      { key: "tasks", text: "What type of daily tasks suit you best?", chips: ["Supporting & advising people", "Analyzing numbers & financial reports", "Coding & building tech systems", "Managing teams & projects"] },
+      { key: "academics", text: "What is your Math/English level and psychometric score?", chips: ["5 units Math", "4 units Math", "3 units Math", "Psychometric 600+", "No psychometric yet"] },
+      { key: "exams", text: "Which exam and assignment style do you succeed in more?", chips: ["Calculations, formulas & logic", "Reading research & writing papers", "Hands-on team projects"] },
+      { key: "duration", text: "How long are you willing to study before full career entry?", chips: ["3 years (fast entry)", "4 years (engineering / completion year)", "Long path incl. Master's & internship"] },
+      { key: "goals", text: "What matters most in your future career?", chips: ["Financial stability & high salary", "Meaning & helping people", "Work-life flexibility", "Fast management track"] },
+      { key: "budget", text: "What is your tuition budget & need to work while studying?", chips: ["Need subsidized university tuition", "Open to private college tuition", "Must work part-time from Year 1", "Can focus fully on studies"] },
+      { key: "location", text: "Where do you live and are you willing to commute/relocate?", chips: ["North - close to home only", "Center - close to home only", "South - close to home only", "North - willing to commute/move", "Open to anywhere in Israel"] },
+      { key: "prep", text: "If you are slightly short of an admission threshold, would you do a prep course? (Optional)", chips: ["Open to Mechina / boosted track", "Prefer immediate admission"] }
     ]
   }
 };
@@ -159,12 +176,16 @@ const KNOWLEDGE_BASE = {
     workload: "עומס בינוני-גבוה, דורש דיוק, סדר והתמדה בתרגול מספרי.",
     costs: "תלוי מוסד: במכללות מתוקצבות שכ\"ל אוניברסיטאי (~12–16.5 אלף ₪ לפני הפחתות), ובפרטיות שכ\"ל מוסדי; יש להוסיף עלות שנת השלמה.",
     careers: "משרדי רואי חשבון, מחלקות כספים בחברות, ביקורת פנים, ייעוץ מס וניהול פיננסי.",
+    jobLocationNote: "הביקוש קיים בכל רחבי הארץ (משרדי רו\"ח, חברות ורשויות מקומיות), אם כי משרדי הענק (Big 4) מרוכזים בעיקר במרכז — כך שניתן למצוא עבודה גם בצפון ובדרום.",
+    traits: { people: false, numbers: true, tech: false, practical: true, theoretical: false, stability: true, shortDegree: false, mathReq: 4, workFriendly: true },
     pros: ["מסלול ברור ליציבות כלכלית וביקוש קבוע בשוק", "חיבור חזק לניתוח נתונים ומספרים"],
     challenges: ["תקופת התמחות ובחינות מועצה תובעניות", "עבודה שעשויה להיות שגרתית בתפקידים מסוימים"],
     checkQuestions: ["האם תנאי הקבלה והעלות של שנת ההשלמה מתאימים לתקציב שלך?", "האם תעדיף/י עבודה משרדית-פיננסית או אינטראקציה אנושית רחבה יותר?"],
     colleges: [
       {
         name: "המרכז האקדמי רופין",
+        city: "עמק חפר",
+        regions: ["מרכז", "שרון", "צפון"],
         type: "מתוקצבת (שכ\"ל אוניברסיטאי)",
         source: "ruppin.ac.il",
         admission: "מתמטיקה 5 יח' עובר או 4 יח' 70+; פסיכומטרי 600+, או סכם 110+ עם פסיכומטרי 570+, או ממוצע בגרות ~102+.",
@@ -172,6 +193,8 @@ const KNOWLEDGE_BASE = {
       },
       {
         name: "המסלול האקדמי המכללה למינהל",
+        city: "ראשון לציון",
+        regions: ["מרכז"],
         type: "פרטית (לא מתוקצבת)",
         source: "colman.ac.il",
         admission: "בגרות משוקללת 100+, או פסיכומטרי 555+ עם ציון כמותי 100+, או מכינת שחקים.",
@@ -195,12 +218,16 @@ const KNOWLEDGE_BASE = {
     workload: "עומס קריאה גבוה ותחרות על ציונים לקראת תואר שני.",
     costs: "תואר ראשון בשכ\"ל אוניברסיטאי במתוקצבות (~12,200 ₪/שנה) או פרטי במכללות פרטיות (~33.9–37.9 אלף ₪/שנה); יש לתכנן גם תואר שני.",
     careers: "מחקר, משאבי אנוש וגיוס, ייעוץ ארגוני, הדרכה, ולאחר תואר שני — טיפול קליני/חינוכי.",
+    jobLocationNote: "הביקוש מפוזר באופן שווה יחסית בכל רחבי הארץ (בתי ספר, שירותים פסיכולוגיים, קופות חולים ומשאבי אנוש), כך שאין הכרח לעבור למרכז כדי למצוא עבודה.",
+    traits: { people: true, numbers: false, tech: false, practical: false, theoretical: true, stability: false, shortDegree: false, mathReq: 3, workFriendly: true },
     pros: ["עבודה משמעותית ומעמיקה עם אנשים", "הבנה רחבה של התנהגות אנושית"],
     challenges: ["תואר ראשון בלבד אינו מסמיך לטיפול", "קבלה תחרותית לתואר שני קליני"],
     checkQuestions: ["האם את/ה פתוח/ה למסלול ארוך של תואר ראשון + שני?", "האם תפקידי HR/ייעוץ ארגוני מעניינים אותך אם לא תמשיך/י לקלינית?"],
     colleges: [
       {
         name: "המכללה האקדמית תל אביב-יפו (MTA)",
+        city: "תל אביב-יפו",
+        regions: ["מרכז"],
         type: "מתוקצבת (שכ\"ל אוניברסיטאי)",
         source: "mta.ac.il / che.org.il",
         admission: "פסיכומטרי 605+, או ציון משולב 620+, או בגרות 104+ (102+ עם 4 יח' מתמטיקה 75+); סף מתמטיקה 3 יח' 80+ / 4–5 יח' 55+.",
@@ -208,6 +235,8 @@ const KNOWLEDGE_BASE = {
       },
       {
         name: "המסלול האקדמי המכללה למינהל",
+        city: "ראשון לציון",
+        regions: ["מרכז"],
         type: "פרטית (לא מתוקצבת)",
         source: "colman.ac.il",
         admission: "ממוצע בגרות משוקלל 94+, או פסיכומטרי 590+ עם בגרות 85+.",
@@ -231,12 +260,16 @@ const KNOWLEDGE_BASE = {
     workload: "אינטנסיבי מאוד, במיוחד בשנה א' עם קורסי מתמטיקה ותכנות.",
     costs: "במכללות מתוקצבות שכ\"ל אוניברסיטאי; בפרטיות שכ\"ל גבוה יותר (~38,900 ₪ בשנה א').",
     careers: "פיתוח תוכנה, מדע נתונים, אבטחת מידע, מחקר AI והנדסת מוצר.",
+    jobLocationNote: "שימו לב: רוב משרות ההייטק והפיתוח מרוכזות באזור המרכז (תל אביב, הרצליה והשרון) ובמידה פחותה בחיפה ובבאר שבע — אם את/ה גר/ה רחוק ולא רוצה לעבור/לנסוע, כדאי לקחת זאת בחשבון (או לכוון למשרות היברידיות).",
+    traits: { people: false, numbers: true, tech: true, practical: true, theoretical: true, stability: true, shortDegree: true, mathReq: 5, workFriendly: false },
     pros: ["פוטנציאל שכר גבוה וגמישות תעסוקתית", "יצירת פתרונות טכנולוגיים מאפס"],
     challenges: ["מתמטיקה מופשטת בשנים הראשונות", "שוק עבודה תחרותי לג'וניורים"],
     checkQuestions: ["עד כמה את/ה נהנה/ית מפתרון בעיות לוגיות ומתמטיות לאורך שעות?", "האם תוכנית הלימודים מאפשרת עבודה חלקית בהמשך?"],
     colleges: [
       {
         name: "המכללה האקדמית תל אביב-יפו (MTA)",
+        city: "תל אביב-יפו",
+        regions: ["מרכז"],
         type: "מתוקצבת (שכ\"ל אוניברסיטאי)",
         source: "mta.ac.il",
         admission: "מתמטיקה 4 יח' 90+ או 5 יח' 70+, אנגלית 100+; ציון משולב 630+ או פסיכומטרי 670+ או בגרות 102+ (ויש מסלולים מתוגברים/מכינה).",
@@ -244,6 +277,8 @@ const KNOWLEDGE_BASE = {
       },
       {
         name: "המסלול האקדמי המכללה למינהל",
+        city: "ראשון לציון",
+        regions: ["מרכז"],
         type: "פרטית (לא מתוקצבת)",
         source: "colman.ac.il",
         admission: "בגרות 85+ עם מתמטיקה 5 יח' 70+ / 4 יח' 80+ ומבדק פנימי, או פסיכומטרי 600+ וכמותי 120+.",
@@ -267,12 +302,16 @@ const KNOWLEDGE_BASE = {
     workload: "בינוני-גבוה, משלב מתמטיקה, טכנולוגיה וניהול.",
     costs: "תואר 4-שנתי (היקף שכ\"ל 400%); ברוב המכללות המתוקצבות — שכ\"ל אוניברסיטאי.",
     careers: "ניהול פרויקטים, אנליטיקה עסקית, ניהול מוצר, ייעוץ ושיפור תהליכים.",
+    jobLocationNote: "הביקוש קיים בכל רחבי הארץ — מפעלים וארגונים בצפון ובדרום, לצד חברות הייטק ולוגיסטיקה במרכז — כך שניתן להשתלב גם קרוב לבית.",
+    traits: { people: true, numbers: true, tech: true, practical: true, theoretical: false, stability: true, shortDegree: false, mathReq: 4, workFriendly: true },
     pros: ["שילוב מצוין בין אנשים, עסקים וטכנולוגיה", "גמישות רחבה בין תעשיות"],
     challenges: ["תואר של 4 שנים", "דורש גישור בין עולם טכני לניהולי"],
     checkQuestions: ["האם תרצה/י תפקיד שמשלב תקשורת עם צוותים לצד ניתוח נתונים?", "איזה מסלול התמחות מציע המוסד (מערכות מידע / ניהול)?"],
     colleges: [
       {
         name: "המרכז האקדמי רופין",
+        city: "עמק חפר",
+        regions: ["מרכז", "שרון", "צפון"],
         type: "מתוקצבת (שכ\"ל אוניברסיטאי)",
         source: "ruppin.ac.il",
         admission: "מתמטיקה 5 יח' 70+ או 4 יח' 85+; פסיכומטרי 550+ עם סכם 106+, או בגרות גבוהה (~100+), או הנדסאים.",
@@ -280,6 +319,8 @@ const KNOWLEDGE_BASE = {
       },
       {
         name: "המכללה האקדמית להנדסה בראודה",
+        city: "כרמיאל",
+        regions: ["צפון"],
         type: "מתוקצבת (שכ\"ל אוניברסיטאי)",
         source: "braude.ac.il",
         admission: "מתמטיקה 4 יח' 80+ / 5 יח' 70+, אנגלית 4 יח' 70+ / 5 יח' 60+ (ופסיכו'/אמיר\"ם 85+); פסיכומטרי 550+ עם ממוצע 70+ ללא בונוסים, או בגרות 101+ ללא פסיכומטרי.",
@@ -305,11 +346,14 @@ const state = {
   qIndex: 0,
   careerMode: "student",
   profile: {
-    interests: "",
-    strengths: "",
-    style: "",
+    tasks: "",
+    academics: "",
+    exams: "",
+    duration: "",
     goals: "",
-    constraints: ""
+    budget: "",
+    location: "",
+    prep: ""
   }
 };
 
@@ -326,11 +370,14 @@ const els = {
   prevQBtn: document.getElementById("prev-q-btn"),
   skipQBtn: document.getElementById("skip-q-btn"),
   nextQBtn: document.getElementById("next-q-btn"),
-  profInterests: document.getElementById("prof-interests"),
-  profStrengths: document.getElementById("prof-strengths"),
-  profStyle: document.getElementById("prof-style"),
+  profTasks: document.getElementById("prof-tasks"),
+  profAcademics: document.getElementById("prof-academics"),
+  profExams: document.getElementById("prof-exams"),
+  profDuration: document.getElementById("prof-duration"),
   profGoals: document.getElementById("prof-goals"),
-  profConstraints: document.getElementById("prof-constraints"),
+  profBudget: document.getElementById("prof-budget"),
+  profLocation: document.getElementById("prof-location"),
+  profPrep: document.getElementById("prof-prep"),
   consentCheck: document.getElementById("consent-check"),
   fieldA: document.getElementById("field-a"),
   fieldB: document.getElementById("field-b"),
@@ -396,19 +443,25 @@ function saveCurrentQuestion() {
 }
 
 function syncProfileToInputs() {
-  els.profInterests.value = state.profile.interests;
-  els.profStrengths.value = state.profile.strengths;
-  els.profStyle.value = state.profile.style;
+  els.profTasks.value = state.profile.tasks;
+  els.profAcademics.value = state.profile.academics;
+  els.profExams.value = state.profile.exams;
+  els.profDuration.value = state.profile.duration;
   els.profGoals.value = state.profile.goals;
-  els.profConstraints.value = state.profile.constraints;
+  els.profBudget.value = state.profile.budget;
+  els.profLocation.value = state.profile.location;
+  els.profPrep.value = state.profile.prep;
 }
 
 function syncInputsToProfile() {
-  state.profile.interests = els.profInterests.value.trim();
-  state.profile.strengths = els.profStrengths.value.trim();
-  state.profile.style = els.profStyle.value.trim();
+  state.profile.tasks = els.profTasks.value.trim();
+  state.profile.academics = els.profAcademics.value.trim();
+  state.profile.exams = els.profExams.value.trim();
+  state.profile.duration = els.profDuration.value.trim();
   state.profile.goals = els.profGoals.value.trim();
-  state.profile.constraints = els.profConstraints.value.trim();
+  state.profile.budget = els.profBudget.value.trim();
+  state.profile.location = els.profLocation.value.trim();
+  state.profile.prep = els.profPrep.value.trim();
 }
 
 function getFieldData(name) {
@@ -420,9 +473,11 @@ function getFieldData(name) {
     workload: "עומס לימודים בינוני-גבוה בהתאם לשילוב עם עבודה.",
     costs: "שכר לימוד בהתאם למוסד (אוניברסיטאי או מכללתי) — מומלץ לבדוק מלגות.",
     careers: `תפקידים מקצועיים, מחקריים או יישומיים בענף ${trimmed} ובתחומים משיקים.`,
+    jobLocationNote: "פיזור המשרות משתנה לפי הענף — מומלץ לבדוק בלוחות דרושים האם רוב המשרות מרוכזות במרכז או מפוזרות בכל הארץ.",
     pros: [`מאפשר העמקה ממוקדת בתחום ${trimmed}`, "פותח אפשרויות התפתחות והתמחות בהמשך"],
     challenges: ["נדרשת בדיקה של סילבוס עדכני ודרישות קדם", "כדאי לבחון ביקוש מעשי בשוק העבודה"],
     checkQuestions: [`מהם תנאי הקבלה העדכניים ל-${trimmed}?`, "איך נראה הסילבוס של שנה א' בפועל?"],
+    colleges: [],
     studentDay: [
       { time: "09:00", text: `הרצאת מבוא ועומק בקורס מרכזי של ${trimmed}.` },
       { time: "13:00", text: "תרגול מעשי או עבודה בקבוצה עם סטודנטים מהמחלקה." },
@@ -447,7 +502,41 @@ function inferTraits(name, data) {
     practical: has("מעשי", "פרויקט", "תרגול", "פיתוח", "התמחות", "קליני"),
     theoretical: has("תיאור", "מחקר", "קריאה", "היסטור", "משפט"),
     stability: has("רו\"ח", "חשבונ", "הנדס", "תוכנה", "רפואה", "יציבות"),
-    shortDegree: !has("4 שנים", "תואר שני", "רפואה", "התמחות")
+    shortDegree: !has("4 שנים", "תואר שני", "רפואה", "התמחות"),
+    mathReq: has("הנדס", "מחשב") ? 4 : 3,
+    workFriendly: !has("רפואה", "מחשב")
+  };
+}
+
+function parseLocationPrefs(locationText) {
+  const v = (locationText || "").toLowerCase();
+  const willingFar = v.includes("מוכן") || v.includes("לעבור") || v.includes("כל הארץ") || v.includes("مستعد") || v.includes("أي منطقة") || v.includes("open to anywhere") || v.includes("relocate");
+  const closeOnly = !willingFar && (v.includes("קרוב לבית") || v.includes("בלבד") || v.includes("قريب من البيت") || v.includes("close to home"));
+  let region = null;
+  if (v.includes("צפון") || v.includes("الشمال") || v.includes("north")) region = "צפון";
+  else if (v.includes("מרכז") || v.includes("المركز") || v.includes("center")) region = "מרכז";
+  else if (v.includes("דרום") || v.includes("الجنוב") || v.includes("الجنوب") || v.includes("south")) region = "דרום";
+  return { willingFar, closeOnly, region };
+}
+
+function filterCollegesByLocation(colleges, locationText) {
+  if (!colleges || !colleges.length) return { visible: [], filteredCount: 0, note: "" };
+  const prefs = parseLocationPrefs(locationText);
+  if (!prefs.closeOnly || !prefs.region) {
+    return {
+      visible: colleges,
+      filteredCount: 0,
+      note: prefs.willingFar ? "מוצגות גם מכללות מרוחקות בהתאם לנכונותך לנסוע או לעבור." : ""
+    };
+  }
+  const visible = colleges.filter((c) => (c.regions || []).includes(prefs.region));
+  const filteredCount = colleges.length - visible.length;
+  return {
+    visible,
+    filteredCount,
+    note: filteredCount > 0
+      ? `סוננו ${filteredCount} מכללות מרוחקות מאזור מגוריך (${prefs.region}) לפי בחירתך ללמוד קרוב לבית בלבד.`
+      : `כל המכללות המוצגות מתאימות לאזורך (${prefs.region}).`
   };
 }
 
@@ -463,79 +552,94 @@ function analyzeProfileFit(fieldName, data) {
     return words.some((w) => v.includes(w));
   };
 
-  if (p.interests) {
+  if (p.tasks) {
     maxScore += 2;
-    const likesPeople = hasAny(p.interests, "אנשים", "ناس", "people", "טיפול", "תקשורת");
-    const likesData = hasAny(p.interests, "נתונים", "מספר", "بيانات", "أرقام", "data");
-    const likesTech = hasAny(p.interests, "טכנולוג", "תכנות", "תוכנה", "تكنولوجيا", "tech");
-    const hits = [];
-    if (likesPeople && t.people) hits.push("עבודה עם אנשים");
-    if (likesData && t.numbers) hits.push("ניתוח נתונים ומספרים");
-    if (likesTech && t.tech) hits.push("טכנולוגיה ופתרון בעיות");
-    if (hits.length) {
-      score += 2;
-      items.push(`<strong>תחומי עניין (${escapeHtml(p.interests)}):</strong> התאמה ישירה — התחום כולל ${hits.join(" ו-")}.`);
+    const likesPeople = hasAny(p.tasks, "אנשים", "טיפול", "חינוך", "ناس", "people");
+    const likesNumbers = hasAny(p.tasks, "מספר", "דוחות", "כספ", "أرقام", "مالية", "numbers");
+    const likesTech = hasAny(p.tasks, "קוד", "טכנולוג", "מערכות", "برمجة", "تكنولوجيا", "coding", "tech");
+    const likesMgmt = hasAny(p.tasks, "ניהול", "צוות", "פרויקט", "إدارة", "مشاريع", "managing");
+    const hit = (likesPeople && t.people) || (likesNumbers && t.numbers) || (likesTech && t.tech) || (likesMgmt && t.people && t.numbers);
+    score += hit ? 2 : 1;
+    items.push(`<strong>סוג משימות (${escapeHtml(p.tasks)}):</strong> ${hit ? `התאמה חזקה לאופי העבודה היומיומי ב-${escapeHtml(fieldName)}.` : `כדאי לבדוק אילו תפקידים ב-${escapeHtml(fieldName)} קרובים יותר לסוג המשימות שבחרת.`}`);
+  }
+
+  if (p.academics) {
+    maxScore += 2;
+    const math5 = hasAny(p.academics, "5 יח", "5 وحدات", "5 units");
+    const math4 = hasAny(p.academics, "4 יח", "4 وحدات", "4 units");
+    const math3 = hasAny(p.academics, "3 יח", "3 وحدات", "3 units");
+    const userMath = math5 ? 5 : math4 ? 4 : math3 ? 3 : null;
+    if (userMath !== null) {
+      if (userMath >= (t.mathReq || 3)) {
+        score += 2;
+        items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> רמת המתמטיקה שלך עומדת בדרישת הסף הבסיסית של רוב המכללות בתחום.`);
+      } else {
+        score += 0.5;
+        items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> שימו לב — ב-${escapeHtml(fieldName)} נדרשות לרוב ${t.mathReq} יח"ל מתמטיקה (יידרש שיפור או מכינה).`);
+      }
     } else {
       score += 1;
-      items.push(`<strong>תחומי עניין (${escapeHtml(p.interests)}):</strong> התאמה חלקית — כדאי לבדוק אילו קורסי בחירה ב-${escapeHtml(fieldName)} נוגעים בזה.`);
+      items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> מומלץ לבדוק התאמה מדויקת במחשבון הקבלה של המכללה.`);
     }
   }
 
-  if (p.strengths) {
-    maxScore += 2;
-    const strongAnalytical = hasAny(p.strengths, "אנליט", "מתמטי", "تحليل", "analytical");
-    const strongEmpathy = hasAny(p.strengths, "הקשבה", "אמפת", "استماع", "تعاطف", "empathy", "צוות", "جماعي");
-    const strongOrg = hasAny(p.strengths, "ארגון", "ניהול זמן", "تنظيم", "organization");
-    if ((strongAnalytical && (t.numbers || t.tech)) || (strongEmpathy && t.people) || (strongOrg && (t.numbers || t.practical))) {
-      score += 2;
-      items.push(`<strong>חוזקות (${escapeHtml(p.strengths)}):</strong> החוזקות שלך מהוות יתרון משמעותי בלימודים ובמקצוע של ${escapeHtml(fieldName)}.`);
-    } else {
-      score += 1;
-      items.push(`<strong>חוזקות (${escapeHtml(p.strengths)}):</strong> יידרש שילוב של החוזקות שלך עם מיומנויות נוספות שרוכשים במהלך התואר.`);
-    }
-  }
-
-  if (p.style) {
+  if (p.exams) {
     maxScore += 1;
-    const prefersPractical = hasAny(p.style, "מעשי", "פרויקט", "تطبيق", "عملي", "projects", "hands-on");
-    const prefersTheory = hasAny(p.style, "קריאה", "תיאור", "قراءة", "نظري", "reading", "theory");
-    if ((prefersPractical && t.practical) || (prefersTheory && t.theoretical)) {
-      score += 1;
-      items.push(`<strong>סגנון למידה (${escapeHtml(p.style)}):</strong> מתאים מאוד לאופי הלמידה הנהוג ב-${escapeHtml(fieldName)}.`);
+    const calc = hasAny(p.exams, "חישוב", "נוסחאות", "לוג", "حسابات", "معادلات", "logic");
+    const read = hasAny(p.exams, "קריאה", "מחקר", "כתיבה", "قراءة", "أبحاث", "reading");
+    const proj = hasAny(p.exams, "פרויקט", "מעשי", "צוות", "مشاريع", "عملية", "hands-on");
+    const hit = (calc && (t.numbers || t.tech)) || (read && t.theoretical) || (proj && t.practical);
+    if (hit) score += 1;
+    items.push(`<strong>סגנון מבחנים (${escapeHtml(p.exams)}):</strong> ${hit ? "מתאים מאוד לאופן ההערכה והלימוד במסלול זה." : "יש לקחת בחשבון שהלימודים משלבים גם סוגי הערכה אחרים."}`);
+  }
+
+  if (p.duration) {
+    maxScore += 2;
+    const wants3 = hasAny(p.duration, "3 שנים", "מהיר", "3 سنوات", "سريع", "3 years", "fast");
+    if (wants3 && !t.shortDegree) {
+      score += 0.5;
+      items.push(`<strong>אורך מסלול (${escapeHtml(p.duration)}):</strong> שימו לב — ההכשרה המלאה ב-${escapeHtml(fieldName)} אורכת יותר מ-3 שנים (${data.duration}).`);
     } else {
-      items.push(`<strong>סגנון למידה (${escapeHtml(p.style)}):</strong> כדאי לשים לב שבתחום זה יש ${t.practical ? "דגש על תרגול ומעבדות" : "עומס קריאה ותיאוריה"}.`);
+      score += 2;
+      items.push(`<strong>אורך מסלול (${escapeHtml(p.duration)}):</strong> משך הלימודים מתאים לציפיות הזמן שהגדרת.`);
     }
   }
 
   if (p.goals) {
     maxScore += 2;
-    const wantsStability = hasAny(p.goals, "יציבות", "כלכל", "استقرار", "مالي", "stability");
-    const wantsMeaning = hasAny(p.goals, "שליחות", "משמעות", "رسالة", "إنساني", "meaning");
-    if ((wantsStability && t.stability) || (wantsMeaning && t.people)) {
-      score += 2;
-      items.push(`<strong>מטרות (${escapeHtml(p.goals)}):</strong> מסלול ${escapeHtml(fieldName)} תומך היטב במטרה שהגדרת.`);
+    const wantsStability = hasAny(p.goals, "יציבות", "שכר", "استقرار", "راتب", "stability", "salary");
+    const wantsMeaning = hasAny(p.goals, "שליחות", "עזרה", "משמעות", "رسالة", "مساعدة", "meaning");
+    const hit = (wantsStability && t.stability) || (wantsMeaning && t.people);
+    score += hit ? 2 : 1;
+    items.push(`<strong>עדיפות בקריירה (${escapeHtml(p.goals)}):</strong> ${hit ? "התחום תומך ישירות במטרה המרכזית שציינת." : "כדאי לבחון התמחויות ספציפיות בתוך התחום שמשרתות מטרה זו."}`);
+  }
+
+  if (p.budget) {
+    maxScore += 2;
+    const needsGov = hasAny(p.budget, "מתוקצב", "אוניברסיט", "مدعوماً", "جامعياً", "subsidized");
+    const needsWork = hasAny(p.budget, "לעבוד", "חלקית", "للعمل", "جزئياً", "work");
+    const notes = [];
+    if (needsGov) notes.push("יש לתת עדיפות למכללות מתוקצבות (כמו MTA, רופין או בראודה) עם שכ\"ל אוניברסיטאי.");
+    if (needsWork && !t.workFriendly) notes.push("שימו לב שהשנה הראשונה אינטנסיבית וקשה לשלב בה עבודה משמעותית.");
+    if (needsWork && t.workFriendly) notes.push("עומס הלימודים מאפשר לרוב לשלב עבודה חלקית בהמשך התואר.");
+    score += (needsWork && !t.workFriendly) ? 1 : 2;
+    items.push(`<strong>תקציב ועבודה (${escapeHtml(p.budget)}):</strong> ${notes.join(" ") || "נשמר גמיש מול אפשרויות המוסדות."}`);
+  }
+
+  if (p.location) {
+    maxScore += 1;
+    const prefs = parseLocationPrefs(p.location);
+    const collegeCheck = filterCollegesByLocation(data.colleges || [], p.location);
+    if (prefs.closeOnly && data.colleges && data.colleges.length && collegeCheck.visible.length === 0) {
+      items.push(`<strong>מיקום ונסיעה (${escapeHtml(p.location)}):</strong> במאגר הנוכחי לא נמצאה מכללה מתוך הרשימה באזורך הקרוב — בדוק/י מוסדות מקומיים או שקול/י הרחבת טווח נסיעה.`);
     } else {
       score += 1;
-      items.push(`<strong>מטרות (${escapeHtml(p.goals)}):</strong> מומלץ לבדוק אילו תפקידים ספציפיים ב-${escapeHtml(fieldName)} משרתים מטרה זו.`);
+      items.push(`<strong>מיקום ונסיעה (${escapeHtml(p.location)}):</strong> ${collegeCheck.note || "מותאם להעדפת המיקום שלך."}`);
     }
   }
 
-  if (p.constraints) {
-    maxScore += 2;
-    const budget = hasAny(p.constraints, "תקציב", "כסף", "مالي", "ميزانية", "budget");
-    const work = hasAny(p.constraints, "עבודה", "عمل", "work");
-    const shortDeg = hasAny(p.constraints, "קצר", "أقصر", "shorter");
-    const notes = [];
-    if (budget) notes.push("במגבלת תקציב — עדיפות למכללה מתוקצבת (שכ\"ל אוניברסיטאי) ובדיקת מלגות.");
-    if (work) notes.push(`לשילוב עבודה תוך כדי תואר — שימו לב לרמת העומס (${data.workload}).`);
-    if (shortDeg) notes.push(t.shortDegree ? "משך הלימודים מתאים יחסית להעדפה למסלול קצר." : "שימו לב: זהו מסלול ארוך יותר (4 שנים או דורש תואר שני/התמחות).");
-    if (notes.length) {
-      score += (!shortDeg || t.shortDegree) ? 2 : 1;
-      items.push(`<strong>אילוצים (${escapeHtml(p.constraints)}):</strong> ${notes.join(" ")}`);
-    } else {
-      score += 2;
-      items.push(`<strong>אילוצים (${escapeHtml(p.constraints)}):</strong> לא זוהה חסם מיוחד מול מסלול זה.`);
-    }
+  if (p.prep) {
+    items.push(`<strong>נכונות למכינה (${escapeHtml(p.prep)}):</strong> נלקח בחשבון מול אפשרויות קבלה חלופיות.`);
   }
 
   const ratio = maxScore ? Math.round((score / maxScore) * 100) : null;
@@ -551,27 +655,26 @@ function renderComparison() {
   const bFit = analyzeProfileFit(bName, bData);
 
   const profileBits = [
-    state.profile.interests && `עניין: ${state.profile.interests}`,
-    state.profile.strengths && `חוזקות: ${state.profile.strengths}`,
-    state.profile.style && `סגנון למידה: ${state.profile.style}`,
-    state.profile.goals && `מטרות: ${state.profile.goals}`,
-    state.profile.constraints && `אילוצים: ${state.profile.constraints}`
+    state.profile.tasks && `משימות: ${state.profile.tasks}`,
+    state.profile.academics && `רקע: ${state.profile.academics}`,
+    state.profile.duration && `משך: ${state.profile.duration}`,
+    state.profile.location && `מיקום: ${state.profile.location}`
   ].filter(Boolean);
 
   let leadText = "";
   if (aFit.ratio !== null && bFit.ratio !== null) {
     if (aFit.ratio > bFit.ratio) {
-      leadText = ` — לפי הפרופיל שהזנת, <strong>${escapeHtml(aName)}</strong> (${aFit.ratio}%) מציג התאמה מעט גבוהה יותר מ-<strong>${escapeHtml(bName)}</strong> (${bFit.ratio}%).`;
+      leadText = ` — לפי הפרופיל שהזנת, <strong>${escapeHtml(aName)}</strong> (${aFit.ratio}%) מציג התאמה גבוהה יותר מ-<strong>${escapeHtml(bName)}</strong> (${bFit.ratio}%).`;
     } else if (bFit.ratio > aFit.ratio) {
-      leadText = ` — לפי הפרופיל שהזנת, <strong>${escapeHtml(bName)}</strong> (${bFit.ratio}%) מציג התאמה מעט גבוהה יותר מ-<strong>${escapeHtml(aName)}</strong> (${aFit.ratio}%).`;
+      leadText = ` — לפי הפרופיל שהזנת, <strong>${escapeHtml(bName)}</strong> (${bFit.ratio}%) מציג התאמה גבוהה יותר מ-<strong>${escapeHtml(aName)}</strong> (${aFit.ratio}%).`;
     } else {
       leadText = ` — שני התחומים מציגים התאמה דומה (${aFit.ratio}%) לפרופיל שהזנת.`;
     }
   }
 
   els.summaryBanner.innerHTML = profileBits.length
-    ? `מבוסס על 5 תשובות הפרופיל שאישרת: ${escapeHtml(profileBits.join(" | "))}${leadText}`
-    : "לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית (כדאי לענות על השאלות להתאמה אישית).";
+    ? `מבוסס על הפרופיל שאישרת (${escapeHtml(profileBits.join(" | "))})${leadText}`
+    : "לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית.";
 
   els.comparisonCards.innerHTML = [
     renderCompareCard(aName, aData, aFit, "a"),
@@ -580,6 +683,7 @@ function renderComparison() {
 }
 
 function renderCompareCard(name, d, fit, variant) {
+  const collegeResult = filterCollegesByLocation(d.colleges || [], state.profile.location);
   return `
     <article class="result-card ${variant}">
       <h3>${escapeHtml(name)} ${fit.ratio !== null ? `<span class="college-badge">התאמה לפרופיל: ${fit.ratio}%</span>` : ""}</h3>
@@ -589,6 +693,7 @@ function renderCompareCard(name, d, fit, variant) {
         <li><strong>עומס צפוי:</strong> ${escapeHtml(d.workload)}</li>
         <li><strong>עלויות ומידע אמין:</strong> ${escapeHtml(d.costs)}</li>
         <li><strong>אפשרויות המשך ועבודה:</strong> ${escapeHtml(d.careers)}</li>
+        <li><strong>פיזור משרות בארץ (מיקום עבודה):</strong> ${escapeHtml(d.jobLocationNote)}</li>
       </ul>
       <div class="sub-block">
         <h4>התאמה אישית לפי התשובות שלך</h4>
@@ -610,12 +715,14 @@ function renderCompareCard(name, d, fit, variant) {
       </div>
       ${d.colleges && d.colleges.length ? `
       <div class="sub-block">
-        <h4>נתונים רשמיים לפי מכללות (מקורות מאומתים)</h4>
+        <h4>מכללות מתאימות (מקורות רשמיים)</h4>
+        ${collegeResult.note ? `<p class="muted">${escapeHtml(collegeResult.note)}</p>` : ""}
+        ${collegeResult.visible.length ? `
         <div class="college-list">
-          ${d.colleges.map((c) => `
+          ${collegeResult.visible.map((c) => `
             <div class="college-item">
               <div class="college-item-header">
-                <span>${escapeHtml(c.name)}</span>
+                <span>${escapeHtml(c.name)} (${escapeHtml(c.city || "")})</span>
                 <span class="college-badge">${escapeHtml(c.type)}</span>
               </div>
               <div><strong>תנאי קבלה:</strong> ${escapeHtml(c.admission)}</div>
@@ -623,15 +730,15 @@ function renderCompareCard(name, d, fit, variant) {
               <div class="muted"><strong>מקור רשמי:</strong> ${escapeHtml(c.source)}</div>
             </div>
           `).join("")}
-        </div>
+        </div>` : `<p class="muted">לא נמצאו מכללות מהמאגר באזור זה — ניתן לשנות בשלב 2 ל"מוכן לנסוע/לעבור" כדי לראות גם מכללות רחוקות.</p>`}
       </div>` : ""}
     </article>
   `;
 }
 
 function renderFutures() {
-  const aName = els.fieldA.value.trim() || "תחום א'";
-  const bName = els.fieldB.value.trim() || "תחום ב'";
+  const aName = els.fieldA.value.trim() || "מקצוע ראשון";
+  const bName = els.fieldB.value.trim() || "מקצוע שני";
   const aData = getFieldData(aName);
   const bData = getFieldData(bName);
   const key = state.careerMode === "student" ? "studentDay" : "careerDay";
@@ -721,7 +828,7 @@ els.voiceBtn.addEventListener("click", () => {
 
 document.getElementById("back-to-1").addEventListener("click", () => goToStep(1));
 document.getElementById("clear-profile-btn").addEventListener("click", () => {
-  state.profile = { interests: "", strengths: "", style: "", goals: "", constraints: "" };
+  state.profile = { tasks: "", academics: "", exams: "", duration: "", goals: "", budget: "", location: "", prep: "" };
   syncProfileToInputs();
 });
 document.getElementById("confirm-profile-btn").addEventListener("click", () => {
