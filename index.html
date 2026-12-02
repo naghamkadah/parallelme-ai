@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParallelMe AI — יועץ AI אישי לבחירה בין שני תחומי לימוד</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">PM</div>
+        <div>
+          <h1 id="brand-title">ParallelMe AI</h1>
+          <p id="brand-subtitle">לא רק לבחור מה ללמוד — אלא להבין איך כל בחירה עשויה להשתלב בחיים שלי.</p>
+        </div>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="he">עברית</button>
+        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+    </header>
+
+    <nav class="stepper" aria-label="שלבי התהליך">
+      <button type="button" class="step-pill active" data-step="1"><span class="step-num">1</span><span data-i18n="step1Label">היכרות</span></button>
+      <button type="button" class="step-pill" data-step="2"><span class="step-num">2</span><span data-i18n="step2Label">פרופיל אישי</span></button>
+      <button type="button" class="step-pill" data-step="3"><span class="step-num">3</span><span data-i18n="step3Label">שני תחומים</span></button>
+      <button type="button" class="step-pill" data-step="4"><span class="step-num">4</span><span data-i18n="step4Label">השוואה וייעוץ</span></button>
+      <button type="button" class="step-pill" data-step="5"><span class="step-num">5</span><span data-i18n="step5Label">שני עתידים</span></button>
+    </nav>
+
+    <main class="card-container">
+      <!-- STEP 1: Gradual Onboarding -->
+      <section id="step-1" class="step-panel active">
+        <div class="panel-header">
+          <span class="tag" data-i18n="step1Tag">שלב 1 מתוך 5</span>
+          <h2 data-i18n="step1Title">היכרות קצרה איתך</h2>
+          <p class="muted" data-i18n="step1Desc">שאלה אחת בכל פעם. אפשר לדלג על שאלות לא הכרחיות או להשתמש בקלט קולי בדפדפנים תומכים.</p>
+        </div>
+
+        <div class="progress-track">
+          <div id="question-progress" class="progress-fill" style="width: 20%;"></div>
+        </div>
+
+        <div class="question-box">
+          <div id="question-counter" class="question-counter">שאלה 1 מתוך 5</div>
+          <h3 id="question-text"></h3>
+          <div class="input-row">
+            <textarea id="question-input" rows="3" placeholder=""></textarea>
+            <button type="button" id="voice-btn" class="icon-btn" title="קלט קולי">🎙️</button>
+          </div>
+          <div id="quick-chips" class="chips-row"></div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="prev-q-btn" class="btn secondary" data-i18n="prevBtn">הקודם</button>
+          <div class="actions-right">
+            <button type="button" id="skip-q-btn" class="btn ghost" data-i18n="skipBtn">דלג</button>
+            <button type="button" id="next-q-btn" class="btn primary" data-i18n="nextBtn">הבא</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Profile Confirmation -->
+      <section id="step-2" class="step-panel">
+        <div class="panel-header">
+          <span class="tag" data-i18n="step2Tag">שלב 2 מתוך 5</span>
+          <h2 data-i18n="step2Title">אישור הפרופיל האישי שלך</h2>
+          <p class="muted" data-i18n="step2Desc">בדוק/י וערכ/י את הפרטים שמסרת. המערכת אינה ממציאה עובדות — ההשוואה תתבסס רק על מה שתאשר/י כאן.</p>
+        </div>
+
+        <div class="profile-grid">
+          <label class="field-card">
+            <span data-i18n="lblInterests">תחומי עניין</span>
+            <input type="text" id="prof-interests" />
+          </label>
+          <label class="field-card">
+            <span data-i18n="lblStrengths">חוזקות ויכולות</span>
+            <input type="text" id="prof-strengths" />
+          </label>
+          <label class="field-card">
+            <span data-i18n="lblStyle">סגנון למידה מועדף</span>
+            <input type="text" id="prof-style" />
+          </label>
+          <label class="field-card">
+            <span data-i18n="lblGoals">מטרות תעסוקתיות ואישיות</span>
+            <input type="text" id="prof-goals" />
+          </label>
+          <label class="field-card full">
+            <span data-i18n="lblConstraints">אילוצים (תקציב, זמן, מיקום וכד')</span>
+            <input type="text" id="prof-constraints" />
+          </label>
+        </div>
+
+        <label class="consent-box">
+          <input type="checkbox" id="consent-check" checked />
+          <span data-i18n="consentText">אני מאשר/ת שימוש בנתונים שהזנתי לצורך ההשוואה וההדמיה (נשמר מקומית בדפדפן בלבד, וניתן לעריכה או מחיקה בכל רגע).</span>
+        </label>
+
+        <div class="actions-row">
+          <button type="button" id="back-to-1" class="btn secondary" data-i18n="backBtn">חזרה</button>
+          <div class="actions-right">
+            <button type="button" id="clear-profile-btn" class="btn ghost" data-i18n="clearBtn">נקה נתונים</button>
+            <button type="button" id="confirm-profile-btn" class="btn primary" data-i18n="confirmProfileBtn">אשר פרופיל והמשך</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Choose Two Fields -->
+      <section id="step-3" class="step-panel">
+        <div class="panel-header">
+          <span class="tag" data-i18n="step3Tag">שלב 3 מתוך 5</span>
+          <h2 data-i18n="step3Title">בחירה בין שני תחומי לימוד</h2>
+          <p class="muted" data-i18n="step3Desc">בחר/י זוג דוגמה מוכן או הזנ/י כל שני תחומי לימוד שברצונך להשוות.</p>
+        </div>
+
+        <div class="presets-row">
+          <button type="button" class="preset-btn" data-a="חשבונאות" data-b="פסיכולוגיה">חשבונאות ↔ פסיכולוגיה</button>
+          <button type="button" class="preset-btn" data-a="מדעי המחשב" data-b="הנדסת תעשייה וניהול">מדעי המחשב ↔ תעשייה וניהול</button>
+          <button type="button" class="preset-btn" data-a="רפואה" data-b="ביולוגיה">רפואה ↔ ביולוגיה</button>
+        </div>
+
+        <div class="versus-grid">
+          <div class="versus-card option-a">
+            <span class="versus-badge">A</span>
+            <label for="field-a" data-i18n="fieldALabel">תחום לימוד ראשון</label>
+            <input type="text" id="field-a" value="חשבונאות" />
+          </div>
+          <div class="vs-circle">VS</div>
+          <div class="versus-card option-b">
+            <span class="versus-badge">B</span>
+            <label for="field-b" data-i18n="fieldBLabel">תחום לימוד שני</label>
+            <input type="text" id="field-b" value="פסיכולוגיה" />
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="back-to-2" class="btn secondary" data-i18n="backBtn">חזרה</button>
+          <button type="button" id="compare-btn" class="btn primary" data-i18n="compareBtn">צור השוואה מותאמת אישית</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Balanced Comparison & Advice -->
+      <section id="step-4" class="step-panel">
+        <div class="panel-header">
+          <span class="tag" data-i18n="step4Tag">שלב 4 מתוך 5</span>
+          <h2 id="compare-heading">השוואה אישית וייעוץ מאוזן</h2>
+          <p class="muted" data-i18n="step4Desc">ההשוואה משלבת נתונים לימודיים לצד התאמה לפרופיל שאישרת. נתונים רשמיים כמו סף קבלה ושכר לימוד דורשים בדיקה מול מוסד הלימודים.</p>
+        </div>
+
+        <div id="profile-summary-banner" class="summary-banner"></div>
+        <div id="comparison-cards" class="comparison-grid"></div>
+
+        <div class="actions-row">
+          <button type="button" id="back-to-3" class="btn secondary" data-i18n="backBtn">חזרה</button>
+          <button type="button" id="to-futures-btn" class="btn primary" data-i18n="toFuturesBtn">צפה בהדמיית שני העתידים ←</button>
+        </div>
+      </section>
+
+      <!-- STEP 5: Two Possible Futures -->
+      <section id="step-5" class="step-panel">
+        <div class="panel-header">
+          <span class="tag" data-i18n="step5Tag">שלב 5 מתוך 5</span>
+          <h2 data-i18n="step5Title">שני עתידים אפשריים</h2>
+          <p class="muted" data-i18n="step5Desc">הדמיה חווייתית של יום בחיי סטודנט ויום בחיים המקצועיים בכל אחד משני המסלולים.</p>
+        </div>
+
+        <div class="mode-toggle" role="group">
+          <button type="button" class="toggle-btn active" data-mode="student" data-i18n="studentDayBtn">🎓 יום בחיי סטודנט</button>
+          <button type="button" class="toggle-btn" data-mode="career" data-i18n="careerDayBtn">💼 יום בחיים המקצועיים</button>
+        </div>
+
+        <div id="futures-grid" class="comparison-grid"></div>
+
+        <div class="disclaimer-box" data-i18n="disclaimerText">
+          ⚠️ <strong>גבולות המערכת ואחריות:</strong> ההמלצות והתרחישים הם אמצעים לחשיבה ולהמחשה בלבד — לא תחזית לעתיד, לא אבחון פסיכולוגי מוסמך ולא תחליף לייעוץ לימודים אנושי. ההחלטה הסופית היא שלך בלבד.
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="back-to-4" class="btn secondary" data-i18n="backBtn">חזרה להשוואה</button>
+          <button type="button" id="restart-btn" class="btn primary" data-i18n="restartBtn">התחל השוואה חדשה</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
