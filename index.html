@@ -32,6 +32,14 @@
       </div>
     </header>
 
+    <section class="hero-banner">
+      <div class="hero-overlay">
+        <span class="hero-kicker" data-i18n="heroKicker">✦ חקר מסלולי עתיד אישיים</span>
+        <h2 data-i18n="heroTitle">מגלים איך כל בחירת לימודים נראית בחיים האמיתיים</h2>
+        <p data-i18n="heroDesc">מסע קצר ומדויק של 8 שאלות, השוואה אובייקטיבית בין מכללות, והדמיה של שני עתידים אפשריים.</p>
+      </div>
+    </section>
+
     <nav class="stepper" aria-label="שלבי התהליך">
       <button type="button" class="step-pill active" data-step="1"><span class="step-num">1</span><span data-i18n="step1Label">היכרות</span></button>
       <button type="button" class="step-pill" data-step="2"><span class="step-num">2</span><span data-i18n="step2Label">פרופיל אישי</span></button>
@@ -50,17 +58,28 @@
         </div>
 
         <div class="progress-track">
-          <div id="question-progress" class="progress-fill" style="width: 20%;"></div>
+          <div id="question-progress" class="progress-fill" style="width: 12.5%;"></div>
         </div>
 
-        <div class="question-box">
-          <div id="question-counter" class="question-counter">שאלה 1 מתוך 5</div>
-          <h3 id="question-text"></h3>
-          <div class="input-row">
-            <textarea id="question-input" rows="3" placeholder=""></textarea>
-            <button type="button" id="voice-btn" class="icon-btn" title="קלט קולי">🎙️</button>
+        <div class="exploration-stage">
+          <div class="question-box">
+            <div id="question-counter" class="question-counter">1 / 8</div>
+            <h3 id="question-text"></h3>
+            <div id="quick-chips" class="choice-grid"></div>
+            <div class="input-row">
+              <textarea id="question-input" rows="2" placeholder=""></textarea>
+              <button type="button" id="voice-btn" class="icon-btn" title="קלט קולי">🎙️</button>
+            </div>
           </div>
-          <div id="quick-chips" class="chips-row"></div>
+
+          <aside class="compass-panel" aria-live="polite">
+            <div class="compass-header">
+              <span>🧭</span>
+              <h4 data-i18n="compassTitle">מצפן העתיד המתגבש שלך</h4>
+            </div>
+            <p class="muted compass-sub" data-i18n="compassSub">כל תשובה מחדדת את ההתאמה בין שני התחומים.</p>
+            <ul id="compass-list" class="compass-list"></ul>
+          </aside>
         </div>
 
         <div class="actions-row">
