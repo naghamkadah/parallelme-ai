@@ -25,13 +25,16 @@
   box-sizing: border-box;
 }
 
+[hidden], .ai-btn[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   background:
-    radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.10), transparent 38%),
-    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.10), transparent 36%),
-    linear-gradient(180deg, #f8faff 0%, #f1f5f9 100%);
+    linear-gradient(180deg, rgba(248, 250, 255, 0.90) 0%, rgba(241, 245, 249, 0.96) 55%, #f1f5f9 100%),
+    url("assets/hero-future.jpg") center top / cover no-repeat fixed;
   color: var(--text);
   min-height: 100vh;
   line-height: 1.6;
@@ -158,6 +161,149 @@ body {
 .status-dot.connected {
   background: var(--success);
   box-shadow: 0 0 8px rgba(5, 150, 105, 0.45);
+}
+
+.hero-banner {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 20px;
+  min-height: 185px;
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 255, 0.80) 55%, rgba(224, 242, 254, 0.45) 100%),
+    url("assets/hero-future.jpg") center center / cover no-repeat;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+}
+
+.hero-overlay {
+  padding: 24px 28px;
+  max-width: 650px;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.hero-overlay h2 {
+  margin: 0 0 6px;
+  font-size: 1.48rem;
+  color: #0f172a;
+}
+
+.hero-overlay p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.exploration-stage {
+  display: grid;
+  grid-template-columns: 1.45fr 0.95fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.choice-card {
+  text-align: start;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: all 0.16s ease;
+}
+
+.choice-card:hover {
+  border-color: var(--primary-light);
+  background: #f5f7ff;
+  transform: translateY(-1px);
+}
+
+.choice-card.selected {
+  border-color: var(--primary);
+  background: #eef2ff;
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(55, 48, 163, 0.14);
+}
+
+.compass-panel {
+  background: linear-gradient(180deg, #f8faff 0%, #eef2ff 100%);
+  border: 1px solid #c7d2fe;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.compass-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.compass-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.compass-sub {
+  font-size: 0.84rem;
+  margin-bottom: 12px;
+}
+
+.compass-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.compass-item {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 0.83rem;
+}
+
+.compass-item.filled {
+  border-inline-start: 3px solid var(--success);
+}
+
+.compass-item-label {
+  font-weight: 700;
+  color: #334155;
+  display: block;
+}
+
+.compass-item-val {
+  color: var(--muted);
 }
 
 .stepper {
@@ -685,6 +831,8 @@ textarea:focus, input[type="text"]:focus, input[type="password"]:focus {
     padding: 18px;
   }
 
+  .exploration-stage,
+  .choice-grid,
   .profile-grid,
   .versus-grid,
   .comparison-grid {
