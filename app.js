@@ -7,6 +7,10 @@ const I18N = {
     heroDesc: "מסע קצר ומדויק של 8 שאלות, השוואה אובייקטיבית בין מכללות, והדמיה של שני עתידים אפשריים.",
     compassTitle: "מצפן העתיד המתגבש שלך",
     compassSub: "כל תשובה מחדדת את ההתאמה בין שני התחומים.",
+    settingsBtn: "הגדרות",
+    settingsTitle: "⚙️ הגדרות",
+    settingsLangLabel: "בחירת שפה",
+    doneBtn: "סיום",
     step1Label: "היכרות",
     step2Label: "פרופיל אישי",
     step3Label: "שני תחומים",
@@ -73,6 +77,10 @@ const I18N = {
     heroDesc: "رحلة قصيرة ودقيقة من 8 أسئلة، مقارنة موضوعية بين الكليات، ومحاكاة لمستقبلين محتملين.",
     compassTitle: "بوصلة مستقبلك المتشكّلة",
     compassSub: "كل إجابة ترفع دقة الملاءمة بين التخصصين.",
+    settingsBtn: "الإعدادات",
+    settingsTitle: "⚙️ الإعدادات",
+    settingsLangLabel: "اختيار اللغة",
+    doneBtn: "تم",
     step1Label: "التعارف",
     step2Label: "الملف الشخصي",
     step3Label: "التخصصان",
@@ -139,6 +147,10 @@ const I18N = {
     heroDesc: "A focused 8-question journey, objective college comparisons, and two possible future simulations.",
     compassTitle: "Your Emerging Future Compass",
     compassSub: "Each answer sharpens the match between your two fields.",
+    settingsBtn: "Settings",
+    settingsTitle: "⚙️ Settings",
+    settingsLangLabel: "Language",
+    doneBtn: "Done",
     step1Label: "Onboarding",
     step2Label: "Profile",
     step3Label: "Two Fields",
@@ -1046,6 +1058,17 @@ document.querySelectorAll(".toggle-btn").forEach((btn) => {
     document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.toggle("active", b === btn));
     renderFutures();
   });
+});
+
+const settingsModal = document.getElementById("settings-modal");
+document.getElementById("open-settings-btn").addEventListener("click", () => {
+  settingsModal.hidden = false;
+});
+document.getElementById("close-settings-modal").addEventListener("click", () => {
+  settingsModal.hidden = true;
+});
+document.getElementById("done-settings-btn").addEventListener("click", () => {
+  settingsModal.hidden = true;
 });
 
 const aiModal = document.getElementById("ai-modal");
