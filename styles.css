@@ -408,6 +408,38 @@ textarea:focus, input[type="text"]:focus {
   font-size: 0.9rem;
 }
 
+.college-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.college-item {
+  background: rgba(11, 16, 32, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+}
+
+.college-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.college-badge {
+  font-size: 0.74rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent-a);
+}
+
 .mode-toggle {
   display: inline-flex;
   background: var(--surface-2);
