@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ParallelMe AI — יועץ AI אישי לבחירה בין שני תחומי לימוד</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <div class="app-shell">
@@ -30,10 +30,9 @@
 
     <nav class="stepper" aria-label="שלבי התהליך">
       <button type="button" class="step-pill active" data-step="1"><span class="step-num">1</span><span data-i18n="step1Label">היכרות</span></button>
-      <button type="button" class="step-pill" data-step="2"><span class="step-num">2</span><span data-i18n="step2Label">פרופיל אישי</span></button>
-      <button type="button" class="step-pill" data-step="3"><span class="step-num">3</span><span data-i18n="step3Label">שני תחומים</span></button>
-      <button type="button" class="step-pill" data-step="4"><span class="step-num">4</span><span data-i18n="step4Label">השוואה וייעוץ</span></button>
-      <button type="button" class="step-pill" data-step="5"><span class="step-num">5</span><span data-i18n="step5Label">שני עתידים</span></button>
+      <button type="button" class="step-pill" data-step="3"><span class="step-num">2</span><span data-i18n="step3Label">שני תחומים</span></button>
+      <button type="button" class="step-pill" data-step="4"><span class="step-num">3</span><span data-i18n="step4Label">השוואה וייעוץ</span></button>
+      <button type="button" class="step-pill" data-step="5"><span class="step-num">4</span><span data-i18n="step5Label">שני עתידים</span></button>
     </nav>
 
     <main class="card-container">
@@ -66,63 +65,6 @@
           <div class="actions-right">
             <button type="button" id="skip-q-btn" class="btn ghost" data-i18n="skipBtn">דלג</button>
             <button type="button" id="next-q-btn" class="btn primary" data-i18n="nextBtn">הבא</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- STEP 2: Profile Confirmation -->
-      <section id="step-2" class="step-panel">
-        <div class="panel-header">
-          <span class="tag" data-i18n="step2Tag">שלב 2 מתוך 5</span>
-          <h2 data-i18n="step2Title">אישור הפרופיל האישי שלך</h2>
-          <p class="muted" data-i18n="step2Desc">בדוק/י וערכ/י את הפרטים שמסרת. המערכת אינה ממציאה עובדות — ההשוואה תתבסס רק על מה שתאשר/י כאן.</p>
-        </div>
-
-        <div class="profile-grid">
-          <label class="field-card">
-            <span data-i18n="lblTasks">סוג המשימות המועדף ביום-יום</span>
-            <input type="text" id="prof-tasks" />
-          </label>
-          <label class="field-card">
-            <span data-i18n="lblAcademics">רקע אקדמי (מתמטיקה, אנגלית ופסיכומטרי)</span>
-            <input type="text" id="prof-academics" />
-          </label>
-          <label class="field-card">
-            <span data-i18n="lblExams">סגנון למידה ומבחנים</span>
-            <input type="text" id="prof-exams" />
-          </label>
-          <label class="field-card">
-            <span data-i18n="lblDuration">אורך מסלול והשקעת זמן</span>
-            <input type="text" id="prof-duration" />
-          </label>
-          <label class="field-card">
-            <span data-i18n="lblGoals">העדיפות המרכזית בקריירה</span>
-            <input type="text" id="prof-goals" />
-          </label>
-          <label class="field-card">
-            <span data-i18n="lblBudget">תקציב ושילוב עבודה בתואר</span>
-            <input type="text" id="prof-budget" />
-          </label>
-          <label class="field-card">
-            <span data-i18n="lblLocation">אזור מגורים ונכונות לנסיעה/מעבר</span>
-            <input type="text" id="prof-location" />
-          </label>
-          <label class="field-card">
-            <span data-i18n="lblPrep">נכונות למכינה / מסלול מתוגבר</span>
-            <input type="text" id="prof-prep" />
-          </label>
-        </div>
-
-        <label class="consent-box">
-          <input type="checkbox" id="consent-check" checked />
-          <span data-i18n="consentText">אני מאשר/ת שימוש בנתונים שהזנתי לצורך ההשוואה וההדמיה (נשמר מקומית בדפדפן בלבד, וניתן לעריכה או מחיקה בכל רגע).</span>
-        </label>
-
-        <div class="actions-row">
-          <button type="button" id="back-to-1" class="btn secondary" data-i18n="backBtn">חזרה</button>
-          <div class="actions-right">
-            <button type="button" id="clear-profile-btn" class="btn ghost" data-i18n="clearBtn">נקה נתונים</button>
-            <button type="button" id="confirm-profile-btn" class="btn primary" data-i18n="confirmProfileBtn">אשר פרופיל והמשך</button>
           </div>
         </div>
       </section>
@@ -206,11 +148,12 @@
   </div>
 
   <div id="settings-modal" class="modal-backdrop" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-card settings-card" role="dialog" aria-modal="true">
       <div class="modal-header">
         <h3 data-i18n="settingsTitle">⚙️ הגדרות</h3>
         <button type="button" id="close-settings-modal" class="icon-btn">✕</button>
       </div>
+
       <div class="sub-block">
         <h4 data-i18n="settingsLangLabel">בחירת שפה</h4>
         <div class="lang-switcher modal-lang-switcher" role="group" aria-label="Language switcher">
@@ -219,6 +162,82 @@
           <button type="button" class="lang-btn" data-lang="en">English</button>
         </div>
       </div>
+
+      <hr class="settings-divider" />
+
+      <div class="sub-block">
+        <button type="button" id="toggle-profile-btn" class="btn secondary profile-toggle-btn">
+          <span>👤</span>
+          <span data-i18n="step2Label">פרופיל אישי</span>
+        </button>
+
+        <div id="settings-profile-section" class="settings-profile-section" hidden>
+          <p class="muted" data-i18n="step2Desc">בדוק/י וערכ/י את הפרטים שלך. התמונה והפרטים נשמרים אך ורק במכשיר שלך — אף משתמש אחר לא יכול לראות אותם.</p>
+
+          <div class="profile-avatar-row">
+            <div id="avatar-preview" class="avatar-preview">👤</div>
+            <div class="avatar-controls">
+              <label for="prof-avatar-input" class="btn secondary" data-i18n="uploadPhotoBtn">העלאת תמונה אישית</label>
+              <input type="file" id="prof-avatar-input" accept="image/*" hidden />
+              <button type="button" id="remove-avatar-btn" class="btn ghost" data-i18n="removePhotoBtn">הסר תמונה</button>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <label class="field-card">
+              <span data-i18n="lblFirstName">שם פרטי</span>
+              <input type="text" id="prof-first-name" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblLastName">שם משפחה</span>
+              <input type="text" id="prof-last-name" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblTasks">סוג המשימות המועדף ביום-יום</span>
+              <input type="text" id="prof-tasks" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblAcademics">רקע אקדמי (מתמטיקה, אנגלית ופסיכומטרי)</span>
+              <input type="text" id="prof-academics" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblExams">סגנון למידה ומבחנים</span>
+              <input type="text" id="prof-exams" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblDuration">אורך מסלול והשקעת זמן</span>
+              <input type="text" id="prof-duration" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblGoals">העדיפות המרכזית בקריירה</span>
+              <input type="text" id="prof-goals" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblBudget">תקציב ושילוב עבודה בתואר</span>
+              <input type="text" id="prof-budget" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblLocation">אזור מגורים ונכונות לנסיעה/מעבר</span>
+              <input type="text" id="prof-location" />
+            </label>
+            <label class="field-card">
+              <span data-i18n="lblPrep">נכונות למכינה / מסלול מתוגבר</span>
+              <input type="text" id="prof-prep" />
+            </label>
+          </div>
+
+          <label class="consent-box">
+            <input type="checkbox" id="consent-check" checked />
+            <span data-i18n="consentText">אני מאשר/ת שימוש בנתונים שהזנתי לצורך ההשוואה וההדמיה (נשמר מקומית בדפדפן בלבד, וניתן לעריכה או מחיקה בכל רגע).</span>
+          </label>
+
+          <div class="actions-row">
+            <button type="button" id="clear-profile-btn" class="btn ghost" data-i18n="clearBtn">נקה נתונים</button>
+            <button type="button" id="save-profile-btn" class="btn primary" data-i18n="saveProfileBtn">שמור פרופיל אישי</button>
+          </div>
+        </div>
+      </div>
+
       <div class="actions-row">
         <span></span>
         <button type="button" id="done-settings-btn" class="btn primary" data-i18n="doneBtn">סיום</button>
@@ -244,6 +263,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
