@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ParallelMe AI — יועץ AI אישי לבחירה בין שני תחומי לימוד</title>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div class="app-shell">
@@ -263,6 +263,27 @@
     </div>
   </div>
 
-  <script src="app.js?v=7"></script>
+  <div id="video-modal" class="modal-backdrop" hidden>
+    <div class="modal-card video-modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="video-modal-title">🎬 סרטון AI — הדמיית העתיד שלך</h3>
+        <button type="button" id="close-video-modal" class="icon-btn">✕</button>
+      </div>
+      <p id="video-status-text" class="muted"></p>
+      <div class="video-stage">
+        <canvas id="ai-video-canvas" width="800" height="450"></canvas>
+      </div>
+      <div id="video-caption-box" class="video-caption-box"></div>
+      <div class="actions-row video-controls">
+        <div class="actions-right">
+          <button type="button" id="video-play-btn" class="btn primary">⏯️ נגן / השהה</button>
+          <button type="button" id="video-voice-btn" class="btn secondary">🔊 קריינות</button>
+        </div>
+        <button type="button" id="video-download-btn" class="btn secondary">⬇️ הורד סרטון</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=8"></script>
 </body>
 </html>
