@@ -999,8 +999,23 @@ document.querySelectorAll(".toggle-btn").forEach((btn) => {
 
 const aiModal = document.getElementById("ai-modal");
 const geminiKeyInput = document.getElementById("gemini-key-input");
+const aiSettingsBtn = document.getElementById("ai-settings-btn");
 
-document.getElementById("ai-settings-btn").addEventListener("click", () => {
+if (new URLSearchParams(window.location.search).get("admin") === "1") {
+  aiSettingsBtn.hidden = false;
+}
+
+let logoClicks = 0;
+document.querySelector(".logo-badge").addEventListener("click", () => {
+  logoClicks += 1;
+  if (logoClicks >= 3) {
+    logoClicks = 0;
+    geminiKeyInput.value = getGeminiKey();
+    aiModal.hidden = false;
+  }
+});
+
+aiSettingsBtn.addEventListener("click", () => {
   geminiKeyInput.value = getGeminiKey();
   aiModal.hidden = false;
 });
