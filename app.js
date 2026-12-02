@@ -1233,8 +1233,25 @@ let videoState = {
   elapsedOffset: 0,
   rafId: null,
   lastSpokenIndex: -1,
-  avatarImg: null
+  avatarImg: null,
+  sceneImages: {}
 };
+
+async function loadSceneImages() {
+  const map = {
+    home: "assets/scene-home.jpg",
+    campus: "assets/scene-campus.jpg",
+    work: "assets/scene-work.jpg",
+    evening: "assets/scene-evening.jpg"
+  };
+  await Promise.all(Object.entries(map).map(([k, src]) => new Promise((resolve) => {
+    if (videoState.sceneImages[k]) return resolve();
+    const img = new Image();
+    img.onload = () => { videoState.sceneImages[k] = img; resolve(); };
+    img.onerror = resolve;
+    img.src = src;
+  })));
+}
 
 function stopVideoPlayback() {
   videoState.playing = false;
@@ -1336,268 +1353,124 @@ Requirements:
   ];
 }
 
-function drawCharacterWalking(cx, groundY, walkPhase, scale = 1) {
-  videoCtx.save();
-  videoCtx.translate(cx, groundY);
-  videoCtx.scale(scale, scale);
-
-  const legSwing = Math.sin(walkPhase) * 12;
-  const bob = Math.abs(Math.cos(walkPhase)) * 4;
-
-  // Shadow
-  videoCtx.fillStyle = "rgba(15, 23, 42, 0.18)";
-  videoCtx.beginPath();
-  videoCtx.ellipse(0, 0, 26, 7, 0, 0, Math.PI * 2);
-  videoCtx.fill();
-
-  // Legs
-  videoCtx.strokeStyle = "#1e293b";
-  videoCtx.lineWidth = 7;
-  videoCtx.lineCap = "round";
-  videoCtx.beginPath();
-  videoCtx.moveTo(-6, -34 - bob);
-  videoCtx.lineTo(-6 - legSwing, -4);
-  videoCtx.moveTo(6, -34 - bob);
-  videoCtx.lineTo(6 + legSwing, -4);
-  videoCtx.stroke();
-
-  // Torso (smart blazer/shirt)
-  videoCtx.fillStyle = "#3730a3";
-  videoCtx.beginPath();
-  videoCtx.roundRect(-18, -76 - bob, 36, 46, 12);
-  videoCtx.fill();
-
-  // Arms
-  videoCtx.strokeStyle = "#4f46e5";
-  videoCtx.lineWidth = 6;
-  videoCtx.beginPath();
-  videoCtx.moveTo(-16, -68 - bob);
-  videoCtx.lineTo(-24 + legSwing * 0.6, -42 - bob);
-  videoCtx.moveTo(16, -68 - bob);
-  videoCtx.lineTo(24 - legSwing * 0.6, -42 - bob);
-  videoCtx.stroke();
-
-  // Head / User's uploaded photo!
-  const headY = -104 - bob;
-  const r = 28;
-  videoCtx.save();
-  videoCtx.beginPath();
-  videoCtx.arc(0, headY, r + 3, 0, Math.PI * 2);
-  videoCtx.fillStyle = "#ffffff";
-  videoCtx.fill();
-  videoCtx.beginPath();
-  videoCtx.arc(0, headY, r, 0, Math.PI * 2);
-  videoCtx.clip();
-
-  if (videoState.avatarImg) {
-    videoCtx.drawImage(videoState.avatarImg, -r, headY - r, r * 2, r * 2);
-  } else {
-    videoCtx.fillStyle = "#fde68a";
-    videoCtx.fillRect(-r, headY - r, r * 2, r * 2);
-    videoCtx.fillStyle = "#1e293b";
-    videoCtx.beginPath();
-    videoCtx.arc(-8, headY - 4, 3, 0, Math.PI * 2);
-    videoCtx.arc(8, headY - 4, 3, 0, Math.PI * 2);
-    videoCtx.fill();
-    videoCtx.beginPath();
-    videoCtx.arc(0, headY + 4, 9, 0.15 * Math.PI, 0.85 * Math.PI);
-    videoCtx.lineWidth = 2.5;
-    videoCtx.strokeStyle = "#1e293b";
-    videoCtx.stroke();
-  }
-  videoCtx.restore();
-  videoCtx.restore();
-}
-
 function drawSceneFrame(scene, progress, elapsedSec) {
   const w = videoCanvas.width;
   const h = videoCanvas.height;
-  const localT = (elapsedSec % 7.5) / 7.5;
+  const sceneDur = 7.5;
+  const localT = (elapsedSec % sceneDur) / sceneDur;
 
-  // 1. Sky gradient per scene
-  const sky = videoCtx.createLinearGradient(0, 0, 0, h);
-  if (scene.theme === "home") {
-    sky.addColorStop(0, "#bae6fd");
-    sky.addColorStop(0.65, "#fef3c7");
-    sky.addColorStop(1, "#fde68a");
-  } else if (scene.theme === "campus") {
-    sky.addColorStop(0, "#7dd3fc");
-    sky.addColorStop(1, "#eef2ff");
-  } else if (scene.theme === "work") {
-    sky.addColorStop(0, "#e0e7ff");
-    sky.addColorStop(1, "#f8fafc");
-  } else {
-    sky.addColorStop(0, "#312e81");
-    sky.addColorStop(0.55, "#fb923c");
-    sky.addColorStop(1, "#fde68a");
-  }
-  videoCtx.fillStyle = sky;
+  // Fade transition at start/end of each scene
+  let alpha = 1;
+  if (localT < 0.12) alpha = localT / 0.12;
+  else if (localT > 0.88) alpha = (1 - localT) / 0.12;
+
+  videoCtx.fillStyle = "#0f172a";
   videoCtx.fillRect(0, 0, w, h);
 
-  // Sun / Sunset & drifting clouds
-  const sunY = scene.theme === "evening" ? 150 + localT * 40 : 88 - localT * 18;
+  const bgImg = videoState.sceneImages[scene.theme];
   videoCtx.save();
-  videoCtx.fillStyle = scene.theme === "evening" ? "rgba(251, 146, 60, 0.9)" : "rgba(253, 224, 71, 0.95)";
-  videoCtx.shadowColor = "#fbbf24";
-  videoCtx.shadowBlur = 35;
+  videoCtx.globalAlpha = Math.max(0.15, Math.min(1, alpha));
+
+  if (bgImg && bgImg.naturalWidth) {
+    // Smooth cinematic Ken Burns zoom & pan
+    const zoom = 1.03 + localT * 0.10;
+    const panX = (localT - 0.5) * 26 * (scene.theme === "evening" ? -1 : 1);
+    const panY = (localT - 0.5) * -12;
+    const imgRatio = bgImg.naturalWidth / bgImg.naturalHeight;
+    const canvasRatio = w / h;
+    let drawW = w * zoom;
+    let drawH = h * zoom;
+    if (imgRatio > canvasRatio) {
+      drawW = drawH * imgRatio;
+    } else {
+      drawH = drawW / imgRatio;
+    }
+    const dx = (w - drawW) / 2 + panX;
+    const dy = (h - drawH) / 2 + panY;
+    videoCtx.drawImage(bgImg, dx, dy, drawW, drawH);
+  }
+  videoCtx.restore();
+
+  // Subtle cinematic gradient vignette for crisp text readability
+  const vig = videoCtx.createLinearGradient(0, 0, 0, h);
+  vig.addColorStop(0, "rgba(15, 23, 42, 0.25)");
+  vig.addColorStop(0.5, "rgba(15, 23, 42, 0.05)");
+  vig.addColorStop(1, "rgba(15, 23, 42, 0.82)");
+  videoCtx.fillStyle = vig;
+  videoCtx.fillRect(0, 0, w, h);
+
+  // Subtle warm light bokeh
+  videoCtx.save();
+  for (let i = 0; i < 6; i++) {
+    const bx = ((i * 145 + elapsedSec * 14) % (w + 40)) - 20;
+    const by = 80 + Math.sin(elapsedSec * 0.9 + i) * 35 + i * 28;
+    videoCtx.fillStyle = "rgba(255, 255, 255, 0.10)";
+    videoCtx.beginPath();
+    videoCtx.arc(bx, by, 6 + (i % 3) * 4, 0, Math.PI * 2);
+    videoCtx.fill();
+  }
+  videoCtx.restore();
+
+  // Refined user profile portrait badge in top-right corner
+  const badgeX = w - 62;
+  const badgeY = 58;
+  const badgeR = 34;
+  videoCtx.save();
+  videoCtx.shadowColor = "rgba(0, 0, 0, 0.35)";
+  videoCtx.shadowBlur = 16;
   videoCtx.beginPath();
-  videoCtx.arc(650, sunY, 38, 0, Math.PI * 2);
+  videoCtx.arc(badgeX, badgeY, badgeR + 3, 0, Math.PI * 2);
+  videoCtx.fillStyle = "rgba(255, 255, 255, 0.92)";
   videoCtx.fill();
   videoCtx.restore();
 
-  // Clouds
-  videoCtx.fillStyle = "rgba(255, 255, 255, 0.78)";
-  for (let i = 0; i < 3; i++) {
-    const cx = ((i * 270 + elapsedSec * 16) % (w + 160)) - 80;
-    const cy = 65 + (i % 2) * 34;
-    videoCtx.beginPath();
-    videoCtx.arc(cx, cy, 24, 0, Math.PI * 2);
-    videoCtx.arc(cx + 22, cy - 8, 28, 0, Math.PI * 2);
-    videoCtx.arc(cx + 48, cy, 22, 0, Math.PI * 2);
-    videoCtx.fill();
-  }
-
-  // Ground
-  const groundY = h - 135;
-  videoCtx.fillStyle = scene.theme === "work" ? "#cbd5e1" : "#86efac";
-  videoCtx.fillRect(0, groundY, w, 135);
-  videoCtx.fillStyle = "#e2e8f0";
-  videoCtx.fillRect(0, groundY + 14, w, 34);
-
-  // Scene-specific architecture & props
-  if (scene.theme === "home" || scene.theme === "evening") {
-    // House or Student Dorms
-    const isDorm = Boolean(scene.dorms && scene.theme === "home");
-    const bx = 75;
-    const bw = isDorm ? 185 : 165;
-    const bh = isDorm ? 175 : 135;
-    const by = groundY - bh + 14;
-
-    videoCtx.fillStyle = isDorm ? "#e0e7ff" : "#fff7ed";
-    videoCtx.fillRect(bx, by, bw, bh);
-    videoCtx.strokeStyle = "#94a3b8";
-    videoCtx.strokeRect(bx, by, bw, bh);
-
-    if (!isDorm) {
-      // Cozy pitched roof
-      videoCtx.fillStyle = "#dc2626";
-      videoCtx.beginPath();
-      videoCtx.moveTo(bx - 14, by);
-      videoCtx.lineTo(bx + bw / 2, by - 55);
-      videoCtx.lineTo(bx + bw + 14, by);
-      videoCtx.closePath();
-      videoCtx.fill();
-    }
-
-    // Lit windows
-    videoCtx.fillStyle = scene.theme === "evening" ? "#fde047" : "#bae6fd";
-    const rows = isDorm ? 3 : 2;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < 2; c++) {
-        videoCtx.fillRect(bx + 24 + c * 68, by + 22 + r * 42, 36, 26);
-      }
-    }
-    // Front door
-    videoCtx.fillStyle = "#78350f";
-    videoCtx.fillRect(bx + bw / 2 - 16, groundY - 46, 32, 60);
-
-    // Steaming morning coffee cup on home scene
-    if (scene.theme === "home") {
-      videoCtx.fillStyle = "#ffffff";
-      videoCtx.fillRect(300, groundY - 12, 22, 18);
-      videoCtx.strokeStyle = "#94a3b8";
-      videoCtx.beginPath();
-      videoCtx.arc(322, groundY - 3, 5, -Math.PI / 2, Math.PI / 2);
-      videoCtx.stroke();
-      const steam = Math.sin(elapsedSec * 4) * 4;
-      videoCtx.strokeStyle = "rgba(255,255,255,0.85)";
-      videoCtx.beginPath();
-      videoCtx.moveTo(308, groundY - 16);
-      videoCtx.quadraticCurveTo(304 + steam, groundY - 28, 310, groundY - 38);
-      videoCtx.stroke();
-    }
-
-    // Family figures at home in evening
-    if (scene.theme === "evening" && scene.hasFamily) {
-      videoCtx.fillStyle = "#4f46e5";
-      videoCtx.beginPath();
-      videoCtx.arc(285, groundY - 28, 11, 0, Math.PI * 2);
-      videoCtx.fill();
-      videoCtx.fillRect(276, groundY - 17, 18, 28);
-      videoCtx.fillStyle = "#0284c7";
-      videoCtx.beginPath();
-      videoCtx.arc(312, groundY - 16, 8, 0, Math.PI * 2);
-      videoCtx.fill();
-      videoCtx.fillRect(306, groundY - 8, 12, 19);
-    }
-  } else if (scene.theme === "campus") {
-    // University Campus Building
-    videoCtx.fillStyle = "#f8fafc";
-    videoCtx.fillRect(90, groundY - 150, 240, 164);
+  videoCtx.save();
+  videoCtx.beginPath();
+  videoCtx.arc(badgeX, badgeY, badgeR, 0, Math.PI * 2);
+  videoCtx.clip();
+  if (videoState.avatarImg) {
+    videoCtx.drawImage(videoState.avatarImg, badgeX - badgeR, badgeY - badgeR, badgeR * 2, badgeR * 2);
+  } else {
     videoCtx.fillStyle = "#3730a3";
-    videoCtx.fillRect(75, groundY - 168, 270, 22);
-    // Columns
-    videoCtx.fillStyle = "#e2e8f0";
-    for (let i = 0; i < 4; i++) {
-      videoCtx.fillRect(110 + i * 58, groundY - 146, 18, 150);
-    }
-    // Trees
-    videoCtx.fillStyle = "#16a34a";
+    videoCtx.fillRect(badgeX - badgeR, badgeY - badgeR, badgeR * 2, badgeR * 2);
+    videoCtx.fillStyle = "#e0e7ff";
     videoCtx.beginPath();
-    videoCtx.arc(620, groundY - 60, 42, 0, Math.PI * 2);
+    videoCtx.arc(badgeX, badgeY - 8, 11, 0, Math.PI * 2);
     videoCtx.fill();
-    videoCtx.fillStyle = "#78350f";
-    videoCtx.fillRect(613, groundY - 22, 14, 36);
-  } else if (scene.theme === "work") {
-    // Modern office skyline + glowing monitor
-    const heights = [180, 220, 160];
-    heights.forEach((bh, i) => {
-      videoCtx.fillStyle = i === 1 ? "#cbd5e1" : "#94a3b8";
-      videoCtx.fillRect(70 + i * 90, groundY - bh + 14, 75, bh);
-      videoCtx.fillStyle = "#e0f2fe";
-      for (let r = 0; r < 5; r++) {
-        videoCtx.fillRect(82 + i * 90, groundY - bh + 28 + r * 28, 50, 14);
-      }
-    });
-    // Animated chart board on right
-    videoCtx.fillStyle = "#ffffff";
-    videoCtx.fillRect(540, groundY - 130, 180, 105);
-    videoCtx.strokeStyle = "#6366f1";
-    videoCtx.strokeRect(540, groundY - 130, 180, 105);
-    for (let b = 0; b < 4; b++) {
-      const barH = 25 + Math.abs(Math.sin(elapsedSec * 2 + b)) * 50;
-      videoCtx.fillStyle = b % 2 === 0 ? "#4f46e5" : "#0284c7";
-      videoCtx.fillRect(565 + b * 36, groundY - 38 - barH, 22, barH);
-    }
+    videoCtx.beginPath();
+    videoCtx.arc(badgeX, badgeY + 24, 20, Math.PI, 0);
+    videoCtx.fill();
   }
+  videoCtx.restore();
 
-  // Animated walking character (moves left-to-right or right-to-left)
-  const charX = scene.theme === "evening"
-    ? 600 - localT * 230
-    : 250 + localT * 270;
-  drawCharacterWalking(charX, groundY + 28, elapsedSec * 7, 1.05);
-
-  // Clean subtitle caption bar at bottom
-  videoCtx.fillStyle = "rgba(255, 255, 255, 0.94)";
-  videoCtx.fillRect(28, h - 106, w - 56, 86);
-  videoCtx.strokeStyle = "rgba(55, 48, 163, 0.22)";
-  videoCtx.strokeRect(28, h - 106, w - 56, 86);
-
-  videoCtx.fillStyle = "#0284c7";
+  // Top-left time pill
+  videoCtx.save();
+  videoCtx.fillStyle = "rgba(15, 23, 42, 0.65)";
+  videoCtx.beginPath();
+  videoCtx.roundRect(24, 24, 96, 34, 17);
+  videoCtx.fill();
+  videoCtx.fillStyle = "#38bdf8";
   videoCtx.font = "bold 15px Segoe UI, Arial";
   videoCtx.textAlign = "center";
-  videoCtx.fillText(`${scene.time}  •  ${scene.title}`, w / 2, h - 78);
+  videoCtx.fillText(scene.time, 72, 46);
+  videoCtx.restore();
 
-  videoCtx.fillStyle = "#0f172a";
-  videoCtx.font = "600 16px Segoe UI, Arial";
-  const shortLine = scene.narration.length > 84 ? scene.narration.slice(0, 81) + "..." : scene.narration;
+  // Bottom glassmorphic editorial caption
+  videoCtx.fillStyle = "#93c5fd";
+  videoCtx.font = "bold 18px Segoe UI, Arial";
+  videoCtx.textAlign = "center";
+  videoCtx.fillText(scene.title, w / 2, h - 78);
+
+  videoCtx.fillStyle = "#ffffff";
+  videoCtx.font = "500 16px Segoe UI, Arial";
+  const shortLine = scene.narration.length > 86 ? scene.narration.slice(0, 83) + "..." : scene.narration;
   videoCtx.fillText(shortLine, w / 2, h - 46);
 
-  // Progress bar at bottom
-  videoCtx.fillStyle = "rgba(55, 48, 163, 0.15)";
-  videoCtx.fillRect(0, h - 8, w, 8);
-  videoCtx.fillStyle = "#4f46e5";
-  videoCtx.fillRect(0, h - 8, w * progress, 8);
+  // Smooth progress bar at very bottom
+  videoCtx.fillStyle = "rgba(255, 255, 255, 0.2)";
+  videoCtx.fillRect(0, h - 6, w, 6);
+  videoCtx.fillStyle = "#38bdf8";
+  videoCtx.fillRect(0, h - 6, w * progress, 6);
 }
 
 function videoTick(now) {
@@ -1633,6 +1506,7 @@ async function openAiVideoForField(fieldName, data) {
   videoCaptionBox.textContent = "";
   videoModal.hidden = false;
 
+  await loadSceneImages();
   if (state.profile.avatarDataUrl) {
     const img = new Image();
     img.src = state.profile.avatarDataUrl;
