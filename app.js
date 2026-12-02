@@ -39,8 +39,8 @@ const I18N = {
     lblGoals: "מטרות תעסוקתיות ואישיות",
     lblConstraints: "אילוצים (תקציב, זמן, מיקום וכד')",
     consentText: "אני מאשר/ת שימוש בנתונים שהזנתי לצורך ההשוואה וההדמיה (נשמר מקומית בדפדפן בלבד, וניתן לעריכה או מחיקה בכל רגע).",
-    fieldALabel: "תחום לימוד ראשון",
-    fieldBLabel: "תחום לימוד שני",
+    fieldALabel: "מקצוע ראשון",
+    fieldBLabel: "מקצוע שני",
     disclaimerText: "⚠️ גבולות המערכת ואחריות: ההמלצות והתרחישים הם אמצעים לחשיבה ולהמחשה בלבד — לא תחזית לעתיד, לא אבחון פסיכולוגי מוסמך ולא תחליף לייעוץ לימודים אנושי. ההחלטה הסופית היא שלך בלבד.",
     questions: [
       { key: "interests", text: "מהם תחומי העניין המרכזיים שלך? (למשל: עבודה עם אנשים, מספרים, טכנולוגיה, מחקר)", chips: ["עבודה עם אנשים", "ניתוח נתונים ומספרים", "טכנולוגיה ופתרון בעיות", "כתיבה ויצירה"] },
@@ -351,6 +351,8 @@ function applyLanguage(lang) {
     if (dict[key]) node.textContent = dict[key];
   });
 
+  els.fieldA.placeholder = dict.fieldALabel;
+  els.fieldB.placeholder = dict.fieldBLabel;
   els.langBtns.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
   renderQuestion();
 }
@@ -626,7 +628,18 @@ document.querySelectorAll(".preset-btn").forEach((btn) => {
 });
 
 document.getElementById("back-to-2").addEventListener("click", () => goToStep(2));
-document.getElementById("compare-btn").addEventListener("click", () => goToStep(4));
+document.getElementById("compare-btn").addEventListener("click", () => {
+  if (!els.fieldA.value.trim() || !els.fieldB.value.trim()) {
+    const msg = state.lang === "ar"
+      ? "يرجى إدخال التخصص الأول والتخصص الثاني قبل المتابعة."
+      : state.lang === "en"
+        ? "Please enter both fields of study before continuing."
+        : "יש להזין מקצוע ראשון ומקצוע שני לפני ההשוואה.";
+    alert(msg);
+    return;
+  }
+  goToStep(4);
+});
 document.getElementById("back-to-3").addEventListener("click", () => goToStep(3));
 document.getElementById("to-futures-btn").addEventListener("click", () => goToStep(5));
 document.getElementById("back-to-4").addEventListener("click", () => goToStep(4));
