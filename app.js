@@ -1227,12 +1227,12 @@ const videoStatusText = document.getElementById("video-status-text");
 
 let videoState = {
   scenes: [],
+  sceneIndex: 0,
+  sceneStartTime: 0,
+  speechDone: false,
   playing: false,
   voiceEnabled: true,
-  startTime: 0,
-  elapsedOffset: 0,
   rafId: null,
-  lastSpokenIndex: -1,
   avatarImg: null,
   sceneImages: {}
 };
@@ -1261,12 +1261,85 @@ function stopVideoPlayback() {
 }
 
 function speakScene(text) {
-  if (!videoState.voiceEnabled || !window.speechSynthesis) return;
+  videoState.speechDone = false;
+  if (!videoState.voiceEnabled || !window.speechSynthesis) {
+    videoState.speechDone = true;
+    return;
+  }
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = state.lang === "ar" ? "ar-SA" : state.lang === "en" ? "en-US" : "he-IL";
-  utter.rate = 0.98;
+  utter.rate = 0.96;
+  utter.onend = () => { videoState.speechDone = true; };
+  utter.onerror = () => { videoState.speechDone = true; };
   window.speechSynthesis.speak(utter);
+}
+
+function getCourseAndWorkDetails(fieldName, data) {
+  const n = fieldName.toLowerCase();
+  if (n.includes("מחשב") || n.includes("תוכנה") || n.includes("computer")) {
+    return {
+      years: "3 עד 3.5 שנות לימוד",
+      courses: "אלגוריתמים, מבני נתונים, מתמטיקה דיסקרטית ותכנות מונחה עצמים",
+      heavyStudy: true,
+      studyEnd: "20:00 בערב",
+      commuteLong: true,
+      computerWork: "פיתוח קוד בסביבת עבודה מתקדמת, בדיקות אוטומטיות, סקירת קוד (Code Review) ופתרון באגים",
+      officeVibe: "אווירה טכנולוגית צעירה, עבודה בצוותים קטנים, ישיבות סטנד-אפ ופינות קפה פתוחות",
+      longWorkHours: true,
+      homeTime: "19:00"
+    };
+  }
+  if (n.includes("חשבונ") || n.includes("account")) {
+    return {
+      years: "3.5 עד 4 שנות לימוד (כולל שנת השלמה)",
+      courses: "חשבונאות פיננסית, דיני מיסים, ביקורת חשבונות וכלכלה עסקית",
+      heavyStudy: true,
+      studyEnd: "18:30 בערב",
+      commuteLong: false,
+      computerWork: "ניתוח מאזנים ודוחות כספיים, עבודה מעמיקה באקסל מתקדם ובמערכות ERP וביקורת",
+      officeVibe: "אווירה מקצועית, מסודרת ושקטה במשרד רואי חשבון עם עבודה ממוקדת מול צוותי ביקורת",
+      longWorkHours: true,
+      homeTime: "18:45"
+    };
+  }
+  if (n.includes("פסיכולוג") || n.includes("psych")) {
+    return {
+      years: "3 שנות תואר ראשון (או 5–6 שנים כולל תואר שני לטיפול)",
+      courses: "פסיכולוגיה קוגניטיבית, פסיכופתולוגיה, סטטיסטיקה ושיטות מחקר",
+      heavyStudy: false,
+      studyEnd: "16:30 אחה\"צ",
+      commuteLong: false,
+      computerWork: "כתיבת סיכומי פגישות ודוחות הערכה, ניתוח שאלונים ותיאום תוכניות ליווי אישיות",
+      officeVibe: "אווירה רגועה, קשובה ואנושית בקליניקה או בארגון, עם שיחות עומק והדרכה מקצועית",
+      longWorkHours: false,
+      homeTime: "17:00"
+    };
+  }
+  if (n.includes("תעשייה וניהול") || n.includes("הנדס") || n.includes("industrial")) {
+    return {
+      years: "4 שנות לימוד לתואר מהנדס",
+      courses: "חקר ביצועים, מערכות מידע, סטטיסטיקה הנדסית וניהול תפעול",
+      heavyStudy: true,
+      studyEnd: "19:30 בערב",
+      commuteLong: false,
+      computerWork: "בניית דשבורדים ומדדי ביצוע (KPIs), ניתוח נתונים ב-Python ובאקסל ותכנון לוחות זמנים",
+      officeVibe: "אווירה דינמית ומשימתית של חיבור בין צוותי הנדסה, תפעול והנהלה",
+      longWorkHours: false,
+      homeTime: "17:45"
+    };
+  }
+  return {
+    years: "3 עד 4 שנות לימוד",
+    courses: data.curriculum || `קורסי ליבה ותרגולים מעשיים בתחום ${fieldName}`,
+    heavyStudy: (data.workload || "").includes("גבוה") || (data.workload || "").includes("אינטנסיבי"),
+    studyEnd: "18:00 בערב",
+    commuteLong: false,
+    computerWork: `ניהול משימות, מחקר, ניתוח מידע וכתיבת מסמכים מקצועיים בתחום ${fieldName}`,
+    officeVibe: "סביבת עבודה מקצועית ונעימה המשלבת עבודת מחשב אישית עם שיתוף פעולה בצוות",
+    longWorkHours: false,
+    homeTime: "17:30"
+  };
 }
 
 async function generateVideoScenes(fieldName, data) {
@@ -1276,79 +1349,87 @@ async function generateVideoScenes(fieldName, data) {
     : (state.lang === "ar" ? "أنت" : state.lang === "en" ? "You" : "את/ה");
   const locPrefs = parseLocationPrefs(state.profile.location);
   const livesInDorms = locPrefs.willingFar;
-  const hasFamilyGoal = (state.profile.goals || "").includes("איזון") || (state.profile.goals || "").includes("תوازن") || (state.profile.goals || "").includes("balance");
+  const details = getCourseAndWorkDetails(fieldName, data);
 
   if (apiKey) {
     try {
       const langLabel = state.lang === "ar" ? "Arabic" : state.lang === "en" ? "English" : "Hebrew";
-      const prompt = `Create a warm, realistic, vivid 4-scene life simulation script for "${fieldName}" in ${langLabel}.
+      const prompt = `Create a warm, vivid, chronological 6-scene life simulation script for "${fieldName}" in ${langLabel}.
 User name: "${displayName}".
 Profile: ${JSON.stringify(state.profile)}
-Existing timeline points: ${JSON.stringify({ studentDay: data.studentDay, careerDay: data.careerDay })}
+Course & work facts: ${JSON.stringify(details)}
 
-Requirements:
-- Make it feel human, warm, vivid, and cinematic in second person ("you") — NOT dry.
-- Scene 1 (Morning): Show the home they leave from. ${livesInDorms ? "Since they are willing to study far from home, show them waking up early in student dorms (מעונות סטודנטים), drinking warm coffee in the morning sun, and heading out." : "Show them waking up early at home, drinking warm coffee in the morning sun, and heading out with good energy."}
-- Scene 2 (Student Life): Show their realistic campus/study experience matching the studentDay details with richer human atmosphere.
-- Scene 3 (Career Start): Show them working in their future job matching careerDay with vivid, realistic details.
-- Scene 4 (Home & Life After Work): Show them returning home at sunset after work — include family/children warmth if relevant to their profile/goals, or personal balance and peace of mind.
-- Return ONLY JSON array of 4 objects: [{"theme":"home|campus|work|evening","time":"07:30","dorms":${livesInDorms},"hasFamily":${hasFamilyGoal},"title":"...","narration":"2 warm vivid sentences"}]`;
+Requirements (6 scenes in strict chronological order):
+1. theme:"home" — Student phase morning: waking up early, drinking warm coffee in morning sun, leaving ${livesInDorms ? "student dorms (מעונות)" : "family home"} for classes.
+2. theme:"campus" — Moving between lectures (הרצאות) and tutorials/labs (תרגולים) with real course names (${details.courses}).
+3. theme:"evening" — End of student day: ${details.heavyStudy ? `finishing late around ${details.studyEnd} due to heavy workload and assignments` : `finishing around ${details.studyEnd}`}.
+4. theme:"home" — Career phase morning: explicitly say "After ${details.years}...", waking up for work ${details.commuteLong ? "and taking a longer morning commute to the center" : "nearby"}.
+5. theme:"work" — At work on the computer: describe what they actually do on the screen (${details.computerWork}) and the workplace atmosphere (${details.officeVibe}).
+6. theme:"evening" — Returning home around ${details.homeTime} (${details.longWorkHours ? "after longer work hours" : "with balanced hours"}) to a warm family/home atmosphere.
+
+Return ONLY JSON array of 6 objects: [{"theme":"home|campus|work|evening","time":"07:30","title":"...","narration":"2 smooth, complete sentences"}]`;
 
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json", temperature: 0.6 }
+          generationConfig: { responseMimeType: "application/json", temperature: 0.55 }
         })
       });
       if (res.ok) {
         const json = await res.json();
         const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text;
         const parsed = txt ? JSON.parse(txt) : null;
-        if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+        if (Array.isArray(parsed) && parsed.length === 6) return parsed;
       }
     } catch {
-      // fall back to rich local script
+      // fall back to rich chronological local script
     }
   }
-
-  const sDay = (data.studentDay || []).map((x) => x.text).join(" ");
-  const cDay = (data.careerDay || []).map((x) => x.text).join(" ");
 
   return [
     {
       theme: "home",
       time: "07:30",
-      dorms: livesInDorms,
-      title: livesInDorms ? "בוקר עצמאי במעונות — שמש של התחלה חדשה" : "בוקר חם בבית — יוצאים לדרך",
+      title: livesInDorms ? "בוקר בתקופת הלימודים — יוצאים מהמעונות" : "בוקר בתקופת הלימודים — יוצאים מהבית",
       narration: livesInDorms
-        ? `אחרי שקמת מוקדם בדירת המעונות השקטה הרחק מהבית, שתית את הקפה החם שלך והשמש של הבוקר מאירה את החלון — ${displayName} אורז/ת את התיק ויוצא/ת ליום חדש ב-${fieldName}.`
-        : `אחרי שקמת מוקדם, שתית את הקפה החם שלך והשמש הנעימה של הבוקר מחממת את הרחוב — ${displayName} יוצא/ת מהבית בחיוך ליום חדש ב-${fieldName}.`
+        ? `אחרי שקמת מוקדם בדירת המעונות, שתית את הקפה החם שלך והשמש של הבוקר מאירה את החדר, ${displayName} אורז/ת את הלפטופ ויוצא/ת ליום הלימודים ב-${fieldName}.`
+        : `אחרי שקמת מוקדם בבית, שתית את הקפה החם שלך והשמש של הבוקר מאירה את הרחוב, ${displayName} יוצא/ת בחיוך לכיוון הקמפוס ב-${fieldName}.`
     },
     {
       theme: "campus",
-      time: "11:30",
-      dorms: livesInDorms,
-      title: `חיי הסטודנט בקמפוס — ${fieldName}`,
-      narration: `הדשא בקמפוס מלא חיים: ${sDay || `שיחות מעוררות השראה עם חברים לספסל הלימודים, הרצאות מרתקות ותרגול מעשי שמקרב אותך לעולם של ${fieldName}.`}`
-    },
-    {
-      theme: "work",
-      time: "14:00",
-      dorms: livesInDorms,
-      title: `בשגרת העבודה — ${fieldName}`,
-      narration: `אחרי שסיימת את התואר ונכנסת לעולם המקצועי: ${cDay || `את/ה יושב/ת במשרד המואר, מוביל/ה משימות משמעותיות ומשתף/ת פעולה עם הצוות ב-${fieldName}.`}`
+      time: "10:30",
+      title: "בין הרצאות לתרגולים בקמפוס",
+      narration: `היום עובר במעבר דינמי בין הרצאות באולם הגדול לבין תרגולים בכיתות קטנות בקורסים כמו ${details.courses}.`
     },
     {
       theme: "evening",
-      time: "18:30",
-      dorms: livesInDorms,
-      hasFamily: hasFamilyGoal,
-      title: "חזרה הביתה בשקיעה — זמן לחיים האמיתיים",
-      narration: hasFamilyGoal
-        ? `כשהשמש שוקעת ${displayName} חוזר/ת הביתה עם לב שקט וסיפוק מהעשייה — יש זמן אמיתי לארוחת ערב חמה, למשפחה ולילדים.`
-        : `כשהשמש שוקעת ${displayName} חוזר/ת הביתה בתחושה טובה ומאוזנת — הערב נשאר פנוי לתחביבים, לחברים ולמנוחה שמגיעה לך.`
+      time: details.studyEnd,
+      title: details.heavyStudy ? "סיום יום לימודים אינטנסיבי בערב" : "סיום יום הלימודים אחה\"צ",
+      narration: details.heavyStudy
+        ? `בגלל העומס בתואר, מסיימים את התרגולים והמטלות רק בשעות הערב לקראת ${details.studyEnd}, ואז חוזרים לנוח.`
+        : `לקראת ${details.studyEnd} מסיימים את ההרצאות והתרגולים בקמפוס, עם זמן פנוי לסיכומים קלים ולערב רגוע.`
+    },
+    {
+      theme: "home",
+      time: "08:00",
+      title: `אחרי ${details.years} — בוקר בדרך לעבודה`,
+      narration: details.commuteLong
+        ? `אחרי ${details.years} וכניסה לעולם העבודה, את/ה קם/ה בבוקר ויוצא/ת לנסיעה של כ-45 דקות לכיוון המרכז, שם מרוכזות רוב המשרות.`
+        : `אחרי ${details.years} וכניסה לשוק העבודה, את/ה קם/ה בבוקר ויוצא/ת בנחת למשרד באזור נגיש קרוב יחסית לבית.`
+    },
+    {
+      theme: "work",
+      time: "13:30",
+      title: "על המחשב במשרד — האווירה והעשייה",
+      narration: `מול המחשב העבודה מתמקדת ב${details.computerWork}. מסביב מורגשת ${details.officeVibe}.`
+    },
+    {
+      theme: "evening",
+      time: details.homeTime,
+      title: "חזרה הביתה ואווירה משפחתית",
+      narration: `${details.longWorkHours ? `שעות העבודה ארוכות יותר ולכן מגיעים הביתה לקראת ${details.homeTime}` : `בסביבות ${details.homeTime} מסיימים את יום העבודה וחוזרים הביתה`}, לארוחת ערב חמה, לאווירה משפחתית רגועה ולזמן איכות בבית.`
     }
   ];
 }
@@ -1455,16 +1536,30 @@ function drawSceneFrame(scene, progress, elapsedSec) {
   videoCtx.fillText(scene.time, 72, 46);
   videoCtx.restore();
 
-  // Bottom glassmorphic editorial caption
+  // Bottom glassmorphic editorial caption (multi-line wrap, never cut off)
   videoCtx.fillStyle = "#93c5fd";
-  videoCtx.font = "bold 18px Segoe UI, Arial";
+  videoCtx.font = "bold 17px Segoe UI, Arial";
   videoCtx.textAlign = "center";
-  videoCtx.fillText(scene.title, w / 2, h - 78);
+  videoCtx.fillText(scene.title, w / 2, h - 92);
 
   videoCtx.fillStyle = "#ffffff";
-  videoCtx.font = "500 16px Segoe UI, Arial";
-  const shortLine = scene.narration.length > 86 ? scene.narration.slice(0, 83) + "..." : scene.narration;
-  videoCtx.fillText(shortLine, w / 2, h - 46);
+  videoCtx.font = "500 15px Segoe UI, Arial";
+  const words = scene.narration.split(" ");
+  const lines = [];
+  let cur = "";
+  for (const word of words) {
+    const test = cur ? `${cur} ${word}` : word;
+    if (videoCtx.measureText(test).width > w - 90) {
+      lines.push(cur);
+      cur = word;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  lines.slice(0, 3).forEach((ln, i) => {
+    videoCtx.fillText(ln, w / 2, h - 66 + i * 21);
+  });
 
   // Smooth progress bar at very bottom
   videoCtx.fillStyle = "rgba(255, 255, 255, 0.2)";
@@ -1473,29 +1568,35 @@ function drawSceneFrame(scene, progress, elapsedSec) {
   videoCtx.fillRect(0, h - 6, w * progress, 6);
 }
 
+function startCurrentScene(now) {
+  const scene = videoState.scenes[videoState.sceneIndex];
+  videoState.sceneStartTime = now;
+  videoCaptionBox.textContent = `${scene.time} — ${scene.title}: ${scene.narration}`;
+  speakScene(scene.narration);
+}
+
 function videoTick(now) {
   if (!videoState.playing) return;
-  const sceneDuration = 7500;
-  const totalDuration = videoState.scenes.length * sceneDuration;
-  const elapsed = (now - videoState.startTime) + videoState.elapsedOffset;
+  const elapsedInScene = now - videoState.sceneStartTime;
+  const minMs = 5500;
+  const maxMs = 24000;
+  const readyToAdvance = (elapsedInScene >= minMs && videoState.speechDone) || elapsedInScene >= maxMs;
 
-  if (elapsed >= totalDuration) {
-    videoState.playing = false;
-    videoState.elapsedOffset = 0;
-    const lastScene = videoState.scenes[videoState.scenes.length - 1];
-    drawSceneFrame(lastScene, 1, totalDuration / 1000);
-    return;
+  if (readyToAdvance) {
+    if (videoState.sceneIndex < videoState.scenes.length - 1) {
+      videoState.sceneIndex += 1;
+      startCurrentScene(now);
+    } else {
+      videoState.playing = false;
+      const lastScene = videoState.scenes[videoState.scenes.length - 1];
+      drawSceneFrame(lastScene, 1, elapsedInScene / 1000);
+      return;
+    }
   }
 
-  const idx = Math.min(videoState.scenes.length - 1, Math.floor(elapsed / sceneDuration));
-  const scene = videoState.scenes[idx];
-  if (idx !== videoState.lastSpokenIndex) {
-    videoState.lastSpokenIndex = idx;
-    videoCaptionBox.textContent = `${scene.time} — ${scene.title}: ${scene.narration}`;
-    speakScene(scene.narration);
-  }
-
-  drawSceneFrame(scene, elapsed / totalDuration, elapsed / 1000);
+  const scene = videoState.scenes[videoState.sceneIndex];
+  const progress = Math.min(1, (videoState.sceneIndex + Math.min(1, elapsedInScene / 9000)) / videoState.scenes.length);
+  drawSceneFrame(scene, progress, elapsedInScene / 1000);
   videoState.rafId = requestAnimationFrame(videoTick);
 }
 
@@ -1520,10 +1621,9 @@ async function openAiVideoForField(fieldName, data) {
   videoStatusText.textContent = state.profile.avatarDataUrl
     ? "הסרטון מוכן! התמונה האישית שלך משולבת בסצנות."
     : "הסרטון מוכן! (להוספת תמונה אישית משלך בסרטון, העלה/י תמונה ב-⚙️ הגדרות ← פרופיל אישי).";
-  videoState.elapsedOffset = 0;
-  videoState.lastSpokenIndex = -1;
+  videoState.sceneIndex = 0;
   videoState.playing = true;
-  videoState.startTime = performance.now();
+  startCurrentScene(performance.now());
   videoState.rafId = requestAnimationFrame(videoTick);
 }
 
@@ -1535,11 +1635,11 @@ document.getElementById("close-video-modal").addEventListener("click", () => {
 document.getElementById("video-play-btn").addEventListener("click", () => {
   if (!videoState.scenes.length) return;
   if (videoState.playing) {
-    videoState.elapsedOffset += performance.now() - videoState.startTime;
     stopVideoPlayback();
   } else {
+    if (videoState.sceneIndex >= videoState.scenes.length - 1) videoState.sceneIndex = 0;
     videoState.playing = true;
-    videoState.startTime = performance.now();
+    startCurrentScene(performance.now());
     videoState.rafId = requestAnimationFrame(videoTick);
   }
 });
