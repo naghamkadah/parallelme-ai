@@ -43,6 +43,11 @@ const I18N = {
     consentText: "אני מאשר/ת שימוש בנתונים שהזנתי לצורך ההשוואה וההדמיה (נשמר מקומית בדפדפן בלבד, וניתן לעריכה או מחיקה בכל רגע).",
     fieldALabel: "מקצוע ראשון",
     fieldBLabel: "מקצוע שני",
+    aiBtnLabel: "חיבור Gemini AI",
+    aiModalTitle: "🤖 חיבור Gemini AI (לכל תחום לימוד בעולם)",
+    aiModalDesc: "הזינו מפתח Gemini API חינמי מ-Google AI Studio כדי לנתח כל שני תחומי לימוד בעולם בזמן אמת לפי 8 השאלות שלכם. המפתח נשמר בדפדפן שלכם בלבד ואינו נשלח ל-GitHub.",
+    clearKeyBtn: "מחק מפתח",
+    saveKeyBtn: "שמור והפעל AI",
     disclaimerText: "⚠️ גבולות המערכת ואחריות: ההמלצות והתרחישים הם אמצעים לחשיבה ולהמחשה בלבד — לא תחזית לעתיד, לא אבחון פסיכולוגי מוסמך ולא תחליף לייעוץ לימודים אנושי. ההחלטה הסופית היא שלך בלבד.",
     questions: [
       { key: "tasks", text: "מה סוג המשימות שהכי מתאים לך ביום-יום?", chips: ["ליווי וייעוץ לאנשים (טיפול/חינוך)", "ניתוח מספרים ודוחות כספיים", "קוד ובניית מערכות טכנולוגיות", "ניהול צוותים ופרויקטים"] },
@@ -99,6 +104,11 @@ const I18N = {
     consentText: "أوافق على استخدام البيانات التي أدخلتها للمقارنة والمحاكاة (تُحفظ محلياً فقط ويمكن تعديلها أو حذفها في أي وقت).",
     fieldALabel: "מקצוע ראשון",
     fieldBLabel: "מקצוע שני",
+    aiBtnLabel: "ربط Gemini AI",
+    aiModalTitle: "🤖 ربط Gemini AI (لكل التخصصات في العالم)",
+    aiModalDesc: "أدخلي مفتاح Gemini API المجاني من Google AI Studio لتحليل أي تخصصين في العالم لحظياً حسب إجاباتك الـ 8. المفتاح يُحفظ في متصفحك فقط ولا يُرسل إلى GitHub.",
+    clearKeyBtn: "حذف المفتاح",
+    saveKeyBtn: "حفظ وتفعيل AI",
     disclaimerText: "⚠️ حدود النظام والمسؤولية: التوصيات والسيناريوهات هي وسائل للتفكير والتوضيح فقط — وليست تنبؤاً بالمستقبل أو تشخيصاً نفسياً معتمداً. القرار النهائي لك وحدك.",
     questions: [
       { key: "tasks", text: "ما نوع المهام اليومية الأنسب لك؟", chips: ["مرافقة واستشارة الناس (علاج/تعليم)", "تحليل أرقام وتقارير مالية", "برمجة وبناء أنظمة تكنولوجية", "إدارة فرق ومشاريع"] },
@@ -155,6 +165,11 @@ const I18N = {
     consentText: "I consent to using my entered details for this comparison and simulation (stored locally in the browser only; editable or deletable anytime).",
     fieldALabel: "First Field",
     fieldBLabel: "Second Field",
+    aiBtnLabel: "Connect Gemini AI",
+    aiModalTitle: "🤖 Connect Gemini AI (Any Field Worldwide)",
+    aiModalDesc: "Enter a free Gemini API key from Google AI Studio to analyze any two fields of study worldwide in real time based on your 8 answers. Saved locally in your browser only.",
+    clearKeyBtn: "Clear Key",
+    saveKeyBtn: "Save & Enable AI",
     disclaimerText: "⚠️ Disclaimer: Recommendations and future scenarios are reflective tools only — not predictions, clinical assessments, or a substitute for human academic advising.",
     questions: [
       { key: "tasks", text: "What type of daily tasks suit you best?", chips: ["Supporting & advising people", "Analyzing numbers & financial reports", "Coding & building tech systems", "Managing teams & projects"] },
@@ -345,6 +360,7 @@ const state = {
   step: 1,
   qIndex: 0,
   careerMode: "student",
+  aiResult: null,
   profile: {
     tasks: "",
     academics: "",
@@ -646,13 +662,89 @@ function analyzeProfileFit(fieldName, data) {
   return { items, ratio };
 }
 
-function renderComparison() {
+const GEMINI_STORAGE_KEY = "parallelme_gemini_key";
+
+function getGeminiKey() {
+  return (localStorage.getItem(GEMINI_STORAGE_KEY) || "").trim();
+}
+
+function updateAiStatusUI() {
+  const dot = document.getElementById("ai-status-dot");
+  if (dot) dot.classList.toggle("connected", Boolean(getGeminiKey()));
+}
+
+async function fetchGeminiComparison(aName, bName) {
+  const apiKey = getGeminiKey();
+  if (!apiKey) return null;
+
+  const langLabel = state.lang === "ar" ? "Arabic" : state.lang === "en" ? "English" : "Hebrew";
+  const prompt = `You are ParallelMe AI, an objective academic advisor in Israel.
+Compare two fields of study: "${aName}" (fieldA) and "${bName}" (fieldB).
+User's confirmed 8-question profile:
+${JSON.stringify(state.profile, null, 2)}
+
+Rules:
+1. Respond in ${langLabel}.
+2. Never invent personal facts about the user.
+3. Never invent fake tuition/admission numbers; if uncertain, state it requires checking the institution's official site.
+4. Respect the user's location & willingness to travel ("${state.profile.location}"). If they prefer close to home only, prioritize institutions in their region and mention if distant ones were excluded.
+5. In "jobLocationNote", clearly state whether jobs in this field in Israel are concentrated in the Center (מרכז) or available nationwide (צפון/מרכז/דרום).
+6. Return ONLY valid JSON matching this schema:
+{
+  "summaryLead": "short 1-sentence personalized comparison summary",
+  "fieldA": {
+    "fitRatio": 85,
+    "fitPoints": ["point 1", "point 2", "point 3"],
+    "duration": "...",
+    "curriculum": "...",
+    "workload": "...",
+    "costs": "...",
+    "careers": "...",
+    "jobLocationNote": "...",
+    "pros": ["...", "..."],
+    "challenges": ["...", "..."],
+    "checkQuestions": ["...", "..."],
+    "colleges": [{"name": "...", "city": "...", "type": "...", "admission": "...", "tuition": "...", "source": "official site"}],
+    "studentDay": [{"time": "09:00", "text": "..."}, {"time": "13:00", "text": "..."}, {"time": "17:00", "text": "..."}],
+    "careerDay": [{"time": "09:00", "text": "..."}, {"time": "13:00", "text": "..."}, {"time": "16:30", "text": "..."}]
+  },
+  "fieldB": {
+    "fitRatio": 78,
+    "fitPoints": ["..."],
+    "duration": "...",
+    "curriculum": "...",
+    "workload": "...",
+    "costs": "...",
+    "careers": "...",
+    "jobLocationNote": "...",
+    "pros": ["...", "..."],
+    "challenges": ["...", "..."],
+    "checkQuestions": ["...", "..."],
+    "colleges": [{"name": "...", "city": "...", "type": "...", "admission": "...", "tuition": "...", "source": "official site"}],
+    "studentDay": [{"time": "09:00", "text": "..."}, {"time": "13:00", "text": "..."}, {"time": "17:00", "text": "..."}],
+    "careerDay": [{"time": "09:00", "text": "..."}, {"time": "13:00", "text": "..."}, {"time": "16:30", "text": "..."}]
+  }
+}`;
+
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: "application/json", temperature: 0.4 }
+    })
+  });
+
+  if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) throw new Error("Empty Gemini response");
+  return JSON.parse(text);
+}
+
+async function renderComparison() {
   const aName = els.fieldA.value.trim() || "מקצוע ראשון";
   const bName = els.fieldB.value.trim() || "מקצוע שני";
-  const aData = getFieldData(aName);
-  const bData = getFieldData(bName);
-  const aFit = analyzeProfileFit(aName, aData);
-  const bFit = analyzeProfileFit(bName, bData);
 
   const profileBits = [
     state.profile.tasks && `משימות: ${state.profile.tasks}`,
@@ -660,6 +752,31 @@ function renderComparison() {
     state.profile.duration && `משך: ${state.profile.duration}`,
     state.profile.location && `מיקום: ${state.profile.location}`
   ].filter(Boolean);
+
+  if (getGeminiKey()) {
+    els.summaryBanner.innerHTML = "🤖 מנתח את שני התחומים בזמן אמת עם <strong>Gemini AI</strong> לפי 8 התשובות שלך...";
+    els.comparisonCards.innerHTML = "";
+    try {
+      const ai = await fetchGeminiComparison(aName, bName);
+      if (ai && ai.fieldA && ai.fieldB) {
+        state.aiResult = { aName, bName, ...ai };
+        els.summaryBanner.innerHTML = `🤖 <strong>ניתוח חי מ-Gemini AI:</strong> ${escapeHtml(ai.summaryLead || "")}`;
+        els.comparisonCards.innerHTML = [
+          renderCompareCard(aName, ai.fieldA, { ratio: ai.fieldA.fitRatio, items: (ai.fieldA.fitPoints || []).map(escapeHtml) }, "a", true),
+          renderCompareCard(bName, ai.fieldB, { ratio: ai.fieldB.fitRatio, items: (ai.fieldB.fitPoints || []).map(escapeHtml) }, "b", true)
+        ].join("");
+        return;
+      }
+    } catch (err) {
+      els.summaryBanner.innerHTML = `⚠️ לא ניתן היה להתחבר ל-Gemini AI (${escapeHtml(err.message)}) — מוצגת השוואה מהמאגר המקומי.`;
+    }
+  }
+
+  state.aiResult = null;
+  const aData = getFieldData(aName);
+  const bData = getFieldData(bName);
+  const aFit = analyzeProfileFit(aName, aData);
+  const bFit = analyzeProfileFit(bName, bData);
 
   let leadText = "";
   if (aFit.ratio !== null && bFit.ratio !== null) {
@@ -677,13 +794,15 @@ function renderComparison() {
     : "לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית.";
 
   els.comparisonCards.innerHTML = [
-    renderCompareCard(aName, aData, aFit, "a"),
-    renderCompareCard(bName, bData, bFit, "b")
+    renderCompareCard(aName, aData, aFit, "a", false),
+    renderCompareCard(bName, bData, bFit, "b", false)
   ].join("");
 }
 
-function renderCompareCard(name, d, fit, variant) {
-  const collegeResult = filterCollegesByLocation(d.colleges || [], state.profile.location);
+function renderCompareCard(name, d, fit, variant, fromAi = false) {
+  const collegeResult = fromAi
+    ? { visible: d.colleges || [], note: "" }
+    : filterCollegesByLocation(d.colleges || [], state.profile.location);
   return `
     <article class="result-card ${variant}">
       <h3>${escapeHtml(name)} ${fit.ratio !== null ? `<span class="college-badge">התאמה לפרופיל: ${fit.ratio}%</span>` : ""}</h3>
@@ -739,13 +858,14 @@ function renderCompareCard(name, d, fit, variant) {
 function renderFutures() {
   const aName = els.fieldA.value.trim() || "מקצוע ראשון";
   const bName = els.fieldB.value.trim() || "מקצוע שני";
-  const aData = getFieldData(aName);
-  const bData = getFieldData(bName);
+  const useAi = state.aiResult && state.aiResult.aName === aName && state.aiResult.bName === bName;
+  const aData = useAi ? state.aiResult.fieldA : getFieldData(aName);
+  const bData = useAi ? state.aiResult.fieldB : getFieldData(bName);
   const key = state.careerMode === "student" ? "studentDay" : "careerDay";
 
   els.futuresGrid.innerHTML = [
-    renderFutureCard(aName, aData[key], "a"),
-    renderFutureCard(bName, bData[key], "b")
+    renderFutureCard(aName, aData[key] || [], "a"),
+    renderFutureCard(bName, bData[key] || [], "b")
   ].join("");
 }
 
@@ -877,4 +997,28 @@ document.querySelectorAll(".toggle-btn").forEach((btn) => {
   });
 });
 
+const aiModal = document.getElementById("ai-modal");
+const geminiKeyInput = document.getElementById("gemini-key-input");
+
+document.getElementById("ai-settings-btn").addEventListener("click", () => {
+  geminiKeyInput.value = getGeminiKey();
+  aiModal.hidden = false;
+});
+document.getElementById("close-ai-modal").addEventListener("click", () => {
+  aiModal.hidden = true;
+});
+document.getElementById("save-ai-key").addEventListener("click", () => {
+  const val = geminiKeyInput.value.trim();
+  if (val) localStorage.setItem(GEMINI_STORAGE_KEY, val);
+  updateAiStatusUI();
+  aiModal.hidden = true;
+});
+document.getElementById("clear-ai-key").addEventListener("click", () => {
+  localStorage.removeItem(GEMINI_STORAGE_KEY);
+  geminiKeyInput.value = "";
+  updateAiStatusUI();
+  aiModal.hidden = true;
+});
+
+updateAiStatusUI();
 applyLanguage("he");
