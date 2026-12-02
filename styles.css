@@ -179,8 +179,50 @@ body {
 }
 
 .hero-overlay {
-  padding: 24px 28px;
-  max-width: 650px;
+  padding: 22px 26px 26px;
+  width: 100%;
+}
+
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.16s ease;
+}
+
+.settings-btn:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+  background: #ffffff;
+}
+
+.modal-lang-switcher {
+  margin-top: 8px;
+  display: inline-flex;
 }
 
 .hero-kicker {
