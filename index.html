@@ -8,32 +8,30 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo-badge">PM</div>
-        <div>
-          <h1 id="brand-title">ParallelMe AI</h1>
-          <p id="brand-subtitle">לא רק לבחור מה ללמוד — אלא להבין איך כל בחירה עשויה להשתלב בחיים שלי.</p>
-        </div>
-      </div>
-
-      <div class="topbar-controls">
-        <button type="button" id="ai-settings-btn" class="ai-btn" hidden>
-          <span>🤖</span>
-          <span data-i18n="aiBtnLabel">חיבור Gemini AI</span>
-          <span id="ai-status-dot" class="status-dot"></span>
-        </button>
-
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="he">עברית</button>
-          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
-          <button type="button" class="lang-btn" data-lang="en">English</button>
-        </div>
-      </div>
-    </header>
-
     <section class="hero-banner">
       <div class="hero-overlay">
+        <div class="hero-top-row">
+          <div class="brand">
+            <div class="logo-badge">PM</div>
+            <div>
+              <h1 id="brand-title">ParallelMe AI</h1>
+              <p id="brand-subtitle">לא רק לבחור מה ללמוד — אלא להבין איך כל בחירה עשויה להשתלב בחיים שלי.</p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" id="ai-settings-btn" class="ai-btn" hidden>
+              <span>🤖</span>
+              <span data-i18n="aiBtnLabel">חיבור Gemini AI</span>
+              <span id="ai-status-dot" class="status-dot"></span>
+            </button>
+            <button type="button" id="open-settings-btn" class="settings-btn">
+              <span>⚙️</span>
+              <span data-i18n="settingsBtn">הגדרות</span>
+            </button>
+          </div>
+        </div>
+
         <span class="hero-kicker" data-i18n="heroKicker">✦ חקר מסלולי עתיד אישיים</span>
         <h2 data-i18n="heroTitle">מגלים איך כל בחירת לימודים נראית בחיים האמיתיים</h2>
         <p data-i18n="heroDesc">מסע קצר ומדויק של 8 שאלות, השוואה אובייקטיבית בין מכללות, והדמיה של שני עתידים אפשריים.</p>
@@ -224,6 +222,27 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div id="settings-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 data-i18n="settingsTitle">⚙️ הגדרות</h3>
+        <button type="button" id="close-settings-modal" class="icon-btn">✕</button>
+      </div>
+      <div class="sub-block">
+        <h4 data-i18n="settingsLangLabel">בחירת שפה</h4>
+        <div class="lang-switcher modal-lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="he">עברית</button>
+          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+      <div class="actions-row">
+        <span></span>
+        <button type="button" id="done-settings-btn" class="btn primary" data-i18n="doneBtn">סיום</button>
+      </div>
+    </div>
   </div>
 
   <div id="ai-modal" class="modal-backdrop" hidden>
