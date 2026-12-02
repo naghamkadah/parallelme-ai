@@ -16,18 +16,18 @@ const I18N = {
     step3Label: "שני תחומים",
     step4Label: "השוואה וייעוץ",
     step5Label: "שני עתידים",
-    step1Tag: "שלב 1 מתוך 5",
+    step1Tag: "שלב 1 מתוך 4",
     step1Title: "היכרות מדויקת איתך",
     step1Desc: "8 שאלות ממוקדות, אחת בכל פעם. אפשר לדלג על שאלות לא הכרחיות או להשתמש בקלט קולי.",
-    step2Tag: "שלב 2 מתוך 5",
-    step2Title: "אישור הפרופיל האישי שלך",
-    step2Desc: "בדוק/י וערכ/י את הפרטים שמסרת. ההשוואה וסינון המכללות יתבססו רק על מה שתאשר/י כאן.",
-    step3Tag: "שלב 3 מתוך 5",
+    step2Tag: "פרופיל אישי",
+    step2Title: "הפרופיל האישי שלך",
+    step2Desc: "בדוק/י וערכ/י את הפרטים שלך. התמונה והפרטים נשמרים אך ורק במכשיר שלך — אף משתמש אחר לא יכול לראות אותם.",
+    step3Tag: "שלב 2 מתוך 4",
     step3Title: "בחירה בין שני תחומי לימוד",
     step3Desc: "בחר/י זוג דוגמה מוכן או הזנ/י כל שני תחומי לימוד שברצונך להשוות.",
-    step4Tag: "שלב 4 מתוך 5",
+    step4Tag: "שלב 3 מתוך 4",
     step4Desc: "ההשוואה משלבת את 8 תשובות הפרופיל שלך, סינון מכללות לפי מיקום והערות על פיזור המשרות בארץ.",
-    step5Tag: "שלב 5 מתוך 5",
+    step5Tag: "שלב 4 מתוך 4",
     step5Title: "שני עתידים אפשריים",
     step5Desc: "הדמיה חווייתית של יום בחיי סטודנט ויום בחיים המקצועיים בכל אחד משני המסלולים.",
     prevBtn: "הקודם",
@@ -35,7 +35,11 @@ const I18N = {
     nextBtn: "הבא",
     backBtn: "חזרה",
     clearBtn: "נקה נתונים",
-    confirmProfileBtn: "אשר פרופיל והמשך",
+    saveProfileBtn: "שמור פרופיל אישי",
+    uploadPhotoBtn: "העלאת תמונה אישית",
+    removePhotoBtn: "הסר תמונה",
+    lblFirstName: "שם פרטי",
+    lblLastName: "שם משפחה",
     compareBtn: "צור השוואה מותאמת אישית",
     toFuturesBtn: "צפה בהדמיית שני העתידים",
     studentDayBtn: "🎓 יום בחיי סטודנט",
@@ -86,18 +90,18 @@ const I18N = {
     step3Label: "التخصصان",
     step4Label: "المقارنة والنصيحة",
     step5Label: "مستقبلان محتملان",
-    step1Tag: "المرحلة 1 من 5",
+    step1Tag: "المرحلة 1 من 4",
     step1Title: "تعارف دقيق معك",
     step1Desc: "8 أسئلة مركزة، سؤال واحد كل مرة. يمكنك تخطي الأسئلة الاختيارية أو استخدام الإدخال الصوتي.",
-    step2Tag: "المرحلة 2 من 5",
-    step2Title: "تأكيد ملفك الشخصي",
-    step2Desc: "راجع وعدّل التفاصيل. ستعتمد المقارنة وتصفية الكليات على ما تؤكده هنا فقط.",
-    step3Tag: "المرحلة 3 من 5",
+    step2Tag: "الملف الشخصي",
+    step2Title: "ملفك الشخصي",
+    step2Desc: "راجع وعدّل تفاصيلك. الصورة والتفاصيل تُحفظ في جهازك فقط — لا يمكن لأي مستخدم آخر رؤيتها.",
+    step3Tag: "المرحلة 2 من 4",
     step3Title: "الاختيار بين مجالَي دراسة",
     step3Desc: "اختر مثالاً جاهزاً أو أدخل أي تخصصين ترغب في المقارنة بينهما.",
-    step4Tag: "المرحلة 4 من 5",
+    step4Tag: "المرحلة 3 من 4",
     step4Desc: "تجمع المقارنة إجاباتك الـ 8 وتصفية الكليات حسب الموقع وملاحظات انتشار الوظائف.",
-    step5Tag: "المرحلة 5 من 5",
+    step5Tag: "المرحلة 4 من 4",
     step5Title: "مستقبلان محتملان",
     step5Desc: "محاكاة ليوم في حياة الطالب ويوم في الحياة المهنية في كل من المسارين.",
     prevBtn: "السابق",
@@ -105,7 +109,11 @@ const I18N = {
     nextBtn: "التالي",
     backBtn: "رجوع",
     clearBtn: "مسح البيانات",
-    confirmProfileBtn: "تأكيد الملف والمتابعة",
+    saveProfileBtn: "حفظ الملف الشخصي",
+    uploadPhotoBtn: "رفع صورة شخصية",
+    removePhotoBtn: "حذف الصورة",
+    lblFirstName: "الاسم الشخصي",
+    lblLastName: "اسم العائلة",
     compareBtn: "إنشاء مقارنة مخصصة",
     toFuturesBtn: "عرض محاكاة المستقبلين",
     studentDayBtn: "🎓 يوم في حياة الطالب",
@@ -156,18 +164,18 @@ const I18N = {
     step3Label: "Two Fields",
     step4Label: "Comparison",
     step5Label: "Two Futures",
-    step1Tag: "Step 1 of 5",
+    step1Tag: "Step 1 of 4",
     step1Title: "Precise Introduction",
     step1Desc: "8 focused questions, one at a time. You can skip optional questions or use voice input.",
-    step2Tag: "Step 2 of 5",
-    step2Title: "Confirm Your Personal Profile",
-    step2Desc: "Review and edit your details. Comparisons and college filtering rely only on what you confirm here.",
-    step3Tag: "Step 3 of 5",
+    step2Tag: "Personal Profile",
+    step2Title: "Your Personal Profile",
+    step2Desc: "Review and edit your details. Your photo and details are stored strictly on your own device — no other user can see them.",
+    step3Tag: "Step 2 of 4",
     step3Title: "Choose Two Fields of Study",
     step3Desc: "Pick a preset pair or type any two fields you are considering.",
-    step4Tag: "Step 4 of 5",
+    step4Tag: "Step 3 of 4",
     step4Desc: "Combines your 8 answers, location-based college filtering, and job market geography notes.",
-    step5Tag: "Step 5 of 5",
+    step5Tag: "Step 4 of 4",
     step5Title: "Two Possible Futures",
     step5Desc: "An illustrative simulation of a day as a student and a day at work in each path.",
     prevBtn: "Previous",
@@ -175,7 +183,11 @@ const I18N = {
     nextBtn: "Next",
     backBtn: "Back",
     clearBtn: "Clear Data",
-    confirmProfileBtn: "Confirm Profile & Continue",
+    saveProfileBtn: "Save Personal Profile",
+    uploadPhotoBtn: "Upload Profile Photo",
+    removePhotoBtn: "Remove Photo",
+    lblFirstName: "First Name",
+    lblLastName: "Last Name",
     compareBtn: "Generate Personalized Comparison",
     toFuturesBtn: "View Two Possible Futures",
     studentDayBtn: "🎓 A Day as a Student",
@@ -389,6 +401,9 @@ const state = {
   careerMode: "student",
   aiResult: null,
   profile: {
+    firstName: "",
+    lastName: "",
+    avatarDataUrl: "",
     tasks: "",
     academics: "",
     exams: "",
@@ -413,6 +428,10 @@ const els = {
   prevQBtn: document.getElementById("prev-q-btn"),
   skipQBtn: document.getElementById("skip-q-btn"),
   nextQBtn: document.getElementById("next-q-btn"),
+  profFirstName: document.getElementById("prof-first-name"),
+  profLastName: document.getElementById("prof-last-name"),
+  profAvatarInput: document.getElementById("prof-avatar-input"),
+  avatarPreview: document.getElementById("avatar-preview"),
   profTasks: document.getElementById("prof-tasks"),
   profAcademics: document.getElementById("prof-academics"),
   profExams: document.getElementById("prof-exams"),
@@ -450,9 +469,8 @@ function applyLanguage(lang) {
 
 function goToStep(stepNum) {
   state.step = stepNum;
-  els.panels.forEach((p, idx) => p.classList.toggle("active", idx + 1 === stepNum));
+  els.panels.forEach((p) => p.classList.toggle("active", p.id === `step-${stepNum}`));
   els.stepPills.forEach((p) => p.classList.toggle("active", Number(p.dataset.step) === stepNum));
-  if (stepNum === 2) syncProfileToInputs();
   if (stepNum === 4) renderComparison();
   if (stepNum === 5) renderFutures();
 }
@@ -522,7 +540,42 @@ function saveCurrentQuestion() {
   state.profile[q.key] = els.qInput.value.trim();
 }
 
+const PROFILE_STORAGE_KEY = "parallelme_personal_profile";
+
+function loadSavedProfile() {
+  try {
+    const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === "object") {
+      state.profile = { ...state.profile, ...saved };
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function saveProfileToStorage() {
+  try {
+    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(state.profile));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function renderAvatarPreview() {
+  if (!els.avatarPreview) return;
+  if (state.profile.avatarDataUrl) {
+    els.avatarPreview.innerHTML = `<img src="${state.profile.avatarDataUrl}" alt="Profile" />`;
+  } else {
+    els.avatarPreview.textContent = "👤";
+  }
+}
+
 function syncProfileToInputs() {
+  if (els.profFirstName) els.profFirstName.value = state.profile.firstName || "";
+  if (els.profLastName) els.profLastName.value = state.profile.lastName || "";
+  renderAvatarPreview();
   els.profTasks.value = state.profile.tasks;
   els.profAcademics.value = state.profile.academics;
   els.profExams.value = state.profile.exams;
@@ -534,6 +587,8 @@ function syncProfileToInputs() {
 }
 
 function syncInputsToProfile() {
+  if (els.profFirstName) state.profile.firstName = els.profFirstName.value.trim();
+  if (els.profLastName) state.profile.lastName = els.profLastName.value.trim();
   state.profile.tasks = els.profTasks.value.trim();
   state.profile.academics = els.profAcademics.value.trim();
   state.profile.exams = els.profExams.value.trim();
@@ -542,6 +597,7 @@ function syncInputsToProfile() {
   state.profile.budget = els.profBudget.value.trim();
   state.profile.location = els.profLocation.value.trim();
   state.profile.prep = els.profPrep.value.trim();
+  saveProfileToStorage();
 }
 
 function getFieldData(name) {
@@ -980,18 +1036,20 @@ els.skipQBtn.addEventListener("click", () => {
     state.qIndex += 1;
     renderQuestion();
   } else {
-    goToStep(2);
+    saveProfileToStorage();
+    goToStep(3);
   }
 });
 
 els.nextQBtn.addEventListener("click", () => {
   saveCurrentQuestion();
+  saveProfileToStorage();
   const questions = I18N[state.lang].questions;
   if (state.qIndex < questions.length - 1) {
     state.qIndex += 1;
     renderQuestion();
   } else {
-    goToStep(2);
+    goToStep(3);
   }
 });
 
@@ -1010,18 +1068,39 @@ els.voiceBtn.addEventListener("click", () => {
   recognition.start();
 });
 
-document.getElementById("back-to-1").addEventListener("click", () => goToStep(1));
 document.getElementById("clear-profile-btn").addEventListener("click", () => {
-  state.profile = { tasks: "", academics: "", exams: "", duration: "", goals: "", budget: "", location: "", prep: "" };
+  state.profile = { firstName: "", lastName: "", avatarDataUrl: "", tasks: "", academics: "", exams: "", duration: "", goals: "", budget: "", location: "", prep: "" };
+  localStorage.removeItem(PROFILE_STORAGE_KEY);
   syncProfileToInputs();
 });
-document.getElementById("confirm-profile-btn").addEventListener("click", () => {
+document.getElementById("save-profile-btn").addEventListener("click", () => {
   if (!els.consentCheck.checked) {
-    alert("יש לאשר שימוש בנתונים לפני ההמשך.");
+    alert("יש לאשר שימוש בנתונים לפני השמירה.");
     return;
   }
   syncInputsToProfile();
-  goToStep(3);
+  settingsModal.hidden = true;
+});
+
+if (els.profAvatarInput) {
+  els.profAvatarInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.profile.avatarDataUrl = String(reader.result || "");
+      renderAvatarPreview();
+      saveProfileToStorage();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById("remove-avatar-btn").addEventListener("click", () => {
+  state.profile.avatarDataUrl = "";
+  if (els.profAvatarInput) els.profAvatarInput.value = "";
+  renderAvatarPreview();
+  saveProfileToStorage();
 });
 
 document.querySelectorAll(".preset-btn").forEach((btn) => {
@@ -1031,7 +1110,7 @@ document.querySelectorAll(".preset-btn").forEach((btn) => {
   });
 });
 
-document.getElementById("back-to-2").addEventListener("click", () => goToStep(2));
+document.getElementById("back-to-2").addEventListener("click", () => goToStep(1));
 document.getElementById("compare-btn").addEventListener("click", () => {
   if (!els.fieldA.value.trim() || !els.fieldB.value.trim()) {
     const msg = state.lang === "ar"
@@ -1062,13 +1141,21 @@ document.querySelectorAll(".toggle-btn").forEach((btn) => {
 });
 
 const settingsModal = document.getElementById("settings-modal");
+const settingsProfileSection = document.getElementById("settings-profile-section");
+
 document.getElementById("open-settings-btn").addEventListener("click", () => {
+  syncProfileToInputs();
   settingsModal.hidden = false;
+});
+document.getElementById("toggle-profile-btn").addEventListener("click", () => {
+  settingsProfileSection.hidden = !settingsProfileSection.hidden;
+  if (!settingsProfileSection.hidden) syncProfileToInputs();
 });
 document.getElementById("close-settings-modal").addEventListener("click", () => {
   settingsModal.hidden = true;
 });
 document.getElementById("done-settings-btn").addEventListener("click", () => {
+  syncInputsToProfile();
   settingsModal.hidden = true;
 });
 
@@ -1113,5 +1200,6 @@ document.getElementById("clear-ai-key").addEventListener("click", () => {
   aiModal.hidden = true;
 });
 
+loadSavedProfile();
 updateAiStatusUI();
 applyLanguage("he");
