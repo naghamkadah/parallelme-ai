@@ -987,9 +987,22 @@ function renderFutures() {
     renderFutureCard(aName, aData[key] || [], "a"),
     renderFutureCard(bName, bData[key] || [], "b")
   ].join("");
+
+  els.futuresGrid.querySelectorAll(".future-video-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetName = btn.dataset.field;
+      const targetData = targetName === aName ? aData : bData;
+      openAiVideoForField(targetName, targetData);
+    });
+  });
 }
 
 function renderFutureCard(name, timeline, variant) {
+  const btnText = state.lang === "ar"
+    ? "🎬 أنشئ فيديو AI"
+    : state.lang === "en"
+      ? "🎬 Create AI Video"
+      : "🎬 צור סרטון AI";
   return `
     <article class="result-card ${variant}">
       <h3>${escapeHtml(name)}</h3>
@@ -999,6 +1012,7 @@ function renderFutureCard(name, timeline, variant) {
           <div>${escapeHtml(item.text)}</div>
         </div>
       `).join("")}
+      <button type="button" class="btn primary future-video-btn" data-field="${escapeHtml(name)}">${btnText}</button>
     </article>
   `;
 }
@@ -1203,3 +1217,308 @@ document.getElementById("clear-ai-key").addEventListener("click", () => {
 loadSavedProfile();
 updateAiStatusUI();
 applyLanguage("he");
+
+// --- AI Video Storyboard & Canvas Animator ---
+const videoModal = document.getElementById("video-modal");
+const videoCanvas = document.getElementById("ai-video-canvas");
+const videoCtx = videoCanvas.getContext("2d");
+const videoCaptionBox = document.getElementById("video-caption-box");
+const videoStatusText = document.getElementById("video-status-text");
+
+let videoState = {
+  scenes: [],
+  playing: false,
+  voiceEnabled: true,
+  startTime: 0,
+  elapsedOffset: 0,
+  rafId: null,
+  lastSpokenIndex: -1,
+  avatarImg: null
+};
+
+function stopVideoPlayback() {
+  videoState.playing = false;
+  if (videoState.rafId) cancelAnimationFrame(videoState.rafId);
+  videoState.rafId = null;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function speakScene(text) {
+  if (!videoState.voiceEnabled || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = state.lang === "ar" ? "ar-SA" : state.lang === "en" ? "en-US" : "he-IL";
+  utter.rate = 0.98;
+  window.speechSynthesis.speak(utter);
+}
+
+async function generateVideoScenes(fieldName, data) {
+  const apiKey = getGeminiKey();
+  const displayName = state.profile.firstName
+    ? `${state.profile.firstName}${state.profile.lastName ? " " + state.profile.lastName : ""}`
+    : (state.lang === "ar" ? "أنت" : state.lang === "en" ? "You" : "את/ה");
+  const locPrefs = parseLocationPrefs(state.profile.location);
+  const livesInDorms = locPrefs.willingFar;
+
+  if (apiKey) {
+    try {
+      const langLabel = state.lang === "ar" ? "Arabic" : state.lang === "en" ? "English" : "Hebrew";
+      const prompt = `Create a warm, realistic, vivid 4-scene life simulation script for "${fieldName}" in ${langLabel}.
+User name: "${displayName}".
+Profile: ${JSON.stringify(state.profile)}
+Existing timeline points: ${JSON.stringify({ studentDay: data.studentDay, careerDay: data.careerDay })}
+
+Requirements:
+- Make it feel human, warm, and realistic (NOT dry).
+- Scene 1 (Morning): Show the home they leave from. ${livesInDorms ? "Since they are willing to study far from home, show them living independently in student dorms (מעונות סטודנטים) preparing coffee." : "Show them leaving from their family home in the morning."}
+- Scene 2 (Student Life): Show their realistic campus/study experience matching the studentDay details with richer human atmosphere.
+- Scene 3 (Career Start): Show them working in their future job matching careerDay with vivid, realistic details.
+- Scene 4 (Home & Life After Work): Show them returning home after work — include family/children warmth if relevant to their profile/goals, or personal balance and peace of mind.
+- Return ONLY JSON array of 4 objects: [{"theme":"home|campus|work|evening","time":"07:30","title":"...","narration":"2 warm realistic sentences"}]`;
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json", temperature: 0.6 }
+        })
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = txt ? JSON.parse(txt) : null;
+        if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+      }
+    } catch {
+      // fall back to rich local script
+    }
+  }
+
+  const sDay = (data.studentDay || []).map((x) => x.text).join(" ");
+  const cDay = (data.careerDay || []).map((x) => x.text).join(" ");
+  const hasFamilyGoal = (state.profile.goals || "").includes("איזון") || (state.profile.goals || "").includes("תوازن") || (state.profile.goals || "").includes("balance");
+
+  return [
+    {
+      theme: "home",
+      time: "07:30",
+      title: livesInDorms ? "בוקר עצמאי במעונות הסטודנטים" : "בוקר בבית לפני היציאה",
+      narration: livesInDorms
+        ? `${displayName} פותח/ת את הבוקר בדירת המעונות השקטה הרחק מהבית, מכין/ה קפה חם ואורז/ת את הלפטופ ליום חדש ב-${fieldName}.`
+        : `${displayName} פותח/ת את הבוקר בבית עם המשפחה, שותה קפה של בוקר ויוצא/ת לדרך רגועה לכיוון הלימודים ב-${fieldName}.`
+    },
+    {
+      theme: "campus",
+      time: "11:30",
+      title: `חיי הסטודנט ב-${fieldName}`,
+      narration: `בקמפוס האווירה חיה ומסקרנת: ${sDay || `הרצאות, תרגולים בקבוצה ושיתוף פעולה עם חברים למחלקה של ${fieldName}.`}`
+    },
+    {
+      theme: "work",
+      time: "14:00",
+      title: `היום-יום המקצועי ב-${fieldName}`,
+      narration: `אחרי סיום התואר והכניסה לעבודה: ${cDay || `עבודה מקצועית, פגישות צוות והשפעה אמיתית בתחום ${fieldName}.`}`
+    },
+    {
+      theme: "evening",
+      time: "18:30",
+      title: "חזרה הביתה ואיזון חיים-עבודה",
+      narration: hasFamilyGoal
+        ? `בסוף יום העבודה ${displayName} חוזר/ת הביתה עם תחושת סיפוק, פנוי/ה למשפחה, לילדים ולזמן איכות רגוע בערב.`
+        : `בערב ${displayName} חוזר/ת הביתה מרוצה מהעשייה, עם זמן פנוי לתחביבים, לחברים ולחיים האישיים.`
+    }
+  ];
+}
+
+function drawSceneFrame(scene, progress, elapsedSec) {
+  const w = videoCanvas.width;
+  const h = videoCanvas.height;
+  const palettes = {
+    home: ["#fef3c7", "#dbeafe", "#1e3a8a"],
+    campus: ["#e0f2fe", "#ede9fe", "#3730a3"],
+    work: ["#f1f5f9", "#e0e7ff", "#1e293b"],
+    evening: ["#ffedd5", "#e0e7ff", "#312e81"]
+  };
+  const [c1, c2, dark] = palettes[scene.theme] || palettes.campus;
+
+  const grad = videoCtx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, c1);
+  grad.addColorStop(1, c2);
+  videoCtx.fillStyle = grad;
+  videoCtx.fillRect(0, 0, w, h);
+
+  // Soft horizon & architectural shapes
+  videoCtx.fillStyle = "rgba(255,255,255,0.45)";
+  for (let i = 0; i < 4; i++) {
+    const rx = (w * 0.15) + i * 180 + Math.sin(elapsedSec + i) * 10;
+    const ry = 90 + (i % 2) * 35;
+    videoCtx.beginPath();
+    videoCtx.arc(rx, ry, 55 + i * 8, 0, Math.PI * 2);
+    videoCtx.fill();
+  }
+
+  // Ground path
+  videoCtx.fillStyle = "rgba(55, 48, 163, 0.08)";
+  videoCtx.fillRect(0, h - 110, w, 110);
+
+  // Character portrait card (uses user's uploaded photo or universal avatar)
+  const bob = Math.sin(elapsedSec * 2.5) * 6;
+  const cx = w / 2;
+  const cy = 190 + bob;
+  const radius = 78;
+
+  videoCtx.save();
+  videoCtx.shadowColor = "rgba(30, 41, 59, 0.22)";
+  videoCtx.shadowBlur = 24;
+  videoCtx.beginPath();
+  videoCtx.arc(cx, cy, radius + 6, 0, Math.PI * 2);
+  videoCtx.fillStyle = "#ffffff";
+  videoCtx.fill();
+  videoCtx.restore();
+
+  videoCtx.save();
+  videoCtx.beginPath();
+  videoCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+  videoCtx.clip();
+
+  if (videoState.avatarImg) {
+    videoCtx.drawImage(videoState.avatarImg, cx - radius, cy - radius, radius * 2, radius * 2);
+  } else {
+    videoCtx.fillStyle = "#c7d2fe";
+    videoCtx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+    videoCtx.fillStyle = "#3730a3";
+    videoCtx.beginPath();
+    videoCtx.arc(cx, cy - 16, 26, 0, Math.PI * 2);
+    videoCtx.fill();
+    videoCtx.beginPath();
+    videoCtx.arc(cx, cy + 52, 46, Math.PI, 0);
+    videoCtx.fill();
+  }
+  videoCtx.restore();
+
+  // Time & Scene Title banner
+  videoCtx.fillStyle = "rgba(255, 255, 255, 0.92)";
+  videoCtx.fillRect(40, h - 140, w - 80, 96);
+  videoCtx.strokeStyle = "rgba(55, 48, 163, 0.2)";
+  videoCtx.strokeRect(40, h - 140, w - 80, 96);
+
+  videoCtx.fillStyle = "#0284c7";
+  videoCtx.font = "bold 16px Segoe UI, Arial";
+  videoCtx.textAlign = "center";
+  videoCtx.fillText(`${scene.time}  •  ${scene.title}`, cx, h - 108);
+
+  videoCtx.fillStyle = dark;
+  videoCtx.font = "600 18px Segoe UI, Arial";
+  const shortLine = scene.narration.length > 78 ? scene.narration.slice(0, 75) + "..." : scene.narration;
+  videoCtx.fillText(shortLine, cx, h - 72);
+
+  // Progress bar at bottom
+  videoCtx.fillStyle = "rgba(55, 48, 163, 0.15)";
+  videoCtx.fillRect(0, h - 8, w, 8);
+  videoCtx.fillStyle = "#4f46e5";
+  videoCtx.fillRect(0, h - 8, w * progress, 8);
+}
+
+function videoTick(now) {
+  if (!videoState.playing) return;
+  const sceneDuration = 6000;
+  const totalDuration = videoState.scenes.length * sceneDuration;
+  const elapsed = (now - videoState.startTime) + videoState.elapsedOffset;
+
+  if (elapsed >= totalDuration) {
+    videoState.playing = false;
+    videoState.elapsedOffset = 0;
+    const lastScene = videoState.scenes[videoState.scenes.length - 1];
+    drawSceneFrame(lastScene, 1, totalDuration / 1000);
+    return;
+  }
+
+  const idx = Math.min(videoState.scenes.length - 1, Math.floor(elapsed / sceneDuration));
+  const scene = videoState.scenes[idx];
+  if (idx !== videoState.lastSpokenIndex) {
+    videoState.lastSpokenIndex = idx;
+    videoCaptionBox.textContent = `${scene.time} — ${scene.title}: ${scene.narration}`;
+    speakScene(scene.narration);
+  }
+
+  drawSceneFrame(scene, elapsed / totalDuration, elapsed / 1000);
+  videoState.rafId = requestAnimationFrame(videoTick);
+}
+
+async function openAiVideoForField(fieldName, data) {
+  stopVideoPlayback();
+  document.getElementById("video-modal-title").textContent = `🎬 סרטון AI — ${fieldName}`;
+  videoStatusText.textContent = "מייצר תסריט אישי וממחיש את המסלול עם הפרופיל שלך...";
+  videoCaptionBox.textContent = "";
+  videoModal.hidden = false;
+
+  if (state.profile.avatarDataUrl) {
+    const img = new Image();
+    img.src = state.profile.avatarDataUrl;
+    await new Promise((res) => { img.onload = res; img.onerror = res; });
+    videoState.avatarImg = img;
+  } else {
+    videoState.avatarImg = null;
+  }
+
+  videoState.scenes = await generateVideoScenes(fieldName, data);
+  videoStatusText.textContent = state.profile.avatarDataUrl
+    ? "הסרטון מוכן! התמונה האישית שלך משולבת בסצנות."
+    : "הסרטון מוכן! (להוספת תמונה אישית משלך בסרטון, העלה/י תמונה ב-⚙️ הגדרות ← פרופיל אישי).";
+  videoState.elapsedOffset = 0;
+  videoState.lastSpokenIndex = -1;
+  videoState.playing = true;
+  videoState.startTime = performance.now();
+  videoState.rafId = requestAnimationFrame(videoTick);
+}
+
+document.getElementById("close-video-modal").addEventListener("click", () => {
+  stopVideoPlayback();
+  videoModal.hidden = true;
+});
+
+document.getElementById("video-play-btn").addEventListener("click", () => {
+  if (!videoState.scenes.length) return;
+  if (videoState.playing) {
+    videoState.elapsedOffset += performance.now() - videoState.startTime;
+    stopVideoPlayback();
+  } else {
+    videoState.playing = true;
+    videoState.startTime = performance.now();
+    videoState.rafId = requestAnimationFrame(videoTick);
+  }
+});
+
+document.getElementById("video-voice-btn").addEventListener("click", () => {
+  videoState.voiceEnabled = !videoState.voiceEnabled;
+  if (!videoState.voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+  document.getElementById("video-voice-btn").textContent = videoState.voiceEnabled ? "🔊 קריינות" : "🔇 מושתק";
+});
+
+document.getElementById("video-download-btn").addEventListener("click", () => {
+  if (!videoCanvas.captureStream || typeof MediaRecorder === "undefined") {
+    alert("הורדת וידאו אינה נתמכת בדפדפן זה.");
+    return;
+  }
+  const stream = videoCanvas.captureStream(30);
+  const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+  const chunks = [];
+  recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: "video/webm" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "parallelme-future.webm";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  videoState.elapsedOffset = 0;
+  videoState.lastSpokenIndex = -1;
+  videoState.playing = true;
+  videoState.startTime = performance.now();
+  videoState.rafId = requestAnimationFrame(videoTick);
+  recorder.start();
+  setTimeout(() => { if (recorder.state === "recording") recorder.stop(); }, 6000);
+});
