@@ -434,7 +434,8 @@ function applyLanguage(lang) {
   const dict = I18N[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = dict.dir;
-  document.getElementById("brand-subtitle").textContent = dict.subtitle;
+  const brandSub = document.getElementById("brand-subtitle");
+  if (brandSub) brandSub.textContent = dict.subtitle;
 
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const key = node.getAttribute("data-i18n");
@@ -1080,14 +1081,17 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
 }
 
 let logoClicks = 0;
-document.querySelector(".logo-badge").addEventListener("click", () => {
-  logoClicks += 1;
-  if (logoClicks >= 3) {
-    logoClicks = 0;
-    geminiKeyInput.value = getGeminiKey();
-    aiModal.hidden = false;
-  }
-});
+const kickerEl = document.querySelector(".hero-kicker");
+if (kickerEl) {
+  kickerEl.addEventListener("click", () => {
+    logoClicks += 1;
+    if (logoClicks >= 3) {
+      logoClicks = 0;
+      geminiKeyInput.value = getGeminiKey();
+      aiModal.hidden = false;
+    }
+  });
+}
 
 aiSettingsBtn.addEventListener("click", () => {
   geminiKeyInput.value = getGeminiKey();
