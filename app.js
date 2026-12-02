@@ -1,0 +1,566 @@
+const I18N = {
+  he: {
+    dir: "rtl",
+    subtitle: "לא רק לבחור מה ללמוד — אלא להבין איך כל בחירה עשויה להשתלב בחיים שלי.",
+    step1Label: "היכרות",
+    step2Label: "פרופיל אישי",
+    step3Label: "שני תחומים",
+    step4Label: "השוואה וייעוץ",
+    step5Label: "שני עתידים",
+    step1Tag: "שלב 1 מתוך 5",
+    step1Title: "היכרות קצרה איתך",
+    step1Desc: "שאלה אחת בכל פעם. אפשר לדלג על שאלות לא הכרחיות או להשתמש בקלט קולי בדפדפנים תומכים.",
+    step2Tag: "שלב 2 מתוך 5",
+    step2Title: "אישור הפרופיל האישי שלך",
+    step2Desc: "בדוק/י וערכ/י את הפרטים שמסרת. המערכת אינה ממציאה עובדות — ההשוואה תתבסס רק על מה שתאשר/י כאן.",
+    step3Tag: "שלב 3 מתוך 5",
+    step3Title: "בחירה בין שני תחומי לימוד",
+    step3Desc: "בחר/י זוג דוגמה מוכן או הזנ/י כל שני תחומי לימוד שברצונך להשוות.",
+    step4Tag: "שלב 4 מתוך 5",
+    step4Title: "השוואה אישית וייעוץ מאוזן",
+    step4Desc: "ההשוואה משלבת נתונים לימודיים לצד התאמה לפרופיל שאישרת. נתונים רשמיים כמו סף קבלה ושכר לימוד דורשים בדיקה מול מוסד הלימודים.",
+    step5Tag: "שלב 5 מתוך 5",
+    step5Title: "שני עתידים אפשריים",
+    step5Desc: "הדמיה חווייתית של יום בחיי סטודנט ויום בחיים המקצועיים בכל אחד משני המסלולים.",
+    prevBtn: "הקודם",
+    skipBtn: "דלג",
+    nextBtn: "הבא",
+    backBtn: "חזרה",
+    clearBtn: "נקה נתונים",
+    confirmProfileBtn: "אשר פרופיל והמשך",
+    compareBtn: "צור השוואה מותאמת אישית",
+    toFuturesBtn: "צפה בהדמיית שני העתידים",
+    studentDayBtn: "🎓 יום בחיי סטודנט",
+    careerDayBtn: "💼 יום בחיים המקצועיים",
+    restartBtn: "התחל השוואה חדשה",
+    lblInterests: "תחומי עניין",
+    lblStrengths: "חוזקות ויכולות",
+    lblStyle: "סגנון למידה מועדף",
+    lblGoals: "מטרות תעסוקתיות ואישיות",
+    lblConstraints: "אילוצים (תקציב, זמן, מיקום וכד')",
+    consentText: "אני מאשר/ת שימוש בנתונים שהזנתי לצורך ההשוואה וההדמיה (נשמר מקומית בדפדפן בלבד, וניתן לעריכה או מחיקה בכל רגע).",
+    fieldALabel: "תחום לימוד ראשון",
+    fieldBLabel: "תחום לימוד שני",
+    disclaimerText: "⚠️ גבולות המערכת ואחריות: ההמלצות והתרחישים הם אמצעים לחשיבה ולהמחשה בלבד — לא תחזית לעתיד, לא אבחון פסיכולוגי מוסמך ולא תחליף לייעוץ לימודים אנושי. ההחלטה הסופית היא שלך בלבד.",
+    questions: [
+      { key: "interests", text: "מהם תחומי העניין המרכזיים שלך? (למשל: עבודה עם אנשים, מספרים, טכנולוגיה, מחקר)", chips: ["עבודה עם אנשים", "ניתוח נתונים ומספרים", "טכנולוגיה ופתרון בעיות", "כתיבה ויצירה"] },
+      { key: "strengths", text: "במה את/ה מרגיש/ה חזק/ה במיוחד?", chips: ["חשיבה אנליטית", "הקשבה ואמפתיה", "ארגון וניהול זמן", "עבודת צוות"] },
+      { key: "style", text: "איך את/ה מעדיף/ה ללמוד?", chips: ["תרגול מעשי ופרויקטים", "קריאה והעמקה תיאורטית", "למידה בקבוצות", "למידה עצמאית בקצב אישי"] },
+      { key: "goals", text: "מה חשוב לך בעתיד המקצועי?", chips: ["יציבות כלכלית", "שליחות ומשמעות", "גמישות ואיזון בית-עבודה", "התפתחות מהירה"] },
+      { key: "constraints", text: "האם יש אילוצים שחשוב לקחת בחשבון? (אפשר לדלג)", chips: ["מגבלת תקציב", "צורך בעבודה תוך כדי התואר", "העדפה ללימודים קצרים יחסית", "אין אילוצים מיוחדים"] }
+    ]
+  },
+  ar: {
+    dir: "rtl",
+    subtitle: "ليس فقط اختيار ماذا تدرس — بل فهم كيف يمكن لكل خيار أن يندمج في حياتك.",
+    step1Label: "التعارف",
+    step2Label: "الملف الشخصي",
+    step3Label: "التخصصان",
+    step4Label: "المقارنة والنصيحة",
+    step5Label: "مستقبلان محتملان",
+    step1Tag: "المرحلة 1 من 5",
+    step1Title: "تعارف قصير معك",
+    step1Desc: "سؤال واحد في كل مرة. يمكنك تخطي الأسئلة غير الضرورية أو استخدام الإدخال الصوتي.",
+    step2Tag: "المرحلة 2 من 5",
+    step2Title: "تأكيد ملفك الشخصي",
+    step2Desc: "راجع وعدّل التفاصيل التي أدخلتها. النظام لا يخترع حقائق — ستعتمد المقارنة فقط على ما تؤكده هنا.",
+    step3Tag: "المرحلة 3 من 5",
+    step3Title: "الاختيار بين مجالَي دراسة",
+    step3Desc: "اختر مثالاً جاهزاً أو أدخل أي تخصصين ترغب في المقارنة بينهما.",
+    step4Tag: "المرحلة 4 من 5",
+    step4Desc: "تجمع المقارنة بين معلومات الدراسة ومدى ملاءمتها لملفك الشخصي.",
+    step5Tag: "المرحلة 5 من 5",
+    step5Title: "مستقبلان محتملان",
+    step5Desc: "محاكاة ليوم في حياة الطالب ويوم في الحياة المهنية في كل من المسارين.",
+    prevBtn: "السابق",
+    skipBtn: "تخطي",
+    nextBtn: "التالي",
+    backBtn: "رجوع",
+    clearBtn: "مسح البيانات",
+    confirmProfileBtn: "تأكيد الملف والمتابعة",
+    compareBtn: "إنشاء مقارنة مخصصة",
+    toFuturesBtn: "عرض محاكاة المستقبلين",
+    studentDayBtn: "🎓 يوم في حياة الطالب",
+    careerDayBtn: "💼 يوم في الحياة المهنية",
+    restartBtn: "بدء مقارنة جديدة",
+    lblInterests: "الاهتمامات",
+    lblStrengths: "نقاط القوة والقدرات",
+    lblStyle: "أسلوب التعلم المفضل",
+    lblGoals: "الأهداف المهنية والشخصية",
+    lblConstraints: "القيود (الميزانية، الوقت، الموقع...)",
+    consentText: "أوافق على استخدام البيانات التي أدخلتها للمقارنة والمحاكاة (تُحفظ محلياً فقط ويمكن تعديلها أو حذفها في أي وقت).",
+    fieldALabel: "التخصص الأول",
+    fieldBLabel: "التخصص الثاني",
+    disclaimerText: "⚠️ حدود النظام والمسؤولية: التوصيات والسيناريوهات هي وسائل للتفكير والتوضيح فقط — وليست تنبؤاً بالمستقبل أو تشخيصاً نفسياً معتمداً. القرار النهائي لك وحدك.",
+    questions: [
+      { key: "interests", text: "ما هي اهتماماتك الرئيسية؟", chips: ["العمل مع الناس", "تحليل البيانات والأرقام", "التكنولوجيا وحل المشكلات", "الكتابة والإبداع"] },
+      { key: "strengths", text: "ما هي أبرز نقاط قوتك؟", chips: ["التفكير التحليلي", "الاستماع والتعاطف", "التنظيم وإدارة الوقت", "العمل الجماعي"] },
+      { key: "style", text: "كيف تفضل أن تتعلم؟", chips: ["التطبيق العملي والمشاريع", "القراءة والتعمق النظري", "التعلم ضمن مجموعات", "التعلم الذاتي"] },
+      { key: "goals", text: "ما المهم بالنسبة لك في مستقبلك المهني؟", chips: ["الاستقرار المالي", "الرسالة والأثر الإنساني", "المرونة والتوازن", "التطور السريع"] },
+      { key: "constraints", text: "هل هناك قيود يجب مراعاتها؟", chips: ["قيود مالية", "الحاجة للعمل أثناء الدراسة", "تفضيل مدة دراسة أقصر", "لا توجد قيود خاصة"] }
+    ]
+  },
+  en: {
+    dir: "ltr",
+    subtitle: "Not just choosing what to study — understanding how each choice fits into your life.",
+    step1Label: "Onboarding",
+    step2Label: "Profile",
+    step3Label: "Two Fields",
+    step4Label: "Comparison",
+    step5Label: "Two Futures",
+    step1Tag: "Step 1 of 5",
+    step1Title: "Quick Introduction",
+    step1Desc: "One short question at a time. You can skip optional questions or use voice input where supported.",
+    step2Tag: "Step 2 of 5",
+    step2Title: "Confirm Your Personal Profile",
+    step2Desc: "Review and edit your details. The system never invents personal facts — the comparison relies only on what you confirm here.",
+    step3Tag: "Step 3 of 5",
+    step3Title: "Choose Two Fields of Study",
+    step3Desc: "Pick a preset pair or type any two fields you are considering.",
+    step4Tag: "Step 4 of 5",
+    step4Desc: "Balanced academic comparison tailored to your confirmed profile. Official admissions and tuition figures should be verified with each institution.",
+    step5Tag: "Step 5 of 5",
+    step5Title: "Two Possible Futures",
+    step5Desc: "An illustrative simulation of a day as a student and a day at work in each path.",
+    prevBtn: "Previous",
+    skipBtn: "Skip",
+    nextBtn: "Next",
+    backBtn: "Back",
+    clearBtn: "Clear Data",
+    confirmProfileBtn: "Confirm Profile & Continue",
+    compareBtn: "Generate Personalized Comparison",
+    toFuturesBtn: "View Two Possible Futures",
+    studentDayBtn: "🎓 A Day as a Student",
+    careerDayBtn: "💼 A Day at Work",
+    restartBtn: "Start New Comparison",
+    lblInterests: "Interests",
+    lblStrengths: "Strengths",
+    lblStyle: "Preferred Learning Style",
+    lblGoals: "Personal & Career Goals",
+    lblConstraints: "Constraints (budget, time, location)",
+    consentText: "I consent to using my entered details for this comparison and simulation (stored locally in the browser only; editable or deletable anytime).",
+    fieldALabel: "First Field of Study",
+    fieldBLabel: "Second Field of Study",
+    disclaimerText: "⚠️ Disclaimer: Recommendations and future scenarios are reflective tools only — not predictions, clinical assessments, or a substitute for human academic advising.",
+    questions: [
+      { key: "interests", text: "What are your main areas of interest?", chips: ["Working with people", "Data & numbers", "Technology & problem-solving", "Writing & creativity"] },
+      { key: "strengths", text: "What do you feel are your strongest abilities?", chips: ["Analytical thinking", "Empathy & listening", "Organization", "Teamwork"] },
+      { key: "style", text: "How do you learn best?", chips: ["Hands-on projects", "Deep reading & theory", "Group study", "Self-paced study"] },
+      { key: "goals", text: "What matters most in your future career?", chips: ["Financial stability", "Meaning & impact", "Work-life balance", "Fast growth"] },
+      { key: "constraints", text: "Are there any practical constraints to keep in mind?", chips: ["Budget limit", "Need to work while studying", "Prefer shorter degree", "No major constraints"] }
+    ]
+  }
+};
+
+const KNOWLEDGE_BASE = {
+  "חשבונאות": {
+    duration: "3.5–4 שנים (כולל שנת השלמה והתמחות לקראת רישיון רו\"ח)",
+    curriculum: "חשבונאות פיננסית, ביקורת, מיסוי, כלכלה, משפט עסקי וניתוח דוחות.",
+    workload: "עומס בינוני-גבוה, דורש דיוק, סדר והתמדה בתרגול מספרי.",
+    costs: "שכר לימוד אוניברסיטאי או מכללתי; יש לקחת בחשבון גם עלות שנת השלמה ובחינות מועצה (דורש בדיקה מול המוסד).",
+    careers: "משרדי רואי חשבון, מחלקות כספים בחברות, ביקורת פנים, ייעוץ מס וניהול פיננסי.",
+    pros: ["מסלול ברור ליציבות כלכלית וביקוש קבוע בשוק", "חיבור חזק לניתוח נתונים ומספרים"],
+    challenges: ["תקופת התמחות ובחינות מועצה תובעניות", "עבודה שעשויה להיות שגרתית בתפקידים מסוימים"],
+    checkQuestions: ["האם תנאי הקבלה והעלות של שנת ההשלמה מתאימים לתקציב שלך?", "האם תעדיף/י עבודה משרדית-פיננסית או אינטראקציה אנושית רחבה יותר?"],
+    studentDay: [
+      { time: "08:30", text: "הרצאה בחשבונאות פיננסית וניתוח מאזנים." },
+      { time: "12:00", text: "תרגול בקבוצה קטנה על סוגיות מיסוי ודוחות כספיים." },
+      { time: "16:00", text: "עבודה משרדית חלקית או פתרון תרגילים לקראת בוחן." }
+    ],
+    careerDay: [
+      { time: "09:00", text: "בדיקת דוחות כספיים של לקוחות וישיבת צוות ביקורת." },
+      { time: "13:30", text: "פגישה עם סמנכ\"ל כספים של חברה להצגת ממצאים פיננסיים." },
+      { time: "17:00", text: "סיכום נתונים ותכנון המשימות למחר." }
+    ]
+  },
+  "פסיכולוגיה": {
+    duration: "3 שנים לתואר ראשון; מסלול טיפולי דורש תואר שני (כ-2–3 שנים) והתמחות.",
+    curriculum: "פסיכולוגיה קוגניטיבית, התפתחותית, חברתית, פתולוגיה, סטטיסטיקה ושיטות מחקר.",
+    workload: "עומס קריאה גבוה ותחרות על ציונים לקראת תואר שני.",
+    costs: "תואר ראשון בשכר לימוד רגיל, אך חשוב לתכנן תקציבית גם תואר שני אם המטרה היא טיפול.",
+    careers: "מחקר, משאבי אנוש וגיוס, ייעוץ ארגוני, הדרכה, ולאחר תואר שני — טיפול קליני/חינוכי.",
+    pros: ["עבודה משמעותית ומעמיקה עם אנשים", "הבנה רחבה של התנהגות אנושית"],
+    challenges: ["תואר ראשון בלבד אינו מסמיך לטיפול", "קבלה תחרותית לתואר שני קליני"],
+    checkQuestions: ["האם את/ה פתוח/ה למסלול ארוך של תואר ראשון + שני?", "האם תפקידי HR/ייעוץ ארגוני מעניינים אותך אם לא תמשיך/י לקלינית?"],
+    studentDay: [
+      { time: "09:00", text: "הרצאה בפסיכולוגיה התפתחותית ודיון על מחקרים עדכניים." },
+      { time: "12:30", text: "מעבדה בשיטות מחקר וניתוח נתונים בסטטיסטיקה." },
+      { time: "16:30", text: "התנדבות שבועית בקהילה לצבירת ניסיון מעשי." }
+    ],
+    careerDay: [
+      { time: "09:00", text: "פגישות ייעוץ, ראיונות עומק או שיחות ליווי אישיות." },
+      { time: "13:00", text: "כתיבת סיכומים, הערכת צרכים ותיאום עם צוות רב-מקצועי." },
+      { time: "16:30", text: "הדרכה מקצועית (סופרוויז'ן) ולמידה מתמשכת." }
+    ]
+  },
+  "מדעי המחשב": {
+    duration: "3–3.5 שנים לתואר ראשון.",
+    curriculum: "אלגוריתמים, מבני נתונים, מתמטיקה דיסקרטית, תכנות, מערכות הפעלה ובינה מלאכותית.",
+    workload: "אינטנסיבי מאוד, במיוחד בשנה א' עם קורסי מתמטיקה ותכנות.",
+    costs: "שכר לימוד אוניברסיטאי או מכללתי; לעיתים קושי לשלב עבודה מלאה בשנה הראשונה.",
+    careers: "פיתוח תוכנה, מדע נתונים, אבטחת מידע, מחקר AI והנדסת מוצר.",
+    pros: ["פוטנציאל שכר גבוה וגמישות תעסוקתית", "יצירת פתרונות טכנולוגיים מאפס"],
+    challenges: ["מתמטיקה מופשטת בשנים הראשונות", "שוק עבודה תחרותי לג'וניורים"],
+    checkQuestions: ["עד כמה את/ה נהנה/ית מפתרון בעיות לוגיות ומתמטיות לאורך שעות?", "האם תוכנית הלימודים מאפשרת עבודה חלקית בהמשך?"],
+    studentDay: [
+      { time: "09:00", text: "הרצאה באלגוריתמים והוכחות מתמטיות." },
+      { time: "13:00", text: "תרגול תכנות ובניית פרויקט צוות במעבדה." },
+      { time: "18:00", text: "דיבאגינג והגשת מטלת קוד שבועית." }
+    ],
+    careerDay: [
+      { time: "09:30", text: "פגישת סטנד-אפ קצרה עם צוות הפיתוח ותכנון משימות." },
+      { time: "11:00", text: "פיתוח פיצ'ר, כתיבת בדיקות וסקירת קוד (Code Review)." },
+      { time: "16:00", text: "שיתוף פעולה עם אנשי מוצר ועיצוב על השלב הבא." }
+    ]
+  },
+  "הנדסת תעשייה וניהול": {
+    duration: "4 שנים (תואר מהנדס B.Sc.).",
+    curriculum: "ניהול תפעול, חקר ביצועים, סטטיסטיקה, מערכות מידע, כלכלה והובלת תהליכים.",
+    workload: "בינוני-גבוה, משלב מתמטיקה, טכנולוגיה וניהול.",
+    costs: "4 שנות לימוד — יש לקחת בחשבון שנה נוספת ביחס לתואר תלת-שנתי.",
+    careers: "ניהול פרויקטים, אנליטיקה עסקית, ניהול מוצר, ייעוץ ושיפור תהליכים.",
+    pros: ["שילוב מצוין בין אנשים, עסקים וטכנולוגיה", "גמישות רחבה בין תעשיות"],
+    challenges: ["תואר של 4 שנים", "דורש גישור בין עולם טכני לניהולי"],
+    checkQuestions: ["האם תרצה/י תפקיד שמשלב תקשורת עם צוותים לצד ניתוח נתונים?", "איזה מסלול התמחות מציע המוסד (מערכות מידע / ניהול)?"],
+    studentDay: [
+      { time: "09:00", text: "קורס בחקר ביצועים ואופטימיזציה של תהליכים." },
+      { time: "13:00", text: "עבודת צוות על פרויקט ייעול לארגון אמיתי." },
+      { time: "17:00", text: "ניתוח נתונים באקסל וב-Python לקראת מצגת." }
+    ],
+    careerDay: [
+      { time: "09:00", text: "בחינת מדדי ביצוע (KPIs) וצווארי בקבוק בתהליך עסקי." },
+      { time: "12:00", text: "ישיבה עם צוותי פיתוח ושיווק לתיאום לוחות זמנים." },
+      { time: "16:00", text: "הצגת המלצות לשיפור להנהלה." }
+    ]
+  }
+};
+
+const state = {
+  lang: "he",
+  step: 1,
+  qIndex: 0,
+  careerMode: "student",
+  profile: {
+    interests: "",
+    strengths: "",
+    style: "",
+    goals: "",
+    constraints: ""
+  }
+};
+
+const els = {
+  langBtns: document.querySelectorAll(".lang-btn"),
+  stepPills: document.querySelectorAll(".step-pill"),
+  panels: document.querySelectorAll(".step-panel"),
+  qProgress: document.getElementById("question-progress"),
+  qCounter: document.getElementById("question-counter"),
+  qText: document.getElementById("question-text"),
+  qInput: document.getElementById("question-input"),
+  quickChips: document.getElementById("quick-chips"),
+  voiceBtn: document.getElementById("voice-btn"),
+  prevQBtn: document.getElementById("prev-q-btn"),
+  skipQBtn: document.getElementById("skip-q-btn"),
+  nextQBtn: document.getElementById("next-q-btn"),
+  profInterests: document.getElementById("prof-interests"),
+  profStrengths: document.getElementById("prof-strengths"),
+  profStyle: document.getElementById("prof-style"),
+  profGoals: document.getElementById("prof-goals"),
+  profConstraints: document.getElementById("prof-constraints"),
+  consentCheck: document.getElementById("consent-check"),
+  fieldA: document.getElementById("field-a"),
+  fieldB: document.getElementById("field-b"),
+  summaryBanner: document.getElementById("profile-summary-banner"),
+  comparisonCards: document.getElementById("comparison-cards"),
+  futuresGrid: document.getElementById("futures-grid")
+};
+
+function applyLanguage(lang) {
+  state.lang = lang;
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = dict.dir;
+  document.getElementById("brand-subtitle").textContent = dict.subtitle;
+
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const key = node.getAttribute("data-i18n");
+    if (dict[key]) node.textContent = dict[key];
+  });
+
+  els.langBtns.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+  renderQuestion();
+}
+
+function goToStep(stepNum) {
+  state.step = stepNum;
+  els.panels.forEach((p, idx) => p.classList.toggle("active", idx + 1 === stepNum));
+  els.stepPills.forEach((p) => p.classList.toggle("active", Number(p.dataset.step) === stepNum));
+  if (stepNum === 2) syncProfileToInputs();
+  if (stepNum === 4) renderComparison();
+  if (stepNum === 5) renderFutures();
+}
+
+function renderQuestion() {
+  const questions = I18N[state.lang].questions;
+  const q = questions[state.qIndex];
+  const pct = ((state.qIndex + 1) / questions.length) * 100;
+  els.qProgress.style.width = `${pct}%`;
+  els.qCounter.textContent = `${state.qIndex + 1} / ${questions.length}`;
+  els.qText.textContent = q.text;
+  els.qInput.value = state.profile[q.key] || "";
+  els.prevQBtn.style.visibility = state.qIndex === 0 ? "hidden" : "visible";
+
+  els.quickChips.innerHTML = "";
+  q.chips.forEach((chipText) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.textContent = chipText;
+    btn.addEventListener("click", () => {
+      const current = els.qInput.value.trim();
+      els.qInput.value = current ? `${current}, ${chipText}` : chipText;
+    });
+    els.quickChips.appendChild(btn);
+  });
+}
+
+function saveCurrentQuestion() {
+  const q = I18N[state.lang].questions[state.qIndex];
+  state.profile[q.key] = els.qInput.value.trim();
+}
+
+function syncProfileToInputs() {
+  els.profInterests.value = state.profile.interests;
+  els.profStrengths.value = state.profile.strengths;
+  els.profStyle.value = state.profile.style;
+  els.profGoals.value = state.profile.goals;
+  els.profConstraints.value = state.profile.constraints;
+}
+
+function syncInputsToProfile() {
+  state.profile.interests = els.profInterests.value.trim();
+  state.profile.strengths = els.profStrengths.value.trim();
+  state.profile.style = els.profStyle.value.trim();
+  state.profile.goals = els.profGoals.value.trim();
+  state.profile.constraints = els.profConstraints.value.trim();
+}
+
+function getFieldData(name) {
+  const trimmed = name.trim();
+  if (KNOWLEDGE_BASE[trimmed]) return KNOWLEDGE_BASE[trimmed];
+  return {
+    duration: "3–4 שנים (משתנה לפי מוסד ומסלול — דורש בדיקה רשמית).",
+    curriculum: `קורסי ליבה ותכנים מתקדמים בתחום ${trimmed}, לצד סמינריונים והתנסות מעשית.`,
+    workload: "עומס לימודים בינוני-גבוה בהתאם לשילוב עם עבודה.",
+    costs: "שכר לימוד בהתאם למוסד (אוניברסיטאי או מכללתי) — מומלץ לבדוק מלגות.",
+    careers: `תפקידים מקצועיים, מחקריים או יישומיים בענף ${trimmed} ובתחומים משיקים.`,
+    pros: [`מאפשר העמקה ממוקדת בתחום ${trimmed}`, "פותח אפשרויות התפתחות והתמחות בהמשך"],
+    challenges: ["נדרשת בדיקה של סילבוס עדכני ודרישות קדם", "כדאי לבחון ביקוש מעשי בשוק העבודה"],
+    checkQuestions: [`מהם תנאי הקבלה העדכניים ל-${trimmed}?`, "איך נראה הסילבוס של שנה א' בפועל?"],
+    studentDay: [
+      { time: "09:00", text: `הרצאת מבוא ועומק בקורס מרכזי של ${trimmed}.` },
+      { time: "13:00", text: "תרגול מעשי או עבודה בקבוצה עם סטודנטים מהמחלקה." },
+      { time: "17:00", text: "למידה עצמאית, סיכומים והכנת מטלות." }
+    ],
+    careerDay: [
+      { time: "09:00", text: `פתיחת יום עבודה מקצועי בתחום ${trimmed} ותעדוף משימות.` },
+      { time: "13:00", text: "שיתוף פעולה עם צוות או לקוחות ופתרון אתגרים יומיומיים." },
+      { time: "16:30", text: "סיכום התקדמות והתעדכנות מקצועית." }
+    ]
+  };
+}
+
+function buildPersonalizedNote(fieldName, data) {
+  const notes = [];
+  const p = state.profile;
+  if (p.interests) notes.push(`ביחס לתחומי העניין שלך (${p.interests}), כדאי לבחון אילו קורסים ב-${fieldName} נוגעים בהם ישירות.`);
+  if (p.constraints) notes.push(`בהתחשב באילוצים שציינת (${p.constraints}): ${data.costs}`);
+  if (!notes.length) notes.push("ההתאמה תתחזק ככל שתמלא/י יותר פרטים בפרופיל האישי.");
+  return notes.join(" ");
+}
+
+function renderComparison() {
+  const aName = els.fieldA.value.trim() || "תחום א'";
+  const bName = els.fieldB.value.trim() || "תחום ב'";
+  const aData = getFieldData(aName);
+  const bData = getFieldData(bName);
+
+  const profileBits = [
+    state.profile.interests && `עניין: ${state.profile.interests}`,
+    state.profile.strengths && `חוזקות: ${state.profile.strengths}`,
+    state.profile.goals && `מטרות: ${state.profile.goals}`,
+    state.profile.constraints && `אילוצים: ${state.profile.constraints}`
+  ].filter(Boolean);
+
+  els.summaryBanner.textContent = profileBits.length
+    ? `מבוסס על הפרופיל שאישרת: ${profileBits.join(" | ")}`
+    : "לא הוזנו פרטי פרופיל מיוחדים — מוצגת השוואה מאוזנת כללית.";
+
+  els.comparisonCards.innerHTML = [
+    renderCompareCard(aName, aData, "a"),
+    renderCompareCard(bName, bData, "b")
+  ].join("");
+}
+
+function renderCompareCard(name, d, variant) {
+  return `
+    <article class="result-card ${variant}">
+      <h3>${escapeHtml(name)}</h3>
+      <ul class="meta-list">
+        <li><strong>משך לימודים:</strong> ${escapeHtml(d.duration)}</li>
+        <li><strong>תוכני לימוד:</strong> ${escapeHtml(d.curriculum)}</li>
+        <li><strong>עומס צפוי:</strong> ${escapeHtml(d.workload)}</li>
+        <li><strong>עלויות ומידע אמין:</strong> ${escapeHtml(d.costs)}</li>
+        <li><strong>אפשרויות המשך ועבודה:</strong> ${escapeHtml(d.careers)}</li>
+      </ul>
+      <div class="sub-block">
+        <h4>התאמה אישית לפרופיל שלך</h4>
+        <p class="muted">${escapeHtml(buildPersonalizedNote(name, d))}</p>
+      </div>
+      <div class="sub-block">
+        <h4>יתרונות בולטים</h4>
+        <ul>${d.pros.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="sub-block">
+        <h4>אתגרים שכדאי להכיר</h4>
+        <ul>${d.challenges.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="sub-block">
+        <h4>שאלות שכדאי לבדוק</h4>
+        <ul>${d.checkQuestions.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </div>
+    </article>
+  `;
+}
+
+function renderFutures() {
+  const aName = els.fieldA.value.trim() || "תחום א'";
+  const bName = els.fieldB.value.trim() || "תחום ב'";
+  const aData = getFieldData(aName);
+  const bData = getFieldData(bName);
+  const key = state.careerMode === "student" ? "studentDay" : "careerDay";
+
+  els.futuresGrid.innerHTML = [
+    renderFutureCard(aName, aData[key], "a"),
+    renderFutureCard(bName, bData[key], "b")
+  ].join("");
+}
+
+function renderFutureCard(name, timeline, variant) {
+  return `
+    <article class="result-card ${variant}">
+      <h3>${escapeHtml(name)}</h3>
+      ${timeline.map((item) => `
+        <div class="timeline-item">
+          <div class="timeline-time">${escapeHtml(item.time)}</div>
+          <div>${escapeHtml(item.text)}</div>
+        </div>
+      `).join("")}
+    </article>
+  `;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+els.langBtns.forEach((btn) => {
+  btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+});
+
+els.stepPills.forEach((pill) => {
+  pill.addEventListener("click", () => {
+    saveCurrentQuestion();
+    goToStep(Number(pill.dataset.step));
+  });
+});
+
+els.prevQBtn.addEventListener("click", () => {
+  saveCurrentQuestion();
+  if (state.qIndex > 0) {
+    state.qIndex -= 1;
+    renderQuestion();
+  }
+});
+
+els.skipQBtn.addEventListener("click", () => {
+  const questions = I18N[state.lang].questions;
+  if (state.qIndex < questions.length - 1) {
+    state.qIndex += 1;
+    renderQuestion();
+  } else {
+    goToStep(2);
+  }
+});
+
+els.nextQBtn.addEventListener("click", () => {
+  saveCurrentQuestion();
+  const questions = I18N[state.lang].questions;
+  if (state.qIndex < questions.length - 1) {
+    state.qIndex += 1;
+    renderQuestion();
+  } else {
+    goToStep(2);
+  }
+});
+
+els.voiceBtn.addEventListener("click", () => {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert("קלט קולי אינו נתמך בדפדפן זה. ניתן להקליד או לבחור מהתגיות.");
+    return;
+  }
+  const recognition = new SpeechRecognition();
+  recognition.lang = state.lang === "he" ? "he-IL" : state.lang === "ar" ? "ar-SA" : "en-US";
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    els.qInput.value = els.qInput.value ? `${els.qInput.value} ${transcript}` : transcript;
+  };
+  recognition.start();
+});
+
+document.getElementById("back-to-1").addEventListener("click", () => goToStep(1));
+document.getElementById("clear-profile-btn").addEventListener("click", () => {
+  state.profile = { interests: "", strengths: "", style: "", goals: "", constraints: "" };
+  syncProfileToInputs();
+});
+document.getElementById("confirm-profile-btn").addEventListener("click", () => {
+  if (!els.consentCheck.checked) {
+    alert("יש לאשר שימוש בנתונים לפני ההמשך.");
+    return;
+  }
+  syncInputsToProfile();
+  goToStep(3);
+});
+
+document.querySelectorAll(".preset-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    els.fieldA.value = btn.dataset.a;
+    els.fieldB.value = btn.dataset.b;
+  });
+});
+
+document.getElementById("back-to-2").addEventListener("click", () => goToStep(2));
+document.getElementById("compare-btn").addEventListener("click", () => goToStep(4));
+document.getElementById("back-to-3").addEventListener("click", () => goToStep(3));
+document.getElementById("to-futures-btn").addEventListener("click", () => goToStep(5));
+document.getElementById("back-to-4").addEventListener("click", () => goToStep(4));
+document.getElementById("restart-btn").addEventListener("click", () => {
+  state.qIndex = 0;
+  goToStep(1);
+  renderQuestion();
+});
+
+document.querySelectorAll(".toggle-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.careerMode = btn.dataset.mode;
+    document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderFutures();
+  });
+});
+
+applyLanguage("he");
