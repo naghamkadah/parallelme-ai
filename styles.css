@@ -274,6 +274,43 @@ body {
   align-items: center;
 }
 
+.future-video-btn {
+  margin-top: 14px;
+  width: 100%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-card.video-modal-card {
+  max-width: 780px;
+}
+
+.video-stage {
+  margin: 12px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0f172a;
+}
+
+#ai-video-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.video-caption-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 0.94rem;
+  color: var(--text);
+  min-height: 60px;
+}
+
 .hero-kicker {
   display: inline-block;
   font-size: 0.78rem;
