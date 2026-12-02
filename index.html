@@ -17,10 +17,18 @@
         </div>
       </div>
 
-      <div class="lang-switcher" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="he">עברית</button>
-        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
-        <button type="button" class="lang-btn" data-lang="en">English</button>
+      <div class="topbar-controls">
+        <button type="button" id="ai-settings-btn" class="ai-btn">
+          <span>🤖</span>
+          <span data-i18n="aiBtnLabel">חיבור Gemini AI</span>
+          <span id="ai-status-dot" class="status-dot"></span>
+        </button>
+
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="he">עברית</button>
+          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
       </div>
     </header>
 
@@ -197,6 +205,24 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div id="ai-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 data-i18n="aiModalTitle">🤖 חיבור Gemini AI (לכל תחום לימוד בעולם)</h3>
+        <button type="button" id="close-ai-modal" class="icon-btn">✕</button>
+      </div>
+      <p class="muted" data-i18n="aiModalDesc">הזינו מפתח Gemini API חינמי מ-Google AI Studio כדי לנתח כל שני תחומי לימוד בעולם בזמן אמת לפי 8 השאלות שלכם. המפתח נשמר בדפדפן שלכם בלבד ואינו נשלח ל-GitHub.</p>
+      <label class="field-card">
+        <span>Gemini API Key</span>
+        <input type="password" id="gemini-key-input" placeholder="AIza..." />
+      </label>
+      <div class="actions-row">
+        <button type="button" id="clear-ai-key" class="btn ghost" data-i18n="clearKeyBtn">מחק מפתח</button>
+        <button type="button" id="save-ai-key" class="btn primary" data-i18n="saveKeyBtn">שמור והפעל AI</button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
