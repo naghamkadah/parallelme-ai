@@ -1,0 +1,26 @@
+/* ParallelMe AI: cinematic opening screen. Isolated from the existing app styles. */
+html.intro-is-visible, body.intro-is-visible { overflow: hidden; }
+#parallelme-intro { position: fixed; inset: 0; z-index: 99990; display: flex; align-items: center; justify-content: center; isolation: isolate; color: #FFF9EA; background: #103E35; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+#parallelme-intro[hidden] { display: none !important; }
+#parallelme-intro .pmi-film { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-3; }
+#parallelme-intro .pmi-shade { position:absolute; inset:0; z-index:-2; background:linear-gradient(180deg, rgba(9,24,21,.38) 0%, rgba(9,24,21,.10) 36%, rgba(9,24,21,.68) 75%, rgba(8,28,25,.89) 100%); }
+#parallelme-intro .pmi-glow {position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 50% 58%, transparent 10%, rgba(0,0,0,.12) 80%);}
+#parallelme-intro .pmi-header {position:absolute; top:clamp(16px,3vw,34px); left:clamp(16px,4vw,62px); right:clamp(16px,4vw,62px); display:flex; align-items:center; justify-content:space-between; gap:18px; direction:ltr;}
+#parallelme-intro .pmi-logo {font-size:clamp(1rem,2vw,1.4rem); font-weight:800; letter-spacing:-.04em; color:#FFF9EA; text-shadow:0 2px 12px rgba(0,0,0,.45); white-space:nowrap;}
+#parallelme-intro .pmi-logo span {color:#EDCB82;}
+#parallelme-intro .pmi-langs {display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+#parallelme-intro button {font-family:inherit; cursor:pointer;}
+#parallelme-intro .pmi-lang {border:1px solid rgba(255,249,234,.45); border-radius:100px; padding:6px 11px; background:rgba(16,62,53,.42); color:#fff; font-size:12px; backdrop-filter:blur(9px);}
+#parallelme-intro .pmi-lang[aria-pressed="true"] {background:#EDCB82; color:#103E35; border-color:#EDCB82; font-weight:750;}
+#parallelme-intro .pmi-content {width:min(850px, calc(100% - 34px)); text-align:center; margin-top:20vh; padding:28px 18px 38px; direction:rtl;}
+#parallelme-intro .pmi-label {display:inline-block; font-size:clamp(.7rem,1.25vw,.92rem); font-weight:700; letter-spacing:.13em; color:#EDCB82; margin:0 0 14px; text-transform:uppercase;}
+#parallelme-intro .pmi-title {font-size:clamp(2.4rem,6.3vw,5.7rem); margin:0; line-height:1.15; letter-spacing:-.055em; font-weight:850; color:#FFF9EA; text-shadow:0 5px 30px rgba(0,0,0,.45);}
+#parallelme-intro .pmi-title .pmi-gold {color:#EDCB82;}
+#parallelme-intro .pmi-subtitle {font-size:clamp(1rem,1.7vw,1.4rem); margin:18px auto 29px; max-width:620px; line-height:1.55; color:#FFF4E4; text-shadow:0 1px 12px rgba(0,0,0,.7);}
+#parallelme-intro .pmi-start {display:inline-flex; gap:15px; align-items:center; justify-content:center; background:#E65D36; color:#fff; font-size:clamp(1rem,1.35vw,1.15rem); font-weight:800; border:1px solid #F08464; border-radius:14px; padding:15px 29px; box-shadow:0 12px 36px rgba(0,0,0,.35); transition:transform .2s ease,background .2s ease;}
+#parallelme-intro .pmi-start:hover {background:#F1714C; transform:translateY(-2px);}
+#parallelme-intro .pmi-start:focus-visible, #parallelme-intro .pmi-lang:focus-visible, #parallelme-intro .pmi-skip:focus-visible {outline:3px solid #EDCB82; outline-offset:4px;}
+#parallelme-intro .pmi-skip {position:absolute; bottom:clamp(14px,3.4vw,32px); right:clamp(16px,4vw,62px); background:rgba(11,35,31,.35); color:#FFF9EA; padding:8px 14px; border:1px solid rgba(255,249,234,.36); border-radius:100px; backdrop-filter:blur(7px); font-size:.88rem;}
+#parallelme-intro .pmi-mute {position:absolute; bottom:clamp(14px,3.4vw,32px); left:clamp(16px,4vw,62px); width:42px; height:42px; background:rgba(11,35,31,.35); color:#fff; border:1px solid rgba(255,249,234,.36); border-radius:100%; backdrop-filter:blur(7px); font-size:17px;}
+@media (max-width:600px) {#parallelme-intro .pmi-header {top:18px;left:14px;right:14px;align-items:flex-start;} #parallelme-intro .pmi-langs {max-width:210px;} #parallelme-intro .pmi-content {margin-top:15vh;} #parallelme-intro .pmi-subtitle {margin:15px auto 21px;} #parallelme-intro .pmi-start {width:100%; max-width:310px;} #parallelme-intro .pmi-film {object-position:48% center;} #parallelme-intro .pmi-title {font-size:clamp(2.15rem,9.5vw,3.4rem);}}
+@media (prefers-reduced-motion:reduce) {#parallelme-intro *,#parallelme-intro *:before,#parallelme-intro *:after{animation:none !important;transition:none !important;}}
