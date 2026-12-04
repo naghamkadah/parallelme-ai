@@ -1095,6 +1095,87 @@ textarea:focus, input[type="text"]:focus, input[type="password"]:focus {
     grid-template-columns: 1fr;
   }
 
+/* ParallelMe AI — Restore Emerald Sunset colors */
+:root {
+  --bg: #FFF9EA;
+  --bg-accent: #F9DEB3;
+  --surface: #FFFDF7;
+  --surface-2: #FDF3DF;
+  --border: #EAD3A8;
+  --border-strong: #D9B77B;
+  --text: #502B29;
+  --muted: #78524C;
+  --primary: #103E35;
+  --primary-light: #1A5C4F;
+  --primary-soft: rgba(237,203,130,.35);
+  --accent-a: #103E35;
+  --accent-b: #E65D36;
+  --success: #103E35;
+  --warning-bg: #F9DEB3;
+  --warning-border: #EDCB82;
+  --warning-text: #502B29;
+}
+
+body {
+  background: linear-gradient(
+    180deg, #FFF9EA 0%, #FDF3DF 55%, #F9DEB3 100%
+  );
+  color: var(--text);
+}
+
+.hero-banner {
+  background:
+    linear-gradient(105deg,
+      rgba(255,249,234,.96),
+      rgba(249,222,179,.78)),
+    url("assets/hero-future.jpg") center / cover;
+}
+
+.hero-overlay h2,
+.panel-header h2,
+.brand h1 {
+  color: #103E35;
+}
+
+.hero-overlay p {
+  color: #502B29;
+}
+
+.step-pill.active,
+.lang-btn.active {
+  background: #103E35;
+  border-color: #EDCB82;
+  color: #FFF9EA;
+}
+
+.step-num,
+.summary-banner {
+  background: #F9DEB3;
+  color: #103E35;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #103E35, #1A5C4F);
+  color: #FFF9EA;
+}
+
+.btn.secondary {
+  background: #F9DEB3;
+  color: #103E35;
+}
+
+.topbar,
+.card-container,
+.modal-card {
+  background: rgba(255,253,247,.94);
+}
+
+.campus-main-link {
+  background: #103E35;
+  color: #EDCB82;
+  border-color: #EDCB82;
+}
+
   #step-4 .luxury-card {
     padding: 15px;
   }
