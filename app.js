@@ -266,6 +266,96 @@ const KNOWLEDGE_BASE = {
       { time: "17:00", text: "סיכום נתונים ותכנון המשימות למחר." }
     ]
   },
+  "רפואה": {
+    duration: "מסלול שש-שנתי לתואר דוקטור לרפואה (M.D.), ולאחריו סטאז׳ לצורך רישוי; קיימים גם מסלולי ארבע שנים לבעלי תואר העומדים בתנאים ייעודיים.",
+    curriculum: "אנטומיה, פיזיולוגיה, ביוכימיה, פרמקולוגיה, פתולוגיה, מיומנויות קליניות, התנסות במחלקות ובקהילה.",
+    workload: "עומס גבוה במיוחד, חובת נוכחות והכשרה קלינית; לרוב קשה לשלב עבודה משמעותית במקביל.",
+    costs: "במוסדות ציבוריים שכר הלימוד נקבע בתקנון ובשלב הלימודים (פרה-קליני/קליני), ובנוסף יש הוצאות ציוד, נסיעות ומחיה. בדקו סכומים מחייבים באתר המוסד לשנת הרישום.",
+    careers: "אחרי השלמת דרישות הרישוי: עבודה כרופא/ה בבתי חולים ובקהילה; התמחות בתחומים שונים, רפואה ציבורית ומחקר רפואי.",
+    jobLocationNote: "הכשרה ועבודה בבתי חולים ובמרפאות ברחבי הארץ; המיקומים והזמינות של התמחות משתנים לפי תחום ומוסד.",
+    traits: { people: true, numbers: false, tech: false, practical: true, theoretical: true, stability: true, shortDegree: false, mathReq: 4, workFriendly: false },
+    pros: ["עבודה קלינית ישירה עם אנשים והשפעה על בריאותם", "מגוון רחב של תחומי התמחות ומסגרות עבודה"],
+    challenges: ["קבלה תחרותית עם שלבי מיון נוספים", "הכשרה ממושכת ואינטנסיבית, כולל סטאז׳ והתמחות לאחר התואר"],
+    checkQuestions: ["האם מתאים לי מסלול ארוך עם לימודים קליניים תובעניים?", "האם אני עומד/ת בתנאי הסף ובדרישות המיון העדכניות של כל מוסד?"],
+    colleges: [
+      {
+        name: "אוניברסיטת חיפה — בית הספר לרפואה", city: "חיפה", regions: ["צפון"],
+        type: "אוניברסיטה ציבורית — מסלול שש-שנתי",
+        admission: "מיון תחרותי לפי תנאי הסף של שנת הרישום, ציוני לימודים/בחינות, מבחני אישיות וראיונות; יש לבדוק את הפירוט המעודכן באתר.",
+        tuition: "שכר לימוד אוניברסיטאי בהתאם לתקנון ולשלב הלימודים; יש לאמת סכום לשנה המבוקשת.",
+        source: "https://admissions.haifa.ac.il/program/לימודי-רפואה-באוניברסיטת-חיפה/"
+      },
+      {
+        name: "הטכניון — הפקולטה לרפואה", city: "חיפה", regions: ["צפון"],
+        type: "מוסד ציבורי — מסלול לרפואה",
+        admission: "מיון על בסיס הישגים אקדמיים/ציון סכם ושלבי מיון ייעודיים, בהתאם למסלול ולשנת ההרשמה. יש לבדוק ישירות באתר הטכניון.",
+        tuition: "שכר לימוד לפי תקנון הטכניון ומסלול הלימודים; אין כאן סכום שנתי מאומת.",
+        source: "https://md.technion.ac.il/לימודים-בפקולטה-לרפואה/לימודי-רפואה/"
+      },
+      {
+        name: "אוניברסיטת תל אביב — בית הספר לרפואה", city: "תל אביב-יפו", regions: ["מרכז"],
+        type: "אוניברסיטה ציבורית — מסלול שש-שנתי; קיים גם מסלול לבעלי תואר",
+        admission: "תנאי סף אקדמיים ותהליך מיון ייעודי הכולל מבחני מיון; נדרש לעמוד בדרישות העדכניות למסלול המבוקש.",
+        tuition: "שכר לימוד מוסדר בנפרד לפי שלבי התואר; יש לבדוק תקנון לשנת הרישום.",
+        source: "https://go.tau.ac.il/he/med/ba/med-doc"
+      }
+    ],
+    studentDay: [
+      { time: "08:00", text: "לימוד אנטומיה, פיזיולוגיה או דיון במקרה קליני, בהתאם לשנת הלימודים." },
+      { time: "12:30", text: "סדנת מיומנויות רפואיות או למידה בקבוצה." },
+      { time: "16:30", text: "חזרה על חומר, הכנה לתרגול או עבודה במחלקה בשנים הקליניות." }
+    ],
+    careerDay: [
+      { time: "07:30", text: "מעבר על מטופלים והשתתפות בישיבת צוות רפואי." },
+      { time: "12:00", text: "בדיקות, שיחות עם מטופלים ותיאום טיפול." },
+      { time: "17:00", text: "תיעוד רפואי והעברת משמרת, בהתאם למסגרת העבודה." }
+    ]
+  },
+  "ביולוגיה": {
+    duration: "בדרך כלל שלוש שנים לתואר ראשון (B.Sc.); מחקר מתקדם ותפקידים מסוימים עשויים לדרוש תואר שני או שלישי.",
+    curriculum: "ביולוגיה תאית ומולקולרית, גנטיקה, ביוכימיה, אקולוגיה, מיקרוביולוגיה, סטטיסטיקה ומעבדות.",
+    workload: "עומס בינוני-גבוה עם לימודי מדעים, מעבדות, דוחות ותרגול; משתנה לפי התוכנית.",
+    costs: "באוניברסיטאות ציבוריות חל שכר לימוד לפי תקנון מוסדי ושנת לימודים, בתוספת אגרות והוצאות מעבדה לפי הצורך. כדאי לבדוק מלגות והפחתות.",
+    careers: "עבודת מעבדה, ביוטכנולוגיה, בקרת איכות, חינוך מדעי ומחקר; משרות מחקר מתקדמות עשויות לדרוש תארים נוספים. תואר בביולוגיה כשלעצמו אינו רישיון לעסוק ברפואה.",
+    jobLocationNote: "משרות מעבדה, מחקר וביוטכנולוגיה קיימות בצפון, במרכז ובדרום, אך היצע התפקידים משתנה לפי סוג הארגון וההתמחות.",
+    traits: { people: false, numbers: true, tech: false, practical: true, theoretical: true, stability: false, shortDegree: true, mathReq: 3, workFriendly: true },
+    pros: ["לימוד מעמיק של עולם החי ותהליכים ביולוגיים", "אפשרות להשתלב במעבדות ולהמשיך למחקר ולביוטכנולוגיה"],
+    challenges: ["חלק ממסלולי הקריירה דורשים תואר מתקדם", "מגוון המשרות ותנאי השכר תלויים בניסיון ובהתמחות"],
+    checkQuestions: ["האם אני נהנה/ית מעבודת מעבדה, ניסויים וקריאת מאמרים?", "האם אני פתוח/ה לתואר מתקדם אם תפקיד המחקר הרצוי דורש זאת?"],
+    colleges: [
+      {
+        name: "אוניברסיטת חיפה — ביולוגיה", city: "חיפה", regions: ["צפון"],
+        type: "אוניברסיטה ציבורית — תואר ראשון בביולוגיה",
+        admission: "הקבלה תלויה בתנאי סף אקדמיים, דרישות שפה ואפיקי קבלה מעודכנים; יש לבדוק תנאי רישום באתר החוג.",
+        tuition: "שכר לימוד אוניברסיטאי לפי תקנון האוניברסיטה לשנת הלימודים הרלוונטית.",
+        source: "https://admissions.haifa.ac.il/natural-sciences/program/3036/"
+      },
+      {
+        name: "אוניברסיטת תל אביב — ביולוגיה", city: "תל אביב-יפו", regions: ["מרכז"],
+        type: "אוניברסיטה ציבורית — תואר ראשון בביולוגיה",
+        admission: "מגוון מסלולי קבלה עם דרישות אקדמיות ועשויות להיות חלופות לפי לימודים קודמים; בדקו חתכי קבלה לשנת ההרשמה.",
+        tuition: "שכר לימוד אוניברסיטאי בהתאם לתקנון ולשנת הלימודים.",
+        source: "https://go.tau.ac.il/he/life/ba/bio"
+      },
+      {
+        name: "אוניברסיטת בר-אילן — מדעי החיים", city: "רמת גן", regions: ["מרכז"],
+        type: "אוניברסיטה ציבורית — תואר ראשון במדעי החיים",
+        admission: "תנאי הקבלה משתנים לפי מסלול; יש לבדוק דרישות בגרות/פסיכומטרי, רמת שפה ואפשרויות מכינה באתר האוניברסיטה.",
+        tuition: "שכר לימוד אוניברסיטאי בהתאם לתקנון שנת הלימודים.",
+        source: "https://life-sciences.biu.ac.il/node/7189"
+      }
+    ],
+    studentDay: [
+      { time: "09:00", text: "הרצאה בגנטיקה, בביולוגיה תאית או באקולוגיה." },
+      { time: "12:00", text: "מעבדה וניסוי עם תיעוד תוצאות." },
+      { time: "16:00", text: "ניתוח נתונים, כתיבת דוח מעבדה ותרגול." }
+    ],
+    careerDay: [
+      { time: "08:30", text: "הכנת ניסוי או בדיקות שגרתיות במעבדה." },
+      { time: "12:30", text: "ניתוח תוצאות והתייעצות עם צוות מדעי." },
+      { time: "16:00", text: "דיווח ממצאים ותכנון ניסויים להמשך." }
+    ]
+  },
   "פסיכולוגיה": {
     duration: "3 שנים לתואר ראשון; מסלול טיפולי דורש תואר שני (כ-2–3 שנים) והתמחות.",
     curriculum: "פסיכולוגיה קוגניטיבית, התפתחותית, חברתית, פתולוגיה, סטטיסטיקה ושיטות מחקר.",
@@ -852,7 +942,7 @@ function renderAiDna() {
   const rows=specs.map(([label,pattern,icon])=>{
     const tokens=pattern.split("|");
     const evidenced=tokens.some(k=>text.includes(k));
-    return `<div class="dna-metric"><span>${icon} ${label}</span><div class="dna-track" aria-label="${label}"><span style="width:${evidenced?92:16}%"></span></div><small>${evidenced?"הוזכר בתשובות":"לא צוין במפורש"}</small></div>`;
+    return `<div class="dna-metric"><span>${icon} ${label}</span><div class="dna-track" aria-label="${label}"><span style="width:${evidenced?100:0}%"></span></div><small>${evidenced?"הוזכר בתשובות":"לא צוין במפורש"}</small></div>`;
   }).join("");
   return `<section class="dna-card" aria-label="AI DNA"><div class="dna-heading"><span class="dna-glyph">✦</span><div><span class="dna-kicker">PARALLELME · AI DNA</span><h3>מפת תחומי העניין שלך</h3><p>רמזים מהתשובות שלך, לא אבחון אישיות או מבחן כישורים.</p></div></div><div class="dna-grid">${rows}</div></section>`;
 }
@@ -863,6 +953,7 @@ function ensureAiDnaStyles() {
   style.id="parallelme-dna-css";
   style.textContent=`
     #step-4 .summary-banner{overflow:hidden}
+    #parallelme-dna-host{display:block;margin:16px 0 22px}
     .dna-card{margin-top:16px;padding:22px;border:1px solid rgba(237,203,130,.75);border-radius:22px;background:linear-gradient(125deg,rgba(255,255,255,.88),rgba(249,222,179,.54));box-shadow:0 14px 35px rgba(16,62,53,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);direction:rtl}
     .dna-heading{display:flex;gap:14px;align-items:center;margin-bottom:17px}
     .dna-glyph{width:52px;height:52px;display:grid;place-items:center;flex-shrink:0;background:#103e35;color:#edcb82;border-radius:17px;font-size:29px;box-shadow:0 8px 20px #103e3525}
@@ -884,6 +975,13 @@ async function renderComparison() {
 
   ensureAiDnaStyles();
   const dnaMarkup = renderAiDna();
+  let dnaHost = document.getElementById("parallelme-dna-host");
+  if (!dnaHost && els.summaryBanner) {
+    dnaHost = document.createElement("div");
+    dnaHost.id = "parallelme-dna-host";
+    els.summaryBanner.insertAdjacentElement("afterend", dnaHost);
+  }
+  if (dnaHost) dnaHost.innerHTML = dnaMarkup;
   const profileBits = [
     state.profile.tasks && `משימות: ${state.profile.tasks}`,
     state.profile.academics && `רקע: ${state.profile.academics}`,
@@ -898,7 +996,7 @@ async function renderComparison() {
       const ai = await fetchGeminiComparison(aName, bName);
       if (ai && ai.fieldA && ai.fieldB) {
         state.aiResult = { aName, bName, ...ai };
-        els.summaryBanner.innerHTML = `🤖 <strong>ניתוח חי מ-Gemini AI:</strong> ${escapeHtml(ai.summaryLead || "")}${dnaMarkup}`;
+        els.summaryBanner.innerHTML = `🤖 <strong>ניתוח חי מ-Gemini AI:</strong> ${escapeHtml(ai.summaryLead || "")}`;
         els.comparisonCards.innerHTML = [
           renderCompareCard(aName, ai.fieldA, { ratio: ai.fieldA.fitRatio, items: (ai.fieldA.fitPoints || []).map(escapeHtml) }, "a", true),
           renderCompareCard(bName, ai.fieldB, { ratio: ai.fieldB.fitRatio, items: (ai.fieldB.fitPoints || []).map(escapeHtml) }, "b", true)
@@ -928,8 +1026,8 @@ async function renderComparison() {
   }
 
   els.summaryBanner.innerHTML = profileBits.length
-    ? `מבוסס על הפרופיל שאישרת (${escapeHtml(profileBits.join(" | "))})${leadText}${dnaMarkup}`
-    : `לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית.${dnaMarkup}`;
+    ? `מבוסס על הפרופיל שאישרת (${escapeHtml(profileBits.join(" | "))})${leadText}`
+    : `לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית.`;
 
   els.comparisonCards.innerHTML = [
     renderCompareCard(aName, aData, aFit, "a", false),
