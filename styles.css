@@ -1095,6 +1095,7 @@ textarea:focus, input[type="text"]:focus, input[type="password"]:focus {
     grid-template-columns: 1fr;
   }
   }
+
 /* ParallelMe AI — Restore Emerald Sunset colors */
 :root {
   --bg: #FFF9EA;
@@ -1176,6 +1177,7 @@ body {
   border-color: #EDCB82;
 }
 
+  @media (max-width: 760px) {
   #step-4 .luxury-card {
     padding: 15px;
   }
