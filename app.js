@@ -1239,10 +1239,15 @@ let videoState = {
 
 async function loadSceneImages() {
   const map = {
-    home: "assets/scene-home.jpg",
-    campus: "assets/scene-campus.jpg",
-    work: "assets/scene-work.jpg",
-    evening: "assets/scene-evening.jpg"
+    wakeup: "assets/scene-wakeup.jpg?v=13",
+    study: "assets/scene-study.jpg?v=13",
+    friends_coffee: "assets/scene-friends-coffee.jpg?v=13",
+    work_morning: "assets/scene-home.jpg?v=13",
+    work_coffee: "assets/scene-work.jpg?v=13",
+    evening: "assets/scene-evening.jpg?v=13",
+    home: "assets/scene-home.jpg?v=13",
+    campus: "assets/scene-campus.jpg?v=13",
+    work: "assets/scene-work.jpg?v=13"
   };
   await Promise.all(Object.entries(map).map(([k, src]) => new Promise((resolve) => {
     if (videoState.sceneImages[k]) return resolve();
@@ -1277,66 +1282,113 @@ function speakScene(text) {
 
 function getCourseAndWorkDetails(fieldName, data) {
   const n = fieldName.toLowerCase();
-  if (n.includes("מחשב") || n.includes("תוכנה") || n.includes("computer")) {
+  const lang = state.lang;
+
+  if (n.includes("מחשב") || n.includes("תוכנה") || n.includes("computer") || n.includes("حاسوب") || n.includes("برمجة")) {
     return {
-      years: "3 עד 3.5 שנות לימוד",
-      courses: "אלגוריתמים, מבני נתונים, מתמטיקה דיסקרטית ותכנות מונחה עצמים",
+      years: lang === "ar" ? "3 إلى 3.5 سنوات" : lang === "en" ? "3 to 3.5 years" : "3 עד 3.5 שנים",
+      courses: lang === "ar" ? "الخوارزميات، هياكل البيانات، الرياضيات المتقطعة والبرمجة كائنية التوجه"
+        : lang === "en" ? "Algorithms, Data Structures, Discrete Math, and OOP"
+        : "אלגוריתמים, מבני נתונים, מתמטיקה דיסקרטית ותכנות מונחה עצמים",
+      courseList: lang === "ar" ? ["الخوارزميات", "هياكل البيانات", "البرمجة العملية", "مشاريع أسبوعية مكثفة"]
+        : lang === "en" ? ["Algorithms", "Data Structures", "OOP Coding", "Weekly Coding Labs"]
+        : ["אלגוריתמים", "מבני נתונים", "תכנות מעשי", "עומס תרגילים גבוה"],
       heavyStudy: true,
-      studyEnd: "20:00 בערב",
+      studyEnd: "20:00",
       commuteLong: true,
-      computerWork: "פיתוח קוד בסביבת עבודה מתקדמת, בדיקות אוטומטיות, סקירת קוד (Code Review) ופתרון באגים",
-      officeVibe: "אווירה טכנולוגית צעירה, עבודה בצוותים קטנים, ישיבות סטנד-אפ ופינות קפה פתוחות",
+      computerWork: lang === "ar" ? "تطوير البرمجيات ومراجعة الكود وحل المشكلات التقنية"
+        : lang === "en" ? "writing production code, code reviews, and solving technical bugs"
+        : "פיתוח קוד בסביבת עבודה מתקדמת, סקירת קוד (Code Review) ופתרון באגים",
+      officeVibe: lang === "ar" ? "أجواء تقنية شابة مع عمل جماعي وركن قهوة مفتوح"
+        : lang === "en" ? "a modern tech team atmosphere with stand-ups and an open coffee corner"
+        : "אווירה טכנולוגית צעירה, עבודה בצוותים קטנים ופינות קפה פתוחות",
       longWorkHours: true,
       homeTime: "19:00"
     };
   }
-  if (n.includes("חשבונ") || n.includes("account")) {
+  if (n.includes("חשבונ") || n.includes("account") || n.includes("محاسب")) {
     return {
-      years: "3.5 עד 4 שנות לימוד (כולל שנת השלמה)",
-      courses: "חשבונאות פיננסית, דיני מיסים, ביקורת חשבונות וכלכלה עסקית",
+      years: lang === "ar" ? "3.5 إلى 4 سنوات" : lang === "en" ? "3.5 to 4 years" : "3.5 עד 4 שנים",
+      courses: lang === "ar" ? "المحاسبة المالية، قوانين الضرائب، تدقيق الحسابات والاقتصاد"
+        : lang === "en" ? "Financial Accounting, Tax Law, Auditing, and Economics"
+        : "חשבונאות פיננסית, דיני מיסים, ביקורת חשבונות וכלכלה עסקית",
+      courseList: lang === "ar" ? ["المحاسبة المالية", "قوانين الضرائب", "تدقيق الحسابات", "امتحانات مهنية دقيقة"]
+        : lang === "en" ? ["Financial Accounting", "Tax Law", "Auditing", "Intensive Exam Prep"]
+        : ["חשבונאות פיננסית", "דיני מיסים", "ביקורת חשבונות", "מבחנים מעמיקים"],
       heavyStudy: true,
-      studyEnd: "18:30 בערב",
+      studyEnd: "18:30",
       commuteLong: false,
-      computerWork: "ניתוח מאזנים ודוחות כספיים, עבודה מעמיקה באקסל מתקדם ובמערכות ERP וביקורת",
-      officeVibe: "אווירה מקצועית, מסודרת ושקטה במשרד רואי חשבון עם עבודה ממוקדת מול צוותי ביקורת",
+      computerWork: lang === "ar" ? "تحليل الميزانيات والتقارير المالية والعمل على Excel وأنظمة ERP"
+        : lang === "en" ? "analyzing balance sheets, financial reports, Excel, and ERP systems"
+        : "ניתוח מאזנים ודוחות כספיים, עבודה מעמיקה באקסל מתקדם ובמערכות ERP",
+      officeVibe: lang === "ar" ? "بيئة عمل منظمة وهادئة في مكتب تدقيق حسابات"
+        : lang === "en" ? "an organized, focused accounting firm environment"
+        : "אווירה מקצועית, מסודרת ושקטה במשרד רואי חשבון",
       longWorkHours: true,
       homeTime: "18:45"
     };
   }
-  if (n.includes("פסיכולוג") || n.includes("psych")) {
+  if (n.includes("פסיכולוג") || n.includes("psych") || n.includes("علم نفس") || n.includes("نفسي")) {
     return {
-      years: "3 שנות תואר ראשון (או 5–6 שנים כולל תואר שני לטיפול)",
-      courses: "פסיכולוגיה קוגניטיבית, פסיכופתולוגיה, סטטיסטיקה ושיטות מחקר",
+      years: lang === "ar" ? "3 سنوات بكالوريوس (أو 5-6 مع الماجستير)" : lang === "en" ? "3 years (or 5–6 with Master's)" : "3 שנים (או 5–6 עם תואר שני)",
+      courses: lang === "ar" ? "علم النفس المعرفي، علم النفس المرضي، الإحصاء ومناهج البحث"
+        : lang === "en" ? "Cognitive Psychology, Psychopathology, Statistics, and Research Methods"
+        : "פסיכולוגיה קוגניטיבית, פסיכופתולוגיה, סטטיסטיקה ושיטות מחקר",
+      courseList: lang === "ar" ? ["علم النفس المعرفي", "مناهج البحث", "الإحصاء", "قراءات ومقالات كثيرة"]
+        : lang === "en" ? ["Cognitive Psych", "Research Methods", "Statistics", "Heavy Reading Load"]
+        : ["פסיכולוגיה קוגניטיבית", "שיטות מחקר", "סטטיסטיקה", "קריאת מאמרים ומחקר"],
       heavyStudy: false,
-      studyEnd: "16:30 אחה\"צ",
+      studyEnd: "16:30",
       commuteLong: false,
-      computerWork: "כתיבת סיכומי פגישות ודוחות הערכה, ניתוח שאלונים ותיאום תוכניות ליווי אישיות",
-      officeVibe: "אווירה רגועה, קשובה ואנושית בקליניקה או בארגון, עם שיחות עומק והדרכה מקצועית",
+      computerWork: lang === "ar" ? "كتابة ملخصات الجلسات وتقارير التقييم ومتابعة خطط الدعم"
+        : lang === "en" ? "writing session summaries, assessment reports, and care plans"
+        : "כתיבת סיכומי פגישות ודוחות הערכה, ניתוח שאלונים ותוכניות ליווי",
+      officeVibe: lang === "ar" ? "أجواء هادئة وإنسانية في العيادة أو المؤسسة"
+        : lang === "en" ? "a calm, empathetic clinic or organizational environment"
+        : "אווירה רגועה, קשובה ואנושית בקליניקה או בארגון",
       longWorkHours: false,
       homeTime: "17:00"
     };
   }
-  if (n.includes("תעשייה וניהול") || n.includes("הנדס") || n.includes("industrial")) {
+  if (n.includes("תעשייה וניהול") || n.includes("הנדס") || n.includes("industrial") || n.includes("هندس")) {
     return {
-      years: "4 שנות לימוד לתואר מהנדס",
-      courses: "חקר ביצועים, מערכות מידע, סטטיסטיקה הנדסית וניהול תפעול",
+      years: lang === "ar" ? "4 سنوات" : lang === "en" ? "4 years" : "4 שנים",
+      courses: lang === "ar" ? "بحوث العمليات، أنظمة المعلومات، الإحصاء الهندسي وإدارة التشغيل"
+        : lang === "en" ? "Operations Research, Information Systems, Engineering Stats, and Operations"
+        : "חקר ביצועים, מערכות מידע, סטטיסטיקה הנדסית וניהול תפעול",
+      courseList: lang === "ar" ? ["بحوث العمليات", "أنظمة المعلومات", "الإحصاء الهندسي", "مشاريع تطبيقية"]
+        : lang === "en" ? ["Operations Research", "Info Systems", "Engineering Stats", "Applied Projects"]
+        : ["חקר ביצועים", "מערכות מידע", "סטטיסטיקה הנדסית", "פרויקטים מעשיים"],
       heavyStudy: true,
-      studyEnd: "19:30 בערב",
+      studyEnd: "19:30",
       commuteLong: false,
-      computerWork: "בניית דשבורדים ומדדי ביצוע (KPIs), ניתוח נתונים ב-Python ובאקסל ותכנון לוחות זמנים",
-      officeVibe: "אווירה דינמית ומשימתית של חיבור בין צוותי הנדסה, תפעול והנהלה",
+      computerWork: lang === "ar" ? "بناء لوحات مؤشرات الأداء وتحليل البيانات وتخطيط الجداول"
+        : lang === "en" ? "building KPI dashboards, analyzing data in Python/Excel, and scheduling"
+        : "בניית דשבורדים ומדדי ביצוע (KPIs), ניתוח נתונים ב-Python ובאקסל",
+      officeVibe: lang === "ar" ? "أجواء ديناميكية تربط بين فرق الهندسة والتشغيل والإدارة"
+        : lang === "en" ? "a dynamic cross-team environment bridging engineering and management"
+        : "אווירה דינמית ומשימתית של חיבור בין צוותי הנדסה, תפעול והנהלה",
       longWorkHours: false,
       homeTime: "17:45"
     };
   }
   return {
-    years: "3 עד 4 שנות לימוד",
-    courses: data.curriculum || `קורסי ליבה ותרגולים מעשיים בתחום ${fieldName}`,
-    heavyStudy: (data.workload || "").includes("גבוה") || (data.workload || "").includes("אינטנסיבי"),
-    studyEnd: "18:00 בערב",
+    years: lang === "ar" ? "3 إلى 4 سنوات" : lang === "en" ? "3 to 4 years" : "3 עד 4 שנים",
+    courses: data.curriculum || (lang === "ar" ? `المساقات الأساسية والتطبيقات العملية في ${fieldName}`
+      : lang === "en" ? `core courses and practical labs in ${fieldName}`
+      : `קורסי ליבה ותרגולים מעשיים בתחום ${fieldName}`),
+    courseList: lang === "ar" ? [fieldName, "مساقات أساسية", "تطبيقات عملية", "امتحانات ومشاريع"]
+      : lang === "en" ? [fieldName, "Core Courses", "Practical Labs", "Projects & Exams"]
+      : [fieldName, "קורסי ליבה", "תרגולים מעשיים", "מטלות ומבחנים"],
+    heavyStudy: (data.workload || "").includes("גבוה") || (data.workload || "").includes("אינטנסיבי") || (data.workload || "").includes("عالي"),
+    studyEnd: "18:00",
     commuteLong: false,
-    computerWork: `ניהול משימות, מחקר, ניתוח מידע וכתיבת מסמכים מקצועיים בתחום ${fieldName}`,
-    officeVibe: "סביבת עבודה מקצועית ונעימה המשלבת עבודת מחשב אישית עם שיתוף פעולה בצוות",
+    computerWork: lang === "ar" ? `إدارة المهام والبحث وتحليل المعلومات في مجال ${fieldName}`
+      : lang === "en" ? `research, analysis, and professional work in ${fieldName}`
+      : `ניהול משימות, מחקר, ניתוח מידע וכתיבת מסמכים בתחום ${fieldName}`,
+    officeVibe: lang === "ar" ? "بيئة عمل مهنية تجمع بين التركيز الفردي والعمل الجماعي"
+      : lang === "en" ? "a professional workplace balancing focus and teamwork"
+      : "סביבת עבודה מקצועית ונעימה המשלבת עבודה אישית ושיתוף פעולה",
     longWorkHours: false,
     homeTime: "17:30"
   };
@@ -1344,30 +1396,28 @@ function getCourseAndWorkDetails(fieldName, data) {
 
 async function generateVideoScenes(fieldName, data) {
   const apiKey = getGeminiKey();
+  const lang = state.lang;
   const displayName = state.profile.firstName
     ? `${state.profile.firstName}${state.profile.lastName ? " " + state.profile.lastName : ""}`
-    : (state.lang === "ar" ? "أنت" : state.lang === "en" ? "You" : "את/ה");
-  const locPrefs = parseLocationPrefs(state.profile.location);
-  const livesInDorms = locPrefs.willingFar;
+    : (lang === "ar" ? "أنت" : lang === "en" ? "You" : "את/ה");
   const details = getCourseAndWorkDetails(fieldName, data);
 
   if (apiKey) {
     try {
-      const langLabel = state.lang === "ar" ? "Arabic" : state.lang === "en" ? "English" : "Hebrew";
-      const prompt = `Create a warm, vivid, chronological 6-scene life simulation script for "${fieldName}" in ${langLabel}.
-User name: "${displayName}".
-Profile: ${JSON.stringify(state.profile)}
+      const langLabel = lang === "ar" ? "Arabic" : lang === "en" ? "English" : "Hebrew";
+      const prompt = `Create a vivid 6-scene life story script for a 3D animated character studying "${fieldName}" in ${langLabel}.
+Main character name: "${displayName}".
 Course & work facts: ${JSON.stringify(details)}
 
 Requirements (6 scenes in strict chronological order):
-1. theme:"home" — Student phase morning: waking up early, drinking warm coffee in morning sun, leaving ${livesInDorms ? "student dorms (מעונות)" : "family home"} for classes.
-2. theme:"campus" — Moving between lectures (הרצאות) and tutorials/labs (תרגולים) with real course names (${details.courses}).
-3. theme:"evening" — End of student day: ${details.heavyStudy ? `finishing late around ${details.studyEnd} due to heavy workload and assignments` : `finishing around ${details.studyEnd}`}.
-4. theme:"home" — Career phase morning: explicitly say "After ${details.years}...", waking up for work ${details.commuteLong ? "and taking a longer morning commute to the center" : "nearby"}.
-5. theme:"work" — At work on the computer: describe what they actually do on the screen (${details.computerWork}) and the workplace atmosphere (${details.officeVibe}).
-6. theme:"evening" — Returning home around ${details.homeTime} (${details.longWorkHours ? "after longer work hours" : "with balanced hours"}) to a warm family/home atmosphere.
+1. theme:"wakeup" — Morning: the main character wakes up, gets out of bed, stretches in the morning sun, and gets ready for university.
+2. theme:"study" — At university: studying "${fieldName}", specifically mentioning what they are learning (${details.courses}) and the expected workload (${details.heavyStudy ? "heavy assignments and exams" : "balanced lectures and readings"}).
+3. theme:"friends_coffee" — Between/before lectures: meeting up with friends at the campus cafe and drinking coffee together.
+4. theme:"work_morning" — Time skip: explicitly start with "After ${details.years}..." — waking up in the morning and heading out to work.
+5. theme:"work_coffee" — At work: drinking a cup of coffee at their desk while doing ${details.computerWork} in ${details.officeVibe}.
+6. theme:"evening" — Evening: returning home around ${details.homeTime} to relax.
 
-Return ONLY JSON array of 6 objects: [{"theme":"home|campus|work|evening","time":"07:30","title":"...","narration":"2 smooth, complete sentences"}]`;
+Return ONLY JSON array of 6 objects: [{"theme":"wakeup|study|friends_coffee|work_morning|work_coffee|evening","time":"07:00","title":"...","narration":"2 smooth, complete sentences"}]`;
 
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: "POST",
@@ -1381,55 +1431,143 @@ Return ONLY JSON array of 6 objects: [{"theme":"home|campus|work|evening","time"
         const json = await res.json();
         const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text;
         const parsed = txt ? JSON.parse(txt) : null;
-        if (Array.isArray(parsed) && parsed.length === 6) return parsed;
+        if (Array.isArray(parsed) && parsed.length === 6) {
+          parsed[1].badges = details.courseList;
+          parsed[3].timeJump = lang === "ar" ? `بعد ${details.years}...`
+            : lang === "en" ? `After ${details.years}...`
+            : `אחרי ${details.years}...`;
+          return parsed;
+        }
       }
     } catch {
-      // fall back to rich chronological local script
+      // fall back to chronological local story
     }
+  }
+
+  if (lang === "ar") {
+    return [
+      {
+        theme: "wakeup",
+        time: "07:00",
+        title: "الاستيقاظ صباحاً — بداية يوم دراسي",
+        narration: `يرن المنبه مع شمس الصباح، فيقوم ${displayName} من السرير بنشاط ويتجهز للذهاب إلى الجامعة في مسار ${fieldName}.`
+      },
+      {
+        theme: "study",
+        time: "09:30",
+        title: `في المحاضرة — دراسة ${fieldName}`,
+        badges: details.courseList,
+        narration: `في قاعة المحاضرات يتعلم ${displayName} مواد مثل ${details.courses}، مع ${details.heavyStudy ? "عبء دراسي مكثف ومشاريع تتطلب تركيزاً يومياً" : "توازن جيد بين المحاضرات والقراءات"}.`
+      },
+      {
+        theme: "friends_coffee",
+        time: "11:15",
+        title: "استراحة القهوة مع الأصدقاء",
+        narration: `بين المحاضرات يلتقي ${displayName} مع أصدقائه في ساحة الجامعة ليشربوا القهوة معاً، يتبادلون الحديث ويستعدون لبقية اليوم.`
+      },
+      {
+        theme: "work_morning",
+        time: "08:00",
+        timeJump: `بعد ${details.years}...`,
+        title: `بعد ${details.years} — صباح في الطريق إلى العمل`,
+        narration: `بعد ${details.years} والتخرج، يستيقظ ${displayName} صباحاً بطاقة جديدة، يجهز حقيبته وينطلق نحو مكان عمله.`
+      },
+      {
+        theme: "work_coffee",
+        time: "10:30",
+        title: "في العمل مع فنجان القهوة",
+        narration: `في المكتب مع فنجان القهوة الدافئ، يركز ${displayName} على ${details.computerWork} وسط ${details.officeVibe}.`
+      },
+      {
+        theme: "evening",
+        time: details.homeTime,
+        title: "العودة إلى البيت مساءً",
+        narration: `قرابة الساعة ${details.homeTime} ينتهي يوم العمل، ليعود ${displayName} إلى البيت لأجواء دافئة ووقت هادئ مع العائلة.`
+      }
+    ];
+  }
+
+  if (lang === "en") {
+    return [
+      {
+        theme: "wakeup",
+        time: "07:00",
+        title: "Waking Up — Start of a Student Day",
+        narration: `As morning sunlight fills the room, ${displayName} gets out of bed, stretches, and gets ready to head to university for ${fieldName}.`
+      },
+      {
+        theme: "study",
+        time: "09:30",
+        title: `At University — Studying ${fieldName}`,
+        badges: details.courseList,
+        narration: `In class, ${displayName} dives into ${details.courses}, handling ${details.heavyStudy ? "a demanding workload of labs and assignments" : "a steady balance of lectures and readings"}.`
+      },
+      {
+        theme: "friends_coffee",
+        time: "11:15",
+        title: "Coffee Break with Friends",
+        narration: `Between lectures, ${displayName} meets up with friends at the campus cafe to grab coffee, laugh, and recharge together.`
+      },
+      {
+        theme: "work_morning",
+        time: "08:00",
+        timeJump: `After ${details.years}...`,
+        title: `After ${details.years} — Heading to Work`,
+        narration: `After ${details.years} of studying, ${displayName} wakes up in the morning as a graduate and heads out to start the workday.`
+      },
+      {
+        theme: "work_coffee",
+        time: "10:30",
+        title: "At Work with Morning Coffee",
+        narration: `At the desk with a warm cup of coffee, ${displayName} focuses on ${details.computerWork} in ${details.officeVibe}.`
+      },
+      {
+        theme: "evening",
+        time: details.homeTime,
+        title: "Returning Home in the Evening",
+        narration: `Around ${details.homeTime}, ${displayName} wraps up the workday and returns home for a cozy, relaxing evening.`
+      }
+    ];
   }
 
   return [
     {
-      theme: "home",
-      time: "07:30",
-      title: livesInDorms ? "בוקר בתקופת הלימודים — יוצאים מהמעונות" : "בוקר בתקופת הלימודים — יוצאים מהבית",
-      narration: livesInDorms
-        ? `אחרי שקמת מוקדם בדירת המעונות, שתית את הקפה החם שלך והשמש של הבוקר מאירה את החדר, ${displayName} אורז/ת את הלפטופ ויוצא/ת ליום הלימודים ב-${fieldName}.`
-        : `אחרי שקמת מוקדם בבית, שתית את הקפה החם שלך והשמש של הבוקר מאירה את הרחוב, ${displayName} יוצא/ת בחיוך לכיוון הקמפוס ב-${fieldName}.`
+      theme: "wakeup",
+      time: "07:00",
+      title: "קמים מהמיטה — בוקר של סטודנט/ית",
+      narration: `השעון המעורר מצלצל באור הבוקר, ו-${displayName} קם/ה מהמיטה, מתמתח/ת ומתארגן/ת ליציאה ללימודים ב-${fieldName}.`
     },
     {
-      theme: "campus",
-      time: "10:30",
-      title: "בין הרצאות לתרגולים בקמפוס",
-      narration: `היום עובר במעבר דינמי בין הרצאות באולם הגדול לבין תרגולים בכיתות קטנות בקורסים כמו ${details.courses}.`
+      theme: "study",
+      time: "09:30",
+      title: `בהרצאה — מה לומדים ב-${fieldName}`,
+      badges: details.courseList,
+      narration: `באוניברסיטה לומדים קורסים כמו ${details.courses}, עם ${details.heavyStudy ? "עומס לימודי גבוה ותרגולים אינטנסיביים לאורך השבוע" : "איזון נוח בין הרצאות, קריאה ותרגולים"}.`
     },
     {
-      theme: "evening",
-      time: details.studyEnd,
-      title: details.heavyStudy ? "סיום יום לימודים אינטנסיבי בערב" : "סיום יום הלימודים אחה\"צ",
-      narration: details.heavyStudy
-        ? `בגלל העומס בתואר, מסיימים את התרגולים והמטלות רק בשעות הערב לקראת ${details.studyEnd}, ואז חוזרים לנוח.`
-        : `לקראת ${details.studyEnd} מסיימים את ההרצאות והתרגולים בקמפוס, עם זמן פנוי לסיכומים קלים ולערב רגוע.`
+      theme: "friends_coffee",
+      time: "11:15",
+      title: "קפה עם החברים בין ההרצאות",
+      narration: `לפני או בין ההרצאות, ${displayName} נפגש/ת עם החברים בקמפוס, שותים קפה חם יחד ומדברים על הקורסים והמבחנים.`
     },
     {
-      theme: "home",
+      theme: "work_morning",
       time: "08:00",
-      title: `אחרי ${details.years} — בוקר בדרך לעבודה`,
-      narration: details.commuteLong
-        ? `אחרי ${details.years} וכניסה לעולם העבודה, את/ה קם/ה בבוקר ויוצא/ת לנסיעה של כ-45 דקות לכיוון המרכז, שם מרוכזות רוב המשרות.`
-        : `אחרי ${details.years} וכניסה לשוק העבודה, את/ה קם/ה בבוקר ויוצא/ת בנחת למשרד באזור נגיש קרוב יחסית לבית.`
+      timeJump: `אחרי ${details.years}...`,
+      title: `אחרי ${details.years} — קמים בבוקר לעבודה`,
+      narration: `אחרי ${details.years} של לימודים, ${displayName} קם/ה בבוקר כבוגר/ת, לוקח/ת את התיק ויוצא/ת ליום העבודה.`
     },
     {
-      theme: "work",
-      time: "13:30",
-      title: "על המחשב במשרד — האווירה והעשייה",
-      narration: `מול המחשב העבודה מתמקדת ב${details.computerWork}. מסביב מורגשת ${details.officeVibe}.`
+      theme: "work_coffee",
+      time: "10:30",
+      title: "בעבודה עם כוס קפה",
+      narration: `במשרד עם כוס הקפה של הבוקר, העבודה מתמקדת ב${details.computerWork}, בתוך ${details.officeVibe}.`
     },
     {
       theme: "evening",
       time: details.homeTime,
-      title: "חזרה הביתה ואווירה משפחתית",
-      narration: `${details.longWorkHours ? `שעות העבודה ארוכות יותר ולכן מגיעים הביתה לקראת ${details.homeTime}` : `בסביבות ${details.homeTime} מסיימים את יום העבודה וחוזרים הביתה`}, לארוחת ערב חמה, לאווירה משפחתית רגועה ולזמן איכות בבית.`
+      title: "חזרה הביתה בערב",
+      narration: `לקראת השעה ${details.homeTime} מסיימים את יום העבודה וחוזרים הביתה לאווירה חמה ורגועה.`
     }
   ];
 }
@@ -1453,10 +1591,10 @@ function drawSceneFrame(scene, progress, elapsedSec) {
   videoCtx.globalAlpha = Math.max(0.15, Math.min(1, alpha));
 
   if (bgImg && bgImg.naturalWidth) {
-    // Smooth cinematic Ken Burns zoom & pan
-    const zoom = 1.03 + localT * 0.10;
-    const panX = (localT - 0.5) * 26 * (scene.theme === "evening" ? -1 : 1);
-    const panY = (localT - 0.5) * -12;
+    // Smooth cinematic Ken Burns zoom, pan & gentle living breathing motion
+    const zoom = 1.04 + localT * 0.11;
+    const panX = (localT - 0.5) * 30 * (scene.theme === "evening" ? -1 : 1);
+    const panY = (localT - 0.5) * -14 + Math.sin(elapsedSec * 1.4) * 3;
     const imgRatio = bgImg.naturalWidth / bgImg.naturalHeight;
     const canvasRatio = w / h;
     let drawW = w * zoom;
@@ -1475,10 +1613,67 @@ function drawSceneFrame(scene, progress, elapsedSec) {
   // Subtle cinematic gradient vignette for crisp text readability
   const vig = videoCtx.createLinearGradient(0, 0, 0, h);
   vig.addColorStop(0, "rgba(15, 23, 42, 0.25)");
-  vig.addColorStop(0.5, "rgba(15, 23, 42, 0.05)");
-  vig.addColorStop(1, "rgba(15, 23, 42, 0.82)");
+  vig.addColorStop(0.5, "rgba(15, 23, 42, 0.04)");
+  vig.addColorStop(1, "rgba(15, 23, 42, 0.84)");
   videoCtx.fillStyle = vig;
   videoCtx.fillRect(0, 0, w, h);
+
+  // Scene-specific living animations
+  if (scene.theme === "wakeup") {
+    // Warm morning sunbeam sweep
+    videoCtx.save();
+    const beamGrad = videoCtx.createLinearGradient(w, 0, w * 0.35, h * 0.7);
+    beamGrad.addColorStop(0, `rgba(253, 224, 71, ${0.18 + Math.sin(elapsedSec * 2) * 0.05})`);
+    beamGrad.addColorStop(1, "rgba(253, 224, 71, 0)");
+    videoCtx.fillStyle = beamGrad;
+    videoCtx.beginPath();
+    videoCtx.moveTo(w, 0);
+    videoCtx.lineTo(w * 0.45, 0);
+    videoCtx.lineTo(w * 0.15, h);
+    videoCtx.lineTo(w * 0.85, h);
+    videoCtx.closePath();
+    videoCtx.fill();
+    videoCtx.restore();
+  } else if (scene.theme === "friends_coffee" || scene.theme === "work_coffee" || scene.theme === "work_morning" || scene.theme === "evening") {
+    // Animated rising coffee steam wisps
+    videoCtx.save();
+    for (let i = 0; i < 8; i++) {
+      const cycle = ((elapsedSec * 0.45) + i * 0.18) % 1;
+      const sx = w * 0.44 + Math.sin(elapsedSec * 2.2 + i) * 14 + (i % 3) * 16;
+      const sy = h * 0.62 - cycle * 95;
+      videoCtx.fillStyle = `rgba(255, 255, 255, ${(1 - cycle) * 0.22})`;
+      videoCtx.beginPath();
+      videoCtx.arc(sx, sy, 5 + cycle * 9, 0, Math.PI * 2);
+      videoCtx.fill();
+    }
+    videoCtx.restore();
+  }
+
+  // Animated floating course & workload badges on study scene
+  if (scene.theme === "study" && Array.isArray(scene.badges)) {
+    videoCtx.save();
+    scene.badges.slice(0, 4).forEach((badge, idx) => {
+      const appear = Math.max(0, Math.min(1, (elapsedSec - idx * 0.65) / 0.5));
+      if (appear <= 0) return;
+      const floatY = Math.sin(elapsedSec * 2 + idx) * 3;
+      const bx = 26 + (1 - appear) * -28;
+      const by = 82 + idx * 42 + floatY;
+      videoCtx.globalAlpha = appear;
+      videoCtx.font = "bold 13px Segoe UI, Arial";
+      const tw = Math.min(250, videoCtx.measureText(badge).width + 36);
+      videoCtx.fillStyle = idx === 3 ? "rgba(234, 88, 12, 0.86)" : "rgba(15, 23, 42, 0.78)";
+      videoCtx.beginPath();
+      videoCtx.roundRect(bx, by, tw, 32, 16);
+      videoCtx.fill();
+      videoCtx.strokeStyle = "rgba(147, 197, 253, 0.55)";
+      videoCtx.lineWidth = 1;
+      videoCtx.stroke();
+      videoCtx.fillStyle = "#ffffff";
+      videoCtx.textAlign = "left";
+      videoCtx.fillText(`${idx === 3 ? "⚡" : "📘"} ${badge}`, bx + 12, by + 21);
+    });
+    videoCtx.restore();
+  }
 
   // Subtle warm light bokeh
   videoCtx.save();
@@ -1491,6 +1686,35 @@ function drawSceneFrame(scene, progress, elapsedSec) {
     videoCtx.fill();
   }
   videoCtx.restore();
+
+  // Animated Time-Skip Chapter Card (e.g., "After 3 years...")
+  if (scene.timeJump && elapsedSec < 2.6) {
+    const cardAlpha = elapsedSec < 0.4 ? elapsedSec / 0.4 : elapsedSec > 2.0 ? (2.6 - elapsedSec) / 0.6 : 1;
+    videoCtx.save();
+    videoCtx.globalAlpha = Math.max(0, Math.min(1, cardAlpha));
+    videoCtx.fillStyle = "rgba(15, 23, 42, 0.78)";
+    videoCtx.fillRect(0, 0, w, h);
+    videoCtx.fillStyle = "#38bdf8";
+    videoCtx.font = "bold 30px Segoe UI, Arial";
+    videoCtx.textAlign = "center";
+    videoCtx.fillText(`⏳ ${scene.timeJump}`, w / 2, h / 2 - 4);
+    videoCtx.restore();
+  }
+
+  // Top-center story chapter dots
+  if (videoState.scenes.length > 0) {
+    videoCtx.save();
+    const total = videoState.scenes.length;
+    const startX = w / 2 - ((total - 1) * 18) / 2;
+    for (let i = 0; i < total; i++) {
+      const active = i === videoState.sceneIndex;
+      videoCtx.fillStyle = active ? "#38bdf8" : i < videoState.sceneIndex ? "rgba(56, 189, 248, 0.55)" : "rgba(255, 255, 255, 0.35)";
+      videoCtx.beginPath();
+      videoCtx.arc(startX + i * 18, 38, active ? 5.5 : 3.5, 0, Math.PI * 2);
+      videoCtx.fill();
+    }
+    videoCtx.restore();
+  }
 
   // Refined user profile portrait badge in top-right corner
   const badgeX = w - 62;
