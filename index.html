@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ParallelMe AI — יועץ AI אישי לבחירה בין שני תחומי לימוד</title>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 <link rel="stylesheet" href="intro.css?v=1" />
 </head>
 <body>
@@ -271,8 +271,16 @@
         <button type="button" id="close-video-modal" class="icon-btn">✕</button>
       </div>
       <p id="video-status-text" class="muted"></p>
-      <div class="video-stage">
+      <div id="video-stage" class="video-stage">
         <canvas id="ai-video-canvas" width="800" height="450"></canvas>
+        <button type="button" id="video-center-overlay" class="video-center-overlay" hidden aria-label="Play">▶</button>
+        <div class="video-player-bar" dir="ltr">
+          <button type="button" id="video-bar-play-btn" class="video-bar-btn" title="Play / Pause">⏸</button>
+          <input type="range" id="video-seek-bar" class="video-seek-bar" min="0" max="600" value="0" aria-label="Video timeline" />
+          <span id="video-time-label" class="video-time-label">1 / 6</span>
+          <button type="button" id="video-bar-voice-btn" class="video-bar-btn" title="Voice">🔊</button>
+          <button type="button" id="video-fullscreen-btn" class="video-bar-btn" title="Fullscreen">⛶</button>
+        </div>
       </div>
       <div id="video-caption-box" class="video-caption-box"></div>
       <div class="actions-row video-controls">
@@ -285,7 +293,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 <script src="intro.js?v=1"></script>
 </body>
 </html>
