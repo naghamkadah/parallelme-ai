@@ -1220,15 +1220,23 @@ applyLanguage("he");
 
 // --- AI Video Storyboard & Canvas Animator ---
 const videoModal = document.getElementById("video-modal");
+const videoStage = document.getElementById("video-stage");
 const videoCanvas = document.getElementById("ai-video-canvas");
 const videoCtx = videoCanvas.getContext("2d");
 const videoCaptionBox = document.getElementById("video-caption-box");
 const videoStatusText = document.getElementById("video-status-text");
+const videoSeekBar = document.getElementById("video-seek-bar");
+const videoTimeLabel = document.getElementById("video-time-label");
+const videoCenterOverlay = document.getElementById("video-center-overlay");
+const videoBarPlayBtn = document.getElementById("video-bar-play-btn");
+const videoBarVoiceBtn = document.getElementById("video-bar-voice-btn");
+const videoFullscreenBtn = document.getElementById("video-fullscreen-btn");
 
 let videoState = {
   scenes: [],
   sceneIndex: 0,
   sceneStartTime: 0,
+  pausedElapsedMs: 0,
   speechDone: false,
   playing: false,
   voiceEnabled: true,
@@ -1258,11 +1266,27 @@ async function loadSceneImages() {
   })));
 }
 
-function stopVideoPlayback() {
+function updateVideoPlayerUI() {
+  const playBtn = document.getElementById("video-play-btn");
+  if (videoBarPlayBtn) videoBarPlayBtn.textContent = videoState.playing ? "⏸" : "▶";
+  if (playBtn) playBtn.textContent = videoState.playing ? "⏸ השהה" : "▶ המשך / נגן";
+  if (videoCenterOverlay) videoCenterOverlay.hidden = videoState.playing || !videoState.scenes.length;
+  if (videoTimeLabel && videoState.scenes.length) {
+    videoTimeLabel.textContent = `${videoState.sceneIndex + 1} / ${videoState.scenes.length}`;
+  }
+}
+
+function stopVideoPlayback(resetOffset = true) {
+  if (!resetOffset && videoState.playing) {
+    videoState.pausedElapsedMs = Math.max(0, performance.now() - videoState.sceneStartTime);
+  } else if (resetOffset) {
+    videoState.pausedElapsedMs = 0;
+  }
   videoState.playing = false;
   if (videoState.rafId) cancelAnimationFrame(videoState.rafId);
   videoState.rafId = null;
   if (window.speechSynthesis) window.speechSynthesis.cancel();
+  updateVideoPlayerUI();
 }
 
 function speakScene(text) {
@@ -1792,11 +1816,13 @@ function drawSceneFrame(scene, progress, elapsedSec) {
   videoCtx.fillRect(0, h - 6, w * progress, 6);
 }
 
-function startCurrentScene(now) {
+function startCurrentScene(now, offsetMs = 0) {
   const scene = videoState.scenes[videoState.sceneIndex];
-  videoState.sceneStartTime = now;
+  videoState.sceneStartTime = now - offsetMs;
+  videoState.pausedElapsedMs = 0;
   videoCaptionBox.textContent = `${scene.time} — ${scene.title}: ${scene.narration}`;
   speakScene(scene.narration);
+  updateVideoPlayerUI();
 }
 
 function videoTick(now) {
@@ -1809,26 +1835,45 @@ function videoTick(now) {
   if (readyToAdvance) {
     if (videoState.sceneIndex < videoState.scenes.length - 1) {
       videoState.sceneIndex += 1;
-      startCurrentScene(now);
+      startCurrentScene(now, 0);
     } else {
       videoState.playing = false;
+      videoState.pausedElapsedMs = 0;
       const lastScene = videoState.scenes[videoState.scenes.length - 1];
       drawSceneFrame(lastScene, 1, elapsedInScene / 1000);
+      if (videoSeekBar) videoSeekBar.value = 600;
+      updateVideoPlayerUI();
       return;
     }
   }
 
   const scene = videoState.scenes[videoState.sceneIndex];
-  const progress = Math.min(1, (videoState.sceneIndex + Math.min(1, elapsedInScene / 9000)) / videoState.scenes.length);
+  const sceneFrac = Math.min(1, elapsedInScene / 9000);
+  const progress = Math.min(1, (videoState.sceneIndex + sceneFrac) / videoState.scenes.length);
+  if (videoSeekBar) videoSeekBar.value = Math.round(progress * 600);
   drawSceneFrame(scene, progress, elapsedInScene / 1000);
   videoState.rafId = requestAnimationFrame(videoTick);
 }
 
+function toggleVideoPlayPause() {
+  if (!videoState.scenes.length) return;
+  if (videoState.playing) {
+    stopVideoPlayback(false);
+  } else {
+    const atEnd = videoState.sceneIndex >= videoState.scenes.length - 1 && videoState.pausedElapsedMs === 0 && Number(videoSeekBar?.value || 0) >= 595;
+    if (atEnd) videoState.sceneIndex = 0;
+    videoState.playing = true;
+    startCurrentScene(performance.now(), videoState.pausedElapsedMs);
+    videoState.rafId = requestAnimationFrame(videoTick);
+  }
+}
+
 async function openAiVideoForField(fieldName, data) {
-  stopVideoPlayback();
+  stopVideoPlayback(true);
   document.getElementById("video-modal-title").textContent = `🎬 סרטון AI — ${fieldName}`;
   videoStatusText.textContent = "מייצר תסריט אישי וממחיש את המסלול עם הפרופיל שלך...";
   videoCaptionBox.textContent = "";
+  if (videoSeekBar) videoSeekBar.value = 0;
   videoModal.hidden = false;
 
   await loadSceneImages();
@@ -1847,31 +1892,66 @@ async function openAiVideoForField(fieldName, data) {
     : "הסרטון מוכן! (להוספת תמונה אישית משלך בסרטון, העלה/י תמונה ב-⚙️ הגדרות ← פרופיל אישי).";
   videoState.sceneIndex = 0;
   videoState.playing = true;
-  startCurrentScene(performance.now());
+  startCurrentScene(performance.now(), 0);
   videoState.rafId = requestAnimationFrame(videoTick);
 }
 
 document.getElementById("close-video-modal").addEventListener("click", () => {
-  stopVideoPlayback();
+  stopVideoPlayback(true);
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  videoStage?.classList.remove("expanded");
+  videoModal.querySelector(".video-modal-card")?.classList.remove("expanded-modal");
   videoModal.hidden = true;
 });
 
-document.getElementById("video-play-btn").addEventListener("click", () => {
+document.getElementById("video-play-btn").addEventListener("click", toggleVideoPlayPause);
+videoBarPlayBtn?.addEventListener("click", toggleVideoPlayPause);
+videoCanvas.addEventListener("click", toggleVideoPlayPause);
+videoCenterOverlay?.addEventListener("click", toggleVideoPlayPause);
+
+videoSeekBar?.addEventListener("input", () => {
   if (!videoState.scenes.length) return;
-  if (videoState.playing) {
-    stopVideoPlayback();
-  } else {
-    if (videoState.sceneIndex >= videoState.scenes.length - 1) videoState.sceneIndex = 0;
-    videoState.playing = true;
-    startCurrentScene(performance.now());
-    videoState.rafId = requestAnimationFrame(videoTick);
+  const total = videoState.scenes.length;
+  const val = Math.max(0, Math.min(600, Number(videoSeekBar.value)));
+  const exactScene = Math.min(total - 0.001, (val / 600) * total);
+  const nextIdx = Math.floor(exactScene);
+  const localMs = (exactScene - nextIdx) * 9000;
+  const sceneChanged = nextIdx !== videoState.sceneIndex;
+  videoState.sceneIndex = nextIdx;
+  videoState.pausedElapsedMs = localMs;
+  videoState.sceneStartTime = performance.now() - localMs;
+  const scene = videoState.scenes[videoState.sceneIndex];
+  videoCaptionBox.textContent = `${scene.time} — ${scene.title}: ${scene.narration}`;
+  drawSceneFrame(scene, val / 600, localMs / 1000);
+  updateVideoPlayerUI();
+  if (videoState.playing && sceneChanged) {
+    speakScene(scene.narration);
   }
 });
 
-document.getElementById("video-voice-btn").addEventListener("click", () => {
+function toggleVideoVoice() {
   videoState.voiceEnabled = !videoState.voiceEnabled;
   if (!videoState.voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
   document.getElementById("video-voice-btn").textContent = videoState.voiceEnabled ? "🔊 קריינות" : "🔇 מושתק";
+  if (videoBarVoiceBtn) videoBarVoiceBtn.textContent = videoState.voiceEnabled ? "🔊" : "🔇";
+}
+
+document.getElementById("video-voice-btn").addEventListener("click", toggleVideoVoice);
+videoBarVoiceBtn?.addEventListener("click", toggleVideoVoice);
+
+videoFullscreenBtn?.addEventListener("click", () => {
+  if (!videoStage) return;
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  } else if (videoStage.requestFullscreen) {
+    videoStage.requestFullscreen().catch(() => {
+      videoStage.classList.toggle("expanded");
+      videoModal.querySelector(".video-modal-card")?.classList.toggle("expanded-modal");
+    });
+  } else {
+    videoStage.classList.toggle("expanded");
+    videoModal.querySelector(".video-modal-card")?.classList.toggle("expanded-modal");
+  }
 });
 
 document.getElementById("video-download-btn").addEventListener("click", () => {
