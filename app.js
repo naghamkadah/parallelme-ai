@@ -128,8 +128,8 @@ const I18N = {
     lblLocation: "منطقة السكن والاستعداد للسفر/الانتقال",
     lblPrep: "الاستعداد لسنة تحضيرية (مخينا)",
     consentText: "أوافق على استخدام البيانات التي أدخلتها للمقارنة والمحاكاة (تُحفظ محلياً فقط ويمكن تعديلها أو حذفها في أي وقت).",
-    fieldALabel: "מקצוע ראשון",
-    fieldBLabel: "מקצוע שני",
+    fieldALabel: "التخصص الأول",
+    fieldBLabel: "التخصص الثاني",
     aiBtnLabel: "ربط Gemini AI",
     aiModalTitle: "🤖 ربط Gemini AI (لكل التخصصات في العالم)",
     aiModalDesc: "أدخلي مفتاح Gemini API المجاني من Google AI Studio لتحليل أي تخصصين في العالم لحظياً حسب إجاباتك الـ 8. المفتاح يُحفظ في متصفحك فقط ولا يُرسل إلى GitHub.",
@@ -264,6 +264,96 @@ const KNOWLEDGE_BASE = {
       { time: "09:00", text: "בדיקת דוחות כספיים של לקוחות וישיבת צוות ביקורת." },
       { time: "13:30", text: "פגישה עם סמנכ\"ל כספים של חברה להצגת ממצאים פיננסיים." },
       { time: "17:00", text: "סיכום נתונים ותכנון המשימות למחר." }
+    ]
+  },
+  "רפואה": {
+    duration: "מסלול שש-שנתי לתואר דוקטור לרפואה (M.D.), ולאחריו סטאז׳ לצורך רישוי; קיימים גם מסלולי ארבע שנים לבעלי תואר העומדים בתנאים ייעודיים.",
+    curriculum: "אנטומיה, פיזיולוגיה, ביוכימיה, פרמקולוגיה, פתולוגיה, מיומנויות קליניות, התנסות במחלקות ובקהילה.",
+    workload: "עומס גבוה במיוחד, חובת נוכחות והכשרה קלינית; לרוב קשה לשלב עבודה משמעותית במקביל.",
+    costs: "במוסדות ציבוריים שכר הלימוד נקבע בתקנון ובשלב הלימודים (פרה-קליני/קליני), ובנוסף יש הוצאות ציוד, נסיעות ומחיה. בדקו סכומים מחייבים באתר המוסד לשנת הרישום.",
+    careers: "אחרי השלמת דרישות הרישוי: עבודה כרופא/ה בבתי חולים ובקהילה; התמחות בתחומים שונים, רפואה ציבורית ומחקר רפואי.",
+    jobLocationNote: "הכשרה ועבודה בבתי חולים ובמרפאות ברחבי הארץ; המיקומים והזמינות של התמחות משתנים לפי תחום ומוסד.",
+    traits: { people: true, numbers: false, tech: false, practical: true, theoretical: true, stability: true, shortDegree: false, mathReq: 4, workFriendly: false },
+    pros: ["עבודה קלינית ישירה עם אנשים והשפעה על בריאותם", "מגוון רחב של תחומי התמחות ומסגרות עבודה"],
+    challenges: ["קבלה תחרותית עם שלבי מיון נוספים", "הכשרה ממושכת ואינטנסיבית, כולל סטאז׳ והתמחות לאחר התואר"],
+    checkQuestions: ["האם מתאים לי מסלול ארוך עם לימודים קליניים תובעניים?", "האם אני עומד/ת בתנאי הסף ובדרישות המיון העדכניות של כל מוסד?"],
+    colleges: [
+      {
+        name: "אוניברסיטת חיפה — בית הספר לרפואה", city: "חיפה", regions: ["צפון"],
+        type: "אוניברסיטה ציבורית — מסלול שש-שנתי",
+        admission: "מיון תחרותי לפי תנאי הסף של שנת הרישום, ציוני לימודים/בחינות, מבחני אישיות וראיונות; יש לבדוק את הפירוט המעודכן באתר.",
+        tuition: "שכר לימוד אוניברסיטאי בהתאם לתקנון ולשלב הלימודים; יש לאמת סכום לשנה המבוקשת.",
+        source: "https://admissions.haifa.ac.il/program/לימודי-רפואה-באוניברסיטת-חיפה/"
+      },
+      {
+        name: "הטכניון — הפקולטה לרפואה", city: "חיפה", regions: ["צפון"],
+        type: "מוסד ציבורי — מסלול לרפואה",
+        admission: "מיון על בסיס הישגים אקדמיים/ציון סכם ושלבי מיון ייעודיים, בהתאם למסלול ולשנת ההרשמה. יש לבדוק ישירות באתר הטכניון.",
+        tuition: "שכר לימוד לפי תקנון הטכניון ומסלול הלימודים; אין כאן סכום שנתי מאומת.",
+        source: "https://md.technion.ac.il/לימודים-בפקולטה-לרפואה/לימודי-רפואה/"
+      },
+      {
+        name: "אוניברסיטת תל אביב — בית הספר לרפואה", city: "תל אביב-יפו", regions: ["מרכז"],
+        type: "אוניברסיטה ציבורית — מסלול שש-שנתי; קיים גם מסלול לבעלי תואר",
+        admission: "תנאי סף אקדמיים ותהליך מיון ייעודי הכולל מבחני מיון; נדרש לעמוד בדרישות העדכניות למסלול המבוקש.",
+        tuition: "שכר לימוד מוסדר בנפרד לפי שלבי התואר; יש לבדוק תקנון לשנת הרישום.",
+        source: "https://go.tau.ac.il/he/med/ba/med-doc"
+      }
+    ],
+    studentDay: [
+      { time: "08:00", text: "לימוד אנטומיה, פיזיולוגיה או דיון במקרה קליני, בהתאם לשנת הלימודים." },
+      { time: "12:30", text: "סדנת מיומנויות רפואיות או למידה בקבוצה." },
+      { time: "16:30", text: "חזרה על חומר, הכנה לתרגול או עבודה במחלקה בשנים הקליניות." }
+    ],
+    careerDay: [
+      { time: "07:30", text: "מעבר על מטופלים והשתתפות בישיבת צוות רפואי." },
+      { time: "12:00", text: "בדיקות, שיחות עם מטופלים ותיאום טיפול." },
+      { time: "17:00", text: "תיעוד רפואי והעברת משמרת, בהתאם למסגרת העבודה." }
+    ]
+  },
+  "ביולוגיה": {
+    duration: "בדרך כלל שלוש שנים לתואר ראשון (B.Sc.); מחקר מתקדם ותפקידים מסוימים עשויים לדרוש תואר שני או שלישי.",
+    curriculum: "ביולוגיה תאית ומולקולרית, גנטיקה, ביוכימיה, אקולוגיה, מיקרוביולוגיה, סטטיסטיקה ומעבדות.",
+    workload: "עומס בינוני-גבוה עם לימודי מדעים, מעבדות, דוחות ותרגול; משתנה לפי התוכנית.",
+    costs: "באוניברסיטאות ציבוריות חל שכר לימוד לפי תקנון מוסדי ושנת לימודים, בתוספת אגרות והוצאות מעבדה לפי הצורך. כדאי לבדוק מלגות והפחתות.",
+    careers: "עבודת מעבדה, ביוטכנולוגיה, בקרת איכות, חינוך מדעי ומחקר; משרות מחקר מתקדמות עשויות לדרוש תארים נוספים. תואר בביולוגיה כשלעצמו אינו רישיון לעסוק ברפואה.",
+    jobLocationNote: "משרות מעבדה, מחקר וביוטכנולוגיה קיימות בצפון, במרכז ובדרום, אך היצע התפקידים משתנה לפי סוג הארגון וההתמחות.",
+    traits: { people: false, numbers: true, tech: false, practical: true, theoretical: true, stability: false, shortDegree: true, mathReq: 3, workFriendly: true },
+    pros: ["לימוד מעמיק של עולם החי ותהליכים ביולוגיים", "אפשרות להשתלב במעבדות ולהמשיך למחקר ולביוטכנולוגיה"],
+    challenges: ["חלק ממסלולי הקריירה דורשים תואר מתקדם", "מגוון המשרות ותנאי השכר תלויים בניסיון ובהתמחות"],
+    checkQuestions: ["האם אני נהנה/ית מעבודת מעבדה, ניסויים וקריאת מאמרים?", "האם אני פתוח/ה לתואר מתקדם אם תפקיד המחקר הרצוי דורש זאת?"],
+    colleges: [
+      {
+        name: "אוניברסיטת חיפה — ביולוגיה", city: "חיפה", regions: ["צפון"],
+        type: "אוניברסיטה ציבורית — תואר ראשון בביולוגיה",
+        admission: "הקבלה תלויה בתנאי סף אקדמיים, דרישות שפה ואפיקי קבלה מעודכנים; יש לבדוק תנאי רישום באתר החוג.",
+        tuition: "שכר לימוד אוניברסיטאי לפי תקנון האוניברסיטה לשנת הלימודים הרלוונטית.",
+        source: "https://admissions.haifa.ac.il/natural-sciences/program/3036/"
+      },
+      {
+        name: "אוניברסיטת תל אביב — ביולוגיה", city: "תל אביב-יפו", regions: ["מרכז"],
+        type: "אוניברסיטה ציבורית — תואר ראשון בביולוגיה",
+        admission: "מגוון מסלולי קבלה עם דרישות אקדמיות ועשויות להיות חלופות לפי לימודים קודמים; בדקו חתכי קבלה לשנת ההרשמה.",
+        tuition: "שכר לימוד אוניברסיטאי בהתאם לתקנון ולשנת הלימודים.",
+        source: "https://go.tau.ac.il/he/life/ba/bio"
+      },
+      {
+        name: "אוניברסיטת בר-אילן — מדעי החיים", city: "רמת גן", regions: ["מרכז"],
+        type: "אוניברסיטה ציבורית — תואר ראשון במדעי החיים",
+        admission: "תנאי הקבלה משתנים לפי מסלול; יש לבדוק דרישות בגרות/פסיכומטרי, רמת שפה ואפשרויות מכינה באתר האוניברסיטה.",
+        tuition: "שכר לימוד אוניברסיטאי בהתאם לתקנון שנת הלימודים.",
+        source: "https://life-sciences.biu.ac.il/node/7189"
+      }
+    ],
+    studentDay: [
+      { time: "09:00", text: "הרצאה בגנטיקה, בביולוגיה תאית או באקולוגיה." },
+      { time: "12:00", text: "מעבדה וניסוי עם תיעוד תוצאות." },
+      { time: "16:00", text: "ניתוח נתונים, כתיבת דוח מעבדה ותרגול." }
+    ],
+    careerDay: [
+      { time: "08:30", text: "הכנת ניסוי או בדיקות שגרתיות במעבדה." },
+      { time: "12:30", text: "ניתוח תוצאות והתייעצות עם צוות מדעי." },
+      { time: "16:00", text: "דיווח ממצאים ותכנון ניסויים להמשך." }
     ]
   },
   "פסיכולוגיה": {
@@ -448,6 +538,479 @@ const els = {
   futuresGrid: document.getElementById("futures-grid")
 };
 
+
+// Curated local language content: offline, no external translation service.
+const FUTURE_TRANSLATIONS = {"רפואה": {"ar": [["محاضرة تشريح وفسيولوجيا", "تدريب عملي على المهارات السريرية", "مراجعة الحالات والمادة العلمية"], ["مراجعة حالة المرضى مع الفريق", "فحوصات ومحادثات مع المرضى", "توثيق الخطة الطبية وتسليم المناوبة"]], "en": [["Anatomy and physiology lecture", "Clinical skills workshop", "Review cases and coursework"], ["Review patients with the clinical team", "Patient examinations and consultations", "Document care and hand over the shift"]]}, "ביולוגיה": {"ar": [["محاضرة في الوراثة أو الأحياء الخلوية", "تجربة في المختبر", "تحليل نتائج وكتابة تقرير"], ["إعداد تجارب مخبرية", "تحليل البيانات مع الفريق", "عرض النتائج وتخطيط التجارب التالية"]], "en": [["Genetics or cell-biology lecture", "Laboratory experiment", "Analyze results and write reports"], ["Prepare laboratory experiments", "Analyze data with colleagues", "Report findings and plan experiments"]]}, "חשבונאות": {"ar": [["محاضرة في المحاسبة المالية", "تمارين على تقارير مالية", "مراجعة مادة الامتحان"], ["تدقيق تقارير العملاء", "اجتماع مع الفريق المالي", "تلخيص نتائج التدقيق"]], "en": [["Financial accounting lecture", "Practice financial reporting", "Revise for assessments"], ["Audit client reports", "Meet with the finance team", "Summarize audit findings"]]}, "פסיכולוגיה": {"ar": [["محاضرة في علم النفس التطوري", "دراسة طرق البحث", "تطوع أو قراءة علمية"], ["مقابلات وإرشاد ضمن الصلاحيات", "كتابة تقييمات وملاحظات", "التنسيق مع فريق مهني"]], "en": [["Developmental psychology lecture", "Research methods workshop", "Volunteering or academic reading"], ["Interviews and support within qualifications", "Write assessments and notes", "Coordinate with professional colleagues"]]}, "מדעי המחשב": {"ar": [["محاضرة في الخوارزميات", "مشروع برمجة جماعي", "تصحيح أخطاء في الكود"], ["اجتماع تخطيط مع فريق التطوير", "كتابة وفحص كود", "تعاون مع فريق المنتج"]], "en": [["Algorithms lecture", "Team programming assignment", "Debug code and prepare coursework"], ["Software team stand-up", "Write and test code", "Work with the product team"]]}, "הנדסת תעשייה וניהול": {"ar": [["محاضرة في بحوث العمليات", "مشروع تحسين عمليات", "تحليل بيانات باستخدام أدوات رقمية"], ["تحليل مؤشرات الأداء", "اجتماع تنسيق مع الفرق", "عرض اقتراحات التحسين"]], "en": [["Operations research lecture", "Process-improvement project", "Analyze data with digital tools"], ["Review performance metrics", "Coordinate across teams", "Present improvement proposals"]]}};
+const FIELD_TRANSLATIONS = {
+  "רפואה": {
+    "ar": {
+      "name": "الطب",
+      "duration": "دراسة الطب عادةً ست سنوات، يليها تدريب الامتياز، وتوجد مسارات أربع سنوات لحملة شهادة جامعية وفق شروط خاصة.",
+      "curriculum": "التشريح، وظائف الأعضاء، الكيمياء الحيوية، الأدوية، الأمراض، المهارات السريرية والتدريب بالمستشفيات.",
+      "workload": "دراسة مكثفة جدًا وتدريب سريري إلزامي؛ يصعب الجمع بينها وبين العمل المنتظم.",
+      "costs": "الرسوم تحددها الجامعة بحسب السنة والمرحلة الدراسية. يجب التأكد من الرسوم الرسمية وتكاليف المعيشة والتنقل.",
+      "careers": "بعد الترخيص: العمل كطبيب في المستشفيات والعيادات والتخصص الطبي والبحث.",
+      "jobLocationNote": "توجد فرص في مناطق مختلفة؛ يتغير مكان التخصص والتدريب بحسب المؤسسة والمجال.",
+      "pros": [
+        "تواصل مباشر مع المرضى",
+        "مجالات تخصص طبي متنوعة"
+      ],
+      "challenges": [
+        "قبول تنافسي مع مراحل فرز إضافية",
+        "مدة دراسة وتدريب طويلة"
+      ],
+      "checkQuestions": [
+        "هل يناسبني مسار طويل ومكثف؟",
+        "ما شروط القبول والفرز الرسمية للسنة الحالية؟"
+      ]
+    },
+    "en": {
+      "name": "Medicine",
+      "duration": "A typical medical degree lasts six years, followed by an internship; four-year graduate-entry tracks may also exist.",
+      "curriculum": "Anatomy, physiology, biochemistry, pharmacology, pathology and clinical training.",
+      "workload": "Very intensive coursework and mandatory clinical placements make working alongside study difficult.",
+      "costs": "Tuition depends on the public institution, study stage and year; verify official fees and living costs.",
+      "careers": "After licensing: clinical practice in hospitals and community care, specialization and research.",
+      "jobLocationNote": "Hospitals and clinics operate nationwide, but placements and specialties vary by location.",
+      "pros": [
+        "Direct impact on patient health",
+        "Many clinical specialties"
+      ],
+      "challenges": [
+        "Highly competitive admissions",
+        "Long and demanding training path"
+      ],
+      "checkQuestions": [
+        "Am I comfortable with long, intensive training?",
+        "What are the current official entry requirements?"
+      ]
+    }
+  },
+  "ביולוגיה": {
+    "ar": {
+      "name": "علم الأحياء",
+      "duration": "البكالوريوس عادةً ثلاث سنوات؛ قد يلزم ماجستير أو دكتوراه لبعض وظائف البحث.",
+      "curriculum": "علم الخلية والجينات والكيمياء الحيوية والبيئة والأحياء الدقيقة والإحصاء والمختبرات.",
+      "workload": "عبء متوسط إلى مرتفع يتضمن مختبرات وتقارير ودراسة علمية.",
+      "costs": "رسوم الدراسة في الجامعات العامة وفق الأنظمة السنوية؛ افحص الرسوم الإضافية والمنح.",
+      "careers": "وظائف مختبرات وبحوث وتقنية حيوية وضبط الجودة وتعليم العلوم؛ الدرجة وحدها لا تؤهل لممارسة الطب.",
+      "jobLocationNote": "توجد فرص في الشمال والوسط والجنوب، ويختلف عددها حسب التخصص.",
+      "pros": [
+        "فهم عميق للكائنات والعمليات الحيوية",
+        "فرص مختبرات وبحوث"
+      ],
+      "challenges": [
+        "بعض الوظائف تتطلب درجة متقدمة",
+        "الفرص والأجور تعتمد على الخبرة"
+      ],
+      "checkQuestions": [
+        "هل أحب التجارب والعمل في المختبر؟",
+        "هل أقبل متابعة الدراسات العليا عند الحاجة؟"
+      ]
+    },
+    "en": {
+      "name": "Biology",
+      "duration": "A bachelor’s degree usually takes three years; advanced research roles may need graduate study.",
+      "curriculum": "Cell biology, genetics, biochemistry, ecology, microbiology, statistics and lab work.",
+      "workload": "Moderate to high workload with labs, reports and scientific coursework.",
+      "costs": "Public university tuition follows annual regulations; check additional fees and scholarships.",
+      "careers": "Laboratory, biotechnology, quality control, education and research; a biology degree does not license medical practice.",
+      "jobLocationNote": "Opportunities exist nationwide, varying by specialization and organization.",
+      "pros": [
+        "Deep scientific insight into living systems",
+        "Lab and research pathways"
+      ],
+      "challenges": [
+        "Some roles require advanced degrees",
+        "Jobs and pay depend on specialization"
+      ],
+      "checkQuestions": [
+        "Do I enjoy laboratory experiments?",
+        "Would I pursue graduate study if needed?"
+      ]
+    }
+  },
+  "חשבונאות": {
+    "ar": {
+      "name": "المحاسبة",
+      "duration": "نحو 3.5–4 سنوات بحسب المسار ومتطلبات التأهيل المهني.",
+      "curriculum": "محاسبة مالية وتدقيق وضرائب واقتصاد وقانون أعمال وتحليل تقارير.",
+      "workload": "عبء متوسط إلى مرتفع يحتاج دقة وممارسة منتظمة.",
+      "costs": "تختلف الرسوم بين الكليات المدعومة والخاصة، وقد تُضاف تكاليف سنة استكمال.",
+      "careers": "مكاتب تدقيق، أقسام مالية، تدقيق داخلي، استشارات ضريبية وإدارة مالية.",
+      "jobLocationNote": "توجد فرص بمناطق مختلفة، بينما تتركز المكاتب الكبرى غالبًا في الوسط.",
+      "pros": [
+        "مسار مهني واضح",
+        "عمل تحليلي ومنظّم"
+      ],
+      "challenges": [
+        "امتحانات وتدريب مهني يتطلبان جهدًا",
+        "بعض الأعمال روتينية"
+      ],
+      "checkQuestions": [
+        "هل تناسبني شروط القبول وتكاليف التأهيل؟",
+        "هل أفضل العمل المالي المكتبي؟"
+      ]
+    },
+    "en": {
+      "name": "Accounting",
+      "duration": "About 3.5–4 years depending on qualification requirements.",
+      "curriculum": "Financial accounting, audit, taxation, economics, business law and reporting.",
+      "workload": "Moderate-to-high workload requiring care and repeated practice.",
+      "costs": "Fees depend on subsidized versus private institutions, with possible additional qualification costs.",
+      "careers": "Audit firms, finance departments, internal audit, taxation and financial management.",
+      "jobLocationNote": "Jobs exist nationwide, while major firms are concentrated in central Israel.",
+      "pros": [
+        "Clear professional pathway",
+        "Analytical and structured work"
+      ],
+      "challenges": [
+        "Demanding exams and training",
+        "Some roles can be repetitive"
+      ],
+      "checkQuestions": [
+        "Do I meet admission and qualification costs?",
+        "Do I enjoy office-based finance work?"
+      ]
+    }
+  },
+  "פסיכולוגיה": {
+    "ar": {
+      "name": "علم النفس",
+      "duration": "بكالوريوس ثلاث سنوات؛ العمل العلاجي يتطلب عادةً دراسات عليا وتدريبًا مهنيًا.",
+      "curriculum": "علم النفس المعرفي والتطوري والاجتماعي، الإحصاء وطرق البحث.",
+      "workload": "قراءة مكثفة ومنافسة على علامات مرتفعة للدراسات العليا.",
+      "costs": "تختلف الرسوم بين المؤسسات العامة والخاصة؛ ينبغي حساب تكاليف الدراسة المتقدمة.",
+      "careers": "البحث، الموارد البشرية، الإرشاد التنظيمي، وبعد التأهيل الإضافي العمل العلاجي.",
+      "jobLocationNote": "توجد وظائف في مؤسسات مختلفة عبر البلاد.",
+      "pros": [
+        "عمل ذو معنى مع الناس",
+        "فهم السلوك البشري"
+      ],
+      "challenges": [
+        "البكالوريوس لا يؤهل للعلاج",
+        "قبول تنافسي للدراسات العلاجية العليا"
+      ],
+      "checkQuestions": [
+        "هل أنا مستعد لمسار جامعي طويل؟",
+        "هل تهمني فرص الموارد البشرية أيضًا؟"
+      ]
+    },
+    "en": {
+      "name": "Psychology",
+      "duration": "Three-year bachelor’s degree; clinical practice generally needs further qualifications and supervised training.",
+      "curriculum": "Cognitive, developmental and social psychology, statistics and research methods.",
+      "workload": "Heavy reading and competitive grades for advanced study.",
+      "costs": "Public and private tuition differ; budget for potential graduate education.",
+      "careers": "Research, HR, organizational consulting, and clinical work after required licensing and training.",
+      "jobLocationNote": "Roles exist in a range of organizations nationwide.",
+      "pros": [
+        "Meaningful people-focused work",
+        "Insight into human behavior"
+      ],
+      "challenges": [
+        "Bachelor’s degree alone does not qualify therapists",
+        "Competitive graduate admissions"
+      ],
+      "checkQuestions": [
+        "Am I open to a long pathway?",
+        "Would I consider HR careers?"
+      ]
+    }
+  },
+  "מדעי המחשב": {
+    "ar": {
+      "name": "علوم الحاسوب",
+      "duration": "بكالوريوس نحو 3–3.5 سنوات.",
+      "curriculum": "خوارزميات وهياكل بيانات ورياضيات منفصلة وبرمجة ونظم تشغيل وذكاء اصطناعي.",
+      "workload": "عبء كبير خصوصًا في السنة الأولى.",
+      "costs": "رسوم مدعومة في المؤسسات العامة وقد تكون أعلى في الخاصة؛ تحقق من موقع المؤسسة.",
+      "careers": "تطوير برمجيات، بيانات، أمن معلومات وذكاء اصطناعي.",
+      "jobLocationNote": "تتركز وظائف تقنية كثيرة في الوسط، مع فرص في حيفا وبئر السبع ومناطق أخرى.",
+      "pros": [
+        "فرص عمل متنوعة",
+        "حلول تكنولوجية مبتكرة"
+      ],
+      "challenges": [
+        "رياضيات وبرمجة مكثفتان",
+        "سوق تنافسي للمبتدئين"
+      ],
+      "checkQuestions": [
+        "هل أحب حل المسائل المنطقية؟",
+        "هل يناسبني جدول الدراسة؟"
+      ]
+    },
+    "en": {
+      "name": "Computer Science",
+      "duration": "Bachelor’s degree typically 3–3.5 years.",
+      "curriculum": "Algorithms, data structures, discrete math, programming, operating systems and AI.",
+      "workload": "Very demanding, particularly in the first year.",
+      "costs": "Tuition is typically subsidized at public institutions and higher at private ones; verify each institution.",
+      "careers": "Software engineering, data science, cybersecurity and AI.",
+      "jobLocationNote": "Many tech jobs are in central Israel, with additional opportunities elsewhere.",
+      "pros": [
+        "Varied career paths",
+        "Building technology from scratch"
+      ],
+      "challenges": [
+        "Intense mathematical coursework",
+        "Competitive entry-level job market"
+      ],
+      "checkQuestions": [
+        "Do I enjoy logical problem-solving?",
+        "Can I manage the course workload?"
+      ]
+    }
+  },
+  "הנדסת תעשייה וניהול": {
+    "ar": {
+      "name": "الهندسة الصناعية والإدارة",
+      "duration": "بكالوريوس هندسة عادةً أربع سنوات.",
+      "curriculum": "إدارة عمليات وبحوث عمليات وإحصاء ونظم معلومات واقتصاد وإدارة مشاريع.",
+      "workload": "عبء متوسط إلى مرتفع يجمع الرياضيات والتكنولوجيا والإدارة.",
+      "costs": "أربع سنوات من الرسوم، غالبًا وفق أنظمة الرسوم الجامعية للمؤسسات العامة.",
+      "careers": "إدارة مشاريع وتحليل أعمال وتحسين عمليات وإدارة منتجات.",
+      "jobLocationNote": "توجد فرص في المصانع والمؤسسات في مناطق مختلفة.",
+      "pros": [
+        "مزيج أعمال وتكنولوجيا",
+        "مرونة بين قطاعات عديدة"
+      ],
+      "challenges": [
+        "مدة دراسة أربع سنوات",
+        "يتطلب الجمع بين مهارات تقنية وتنظيمية"
+      ],
+      "checkQuestions": [
+        "هل أحب العمل مع فرق وتحليل البيانات؟",
+        "ما مسارات التخصص المتاحة؟"
+      ]
+    },
+    "en": {
+      "name": "Industrial Engineering and Management",
+      "duration": "Four-year engineering bachelor’s degree.",
+      "curriculum": "Operations management, operations research, statistics, information systems, economics and processes.",
+      "workload": "Moderate-to-high workload across mathematics, technology and management.",
+      "costs": "Four years of tuition, generally regulated at public institutions.",
+      "careers": "Project management, business analytics, process improvement and product roles.",
+      "jobLocationNote": "Jobs are available in manufacturing and organizations across Israel.",
+      "pros": [
+        "Business and technology combined",
+        "Flexibility across sectors"
+      ],
+      "challenges": [
+        "Four-year program",
+        "Technical and managerial skills required"
+      ],
+      "checkQuestions": [
+        "Do I enjoy teamwork and analytics?",
+        "Which specialization tracks are offered?"
+      ]
+    }
+  }
+};
+const UI_TRANSLATIONS = {
+  "he": {
+    "compareHeading": "השוואה אישית וייעוץ מאוזן",
+    "dnaTitle": "מפת תחומי העניין שלך",
+    "dnaDesc": "רמזים מהתשובות שלך, לא אבחון אישיות או מבחן כישורים.",
+    "dnaMention": "הוזכר בתשובות",
+    "dnaNotMention": "לא צוין במפורש",
+    "noData": "מידע לא זמין",
+    "study": "לימודים ומסלול אקדמי",
+    "duration": "משך לימודים",
+    "curriculum": "תוכני לימוד",
+    "workload": "עומס צפוי",
+    "costs": "עלויות לימודים",
+    "costsLabel": "עלויות ומידע על שכר לימוד",
+    "career": "קריירה ושוק העבודה",
+    "careers": "אפשרויות המשך ועבודה",
+    "jobLocation": "פיזור משרות בארץ",
+    "personal": "התאמה אישית",
+    "pros": "יתרונות בולטים",
+    "challenges": "אתגרים שכדאי להכיר",
+    "questions": "שאלות שכדאי לבדוק",
+    "colleges": "מכללות ומוסדות לימוד",
+    "type": "סוג מוסד",
+    "admission": "תנאי קבלה",
+    "tuition": "שכר לימוד",
+    "source": "מקור רשמי",
+    "approxFit": "מדד התאמה משוער",
+    "noAnswers": "לא מולאו מספיק תשובות לניתוח אישי.",
+    "noColleges": "לא נמצאו מוסדות באזור שנבחר. ניתן לעדכן העדפת מיקום.",
+    "field": "תחום",
+    "profile": "פרופיל",
+    "tasks": "משימות",
+    "academics": "רקע",
+    "durationShort": "משך",
+    "location": "מיקום",
+    "similar": "שני התחומים מציגים התאמה דומה",
+    "better": "מציג התאמה גבוהה יותר מ",
+    "general": "לא הוזנו פרטי פרופיל — מוצגת השוואה כללית.",
+    "live": "ניתוח חי מ-Gemini AI",
+    "analyzing": "מנתח שני תחומים בזמן אמת עם Gemini AI...",
+    "fallback": "לא ניתן להתחבר ל-Gemini AI; מוצגת השוואה מקומית.",
+    "noTranslation": "יש לבדוק את פרטי המסלול במקור הרשמי.",
+    "think": "חשיבה אנליטית",
+    "tech": "חשיבה טכנולוגית",
+    "people": "עבודה עם אנשים",
+    "project": "פרויקטים וניהול",
+    "read": "קריאה ומחקר",
+    "workLabel": "עבודה ולימודים"
+},
+  "ar": {
+    "compareHeading": "مقارنة شخصية وإرشاد متوازن",
+    "dnaTitle": "خريطة اهتماماتك",
+    "dnaDesc": "مؤشرات من إجاباتك، وليست تشخيصًا للشخصية أو اختبارًا للقدرات.",
+    "dnaMention": "ذُكر في الإجابات",
+    "dnaNotMention": "لم يُذكر بوضوح",
+    "noData": "المعلومة غير متوفرة",
+    "study": "الدراسة والمسار الأكاديمي",
+    "duration": "مدة الدراسة",
+    "curriculum": "محتوى الدراسة",
+    "workload": "العبء المتوقع",
+    "costs": "تكاليف الدراسة",
+    "costsLabel": "الرسوم والمصاريف",
+    "career": "المهنة وسوق العمل",
+    "careers": "فرص العمل",
+    "jobLocation": "انتشار الوظائف",
+    "personal": "الملاءمة الشخصية",
+    "pros": "إيجابيات بارزة",
+    "challenges": "تحديات مهمة",
+    "questions": "أسئلة ينبغي فحصها",
+    "colleges": "الجامعات والمؤسسات",
+    "type": "نوع المؤسسة",
+    "admission": "شروط القبول",
+    "tuition": "الرسوم الدراسية",
+    "source": "المصدر الرسمي",
+    "approxFit": "مؤشر ملاءمة تقريبي",
+    "noAnswers": "لا توجد إجابات كافية للتحليل الشخصي.",
+    "noColleges": "لا توجد مؤسسة من القائمة في المنطقة المحددة. غيّر تفضيل الموقع أو افحص مؤسسات أخرى.",
+    "field": "التخصص",
+    "profile": "الملف",
+    "tasks": "المهام",
+    "academics": "الخلفية",
+    "durationShort": "المدة",
+    "location": "المنطقة",
+    "similar": "يعرض التخصصان درجة ملاءمة متشابهة",
+    "better": "يُظهر ملاءمة أعلى من",
+    "general": "لم تُسجّل إجابات كافية؛ تُعرض مقارنة عامة.",
+    "live": "تحليل مباشر من Gemini AI",
+    "analyzing": "يتم الآن تحليل التخصصين بواسطة Gemini AI...",
+    "fallback": "تعذر الاتصال بـ Gemini AI؛ تُعرض المقارنة المحلية.",
+    "noTranslation": "تحقق من تفاصيل البرنامج عبر المصدر الرسمي.",
+    "think": "تفكير تحليلي",
+    "tech": "تفكير تقني",
+    "people": "التعامل مع الناس",
+    "project": "إدارة ومشاريع",
+    "read": "القراءة والبحث",
+    "workLabel": "العمل والدراسة"
+  },
+  "en": {
+    "compareHeading": "Personal Comparison & Balanced Guidance",
+    "dnaTitle": "Your Interest Map",
+    "dnaDesc": "Clues from your answers, not a personality diagnosis or validated aptitude test.",
+    "dnaMention": "Mentioned in answers",
+    "dnaNotMention": "Not explicitly mentioned",
+    "noData": "Information unavailable",
+    "study": "Studies & Academic Path",
+    "duration": "Program duration",
+    "curriculum": "Curriculum",
+    "workload": "Expected workload",
+    "costs": "Study Costs",
+    "costsLabel": "Tuition and costs",
+    "career": "Career & Job Market",
+    "careers": "Career options",
+    "jobLocation": "Job locations",
+    "personal": "Personal Fit",
+    "pros": "Key Advantages",
+    "challenges": "Challenges to Consider",
+    "questions": "Questions to Check",
+    "colleges": "Universities & Colleges",
+    "type": "Institution type",
+    "admission": "Admission requirements",
+    "tuition": "Tuition",
+    "source": "Official source",
+    "approxFit": "Estimated fit indicator",
+    "noAnswers": "Not enough answers for personalized analysis.",
+    "noColleges": "No listed institution matches your location preference; widen the range or check other institutions.",
+    "field": "Field",
+    "profile": "Profile",
+    "tasks": "Tasks",
+    "academics": "Background",
+    "durationShort": "Duration",
+    "location": "Location",
+    "similar": "Both fields show a similar fit index",
+    "better": "shows a higher estimated fit than",
+    "general": "Not enough profile data; showing a general comparison.",
+    "live": "Live Gemini AI analysis",
+    "analyzing": "Analyzing both fields using Gemini AI...",
+    "fallback": "Gemini AI connection failed; showing local comparison.",
+    "noTranslation": "Check the program details through the official source.",
+    "think": "Analytical thinking",
+    "tech": "Technical thinking",
+    "people": "Working with people",
+    "project": "Projects and management",
+    "read": "Reading and research",
+    "workLabel": "Work while studying"
+  }
+};
+const COLLEGE_NAME_TRANSLATIONS = {"אוניברסיטת חיפה — בית הספר לרפואה": ["جامعة حيفا — كلية الطب", "University of Haifa — School of Medicine"], "הטכניון — הפקולטה לרפואה": ["التخنيون — كلية الطب", "Technion — Faculty of Medicine"], "אוניברסיטת תל אביב — בית הספר לרפואה": ["جامعة تل أبيب — كلية الطب", "Tel Aviv University — School of Medicine"], "אוניברסיטת חיפה — ביולוגיה": ["جامعة حيفا — علم الأحياء", "University of Haifa — Biology"], "אוניברסיטת תל אביב — ביולוגיה": ["جامعة تل أبيب — علم الأحياء", "Tel Aviv University — Biology"], "אוניברסיטת בר-אילן — מדעי החיים": ["جامعة بار إيلان — علوم الحياة", "Bar-Ilan University — Life Sciences"], "המרכז האקדמי רופין": ["المركز الأكاديمي روبين", "Ruppin Academic Center"], "המסלול האקדמי המכללה למינהל": ["الكلية للإدارة — المسار الأكاديمي", "College of Management Academic Studies"], "המכללה האקדמית תל אביב-יפו (MTA)": ["الكلية الأكاديمية تل أبيب–يافا", "Academic College of Tel Aviv–Yaffo"], "המכללה האקדמית להנדסה בראודה": ["كلية براوده للهندسة", "Braude College of Engineering"]};
+const CITY_TRANSLATIONS = {"חיפה": ["حيفا", "Haifa"], "תל אביב-יפו": ["تل أبيب–يافا", "Tel Aviv–Yafo"], "רמת גן": ["رمات غان", "Ramat Gan"], "עמק חפר": ["عيمك حيفر", "Hefer Valley"], "ראשון לציון": ["ريشون لتسيون", "Rishon LeZion"], "כרמיאל": ["كرميئيل", "Karmiel"]};
+function l(key) {return (UI_TRANSLATIONS[state.lang] || {})[key] || (UI_TRANSLATIONS.he || {})[key] || key;}
+function localFieldName(name) { return (FIELD_TRANSLATIONS[name] || {})[state.lang]?.name || name; }
+function localCollege(c) {
+  if (state.lang === 'he') return c;
+  const ix = state.lang === 'ar' ? 0 : 1;
+  const medical = /רפואה/.test(c.name || '');
+  const type = medical
+    ? (state.lang === 'ar' ? 'جامعة عامة — برنامج طب' : 'Public university — medicine program')
+    : (state.lang === 'ar' ? 'مؤسسة تعليم عالٍ؛ راجع الموقع الرسمي للتحقق من نوعها' : 'Higher-education institution; verify institution type');
+  const admission = state.lang === 'ar'
+    ? 'تختلف شروط القبول والاختبارات حسب البرنامج وسنة التسجيل؛ راجع المصدر الرسمي للمؤسسة لمعرفة الشروط الدقيقة.'
+    : 'Entry requirements and assessments vary by program and admission year; consult the official institution source.';
+  const tuition = state.lang === 'ar'
+    ? 'الرسوم حسب مؤسسة التعليم والسنة الأكاديمية؛ تحقق من المبلغ الرسمي والرسوم الإضافية.'
+    : 'Tuition depends on the institution and academic year; verify current fees and additional charges.';
+  return {...c, name:COLLEGE_NAME_TRANSLATIONS[c.name]?.[ix] || c.name,
+    city:CITY_TRANSLATIONS[c.city]?.[ix] || c.city, type, admission, tuition};
+}
+function localData(name, data) {
+  if(state.lang==='he') return data;
+  const d=(FIELD_TRANSLATIONS[name] || {})[state.lang];
+  const base={...data,colleges:(data.colleges || []).map(localCollege)};
+  if(!d) return {...base, duration:l('noTranslation'), curriculum:l('noTranslation'),
+    workload:l('noTranslation'),costs:l('noTranslation'),careers:l('noTranslation'),jobLocationNote:l('noTranslation'),
+    pros:[],challenges:[],checkQuestions:[]};
+  const {name:_, ...translated}=d;
+  return {...base,...translated};
+}
+// The answers remain stored in their original language for accurate scoring.
+function localAnswer(value) {
+  if (state.lang==='he') return value;
+  for(const key of ['tasks','academics','exams','duration','goals','budget','location','prep']) {
+    const base=I18N.he.questions.find(q=>q.key===key)?.chips || [];
+    const selected=I18N[state.lang].questions.find(q=>q.key===key)?.chips || [];
+    const x=base.findIndex(q=>q===value);
+    if(x>=0) return selected[x] || value;
+  }
+  return value; // Free text is never silently translated or altered.
+}
+function localizeStaticUi() {
+  const heading=document.getElementById('compare-heading'); if(heading) heading.textContent=l('compareHeading');
+  document.querySelectorAll('.preset-btn').forEach(btn=>{
+    btn.textContent=localFieldName(btn.dataset.a)+' ↔ '+localFieldName(btn.dataset.b);
+  });
+  const nav=document.querySelector('.stepper');if(nav) nav.setAttribute('aria-label',state.lang==='ar'?'مراحل التجربة':state.lang==='en'?'Process steps':'שלבי התהליך');
+  const labels={
+    'video-modal-title':state.lang==='ar'?'🎬 فيديو الذكاء الاصطناعي — مستقبلك المحتمل':state.lang==='en'?'🎬 AI Video — Your Possible Future':'🎬 סרטון AI — הדמיית העתיד שלך',
+    'video-play-btn':state.lang==='ar'?'⏯️ تشغيل / إيقاف مؤقت':state.lang==='en'?'⏯️ Play / Pause':'⏯️ נגן / השהה',
+    'video-voice-btn':state.lang==='ar'?'🔊 تعليق صوتي':state.lang==='en'?'🔊 Narration':'🔊 קריינות',
+    'video-download-btn':state.lang==='ar'?'⬇️ تنزيل الفيديو':state.lang==='en'?'⬇️ Download video':'⬇️ הורד סרטון'
+  };
+  for(const [id,label] of Object.entries(labels)){const e=document.getElementById(id);if(e)e.textContent=label;}
+  if(state.step===4) renderComparison();
+  if(state.step===5) renderFutures();
+}
+
 function applyLanguage(lang) {
   state.lang = lang;
   const dict = I18N[lang];
@@ -465,6 +1028,7 @@ function applyLanguage(lang) {
   els.fieldB.placeholder = dict.fieldBLabel;
   els.langBtns.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
   renderQuestion();
+  localizeStaticUi();
 }
 
 function goToStep(stepNum) {
@@ -495,7 +1059,7 @@ function renderCompass() {
     return `
       <li class="compass-item ${val ? "filled" : ""}">
         <span class="compass-item-label">${val ? "✓ " : "○ "}${escapeHtml(r.label)}</span>
-        <span class="compass-item-val">${val ? escapeHtml(val) : emptyText}</span>
+        <span class="compass-item-val">${val ? escapeHtml(localAnswer(val)) : emptyText}</span>
       </li>
     `;
   }).join("");
@@ -680,105 +1244,81 @@ function analyzeProfileFit(fieldName, data) {
   const p = state.profile;
   const t = inferTraits(fieldName, data);
   const items = [];
-  let score = 0;
-  let maxScore = 0;
-
-  const hasAny = (val, ...words) => {
-    const v = (val || "").toLowerCase();
-    return words.some((w) => v.includes(w));
+  let earned = 0;
+  let possible = 0;
+  const norm = (x) => String(x || "").toLowerCase();
+  const has = (x, ...tokens) => tokens.some(w => norm(x).includes(w));
+  const add = (label, weight, fraction, explanation) => {
+    if (fraction === null) return;
+    earned += weight * Math.min(1, Math.max(0, fraction));
+    possible += weight;
+    items.push(`<strong>${label}:</strong> ${escapeHtml(explanation)}`);
   };
-
-  if (p.tasks) {
-    maxScore += 2;
-    const likesPeople = hasAny(p.tasks, "אנשים", "טיפול", "חינוך", "ناس", "people");
-    const likesNumbers = hasAny(p.tasks, "מספר", "דוחות", "כספ", "أرقام", "مالية", "numbers");
-    const likesTech = hasAny(p.tasks, "קוד", "טכנולוג", "מערכות", "برمجة", "تكنولوجيا", "coding", "tech");
-    const likesMgmt = hasAny(p.tasks, "ניהול", "צוות", "פרויקט", "إدارة", "مشاريع", "managing");
-    const hit = (likesPeople && t.people) || (likesNumbers && t.numbers) || (likesTech && t.tech) || (likesMgmt && t.people && t.numbers);
-    score += hit ? 2 : 1;
-    items.push(`<strong>סוג משימות (${escapeHtml(p.tasks)}):</strong> ${hit ? `התאמה חזקה לאופי העבודה היומיומי ב-${escapeHtml(fieldName)}.` : `כדאי לבדוק אילו תפקידים ב-${escapeHtml(fieldName)} קרובים יותר לסוג המשימות שבחרת.`}`);
+  const task = norm(p.tasks);
+  if (task) {
+    const interests = [
+      { hit: has(task, "אנשים", "טיפול", "חינוך", "ناس", "علاج", "تعليم", "people", "supporting"), match: t.people },
+      { hit: has(task, "מספר", "דוחות", "כספ", "أرقام", "مالية", "numbers", "financial"), match: t.numbers },
+      { hit: has(task, "קוד", "תכנות", "טכנולוג", "برمجة", "تكنولوجيا", "coding", "tech"), match: t.tech },
+      { hit: has(task, "ניהול", "צוות", "פרויקט", "إدارة", "مشاريع", "managing", "projects"), match: t.people || t.practical }
+    ].filter(x => x.hit);
+    if (interests.length) {
+      const matches = interests.filter(x => x.match).length;
+      add("סוג משימות", 3, matches / interests.length,
+        `${matches} מתוך ${interests.length} תחומי עניין שבחרת מתחברים למאפייני ${fieldName}.`);
+    }
   }
-
   if (p.academics) {
-    maxScore += 2;
-    const math5 = hasAny(p.academics, "5 יח", "5 وحدات", "5 units");
-    const math4 = hasAny(p.academics, "4 יח", "4 وحدات", "4 units");
-    const math3 = hasAny(p.academics, "3 יח", "3 وحدات", "3 units");
-    const userMath = math5 ? 5 : math4 ? 4 : math3 ? 3 : null;
-    if (userMath !== null) {
-      if (userMath >= (t.mathReq || 3)) {
-        score += 2;
-        items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> רמת המתמטיקה שלך עומדת בדרישת הסף הבסיסית של רוב המכללות בתחום.`);
-      } else {
-        score += 0.5;
-        items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> שימו לב — ב-${escapeHtml(fieldName)} נדרשות לרוב ${t.mathReq} יח"ל מתמטיקה (יידרש שיפור או מכינה).`);
-      }
-    } else {
-      score += 1;
-      items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> מומלץ לבדוק התאמה מדויקת במחשבון הקבלה של המכללה.`);
-    }
+    const a = p.academics;
+    const math = has(a, "5 יח", "5 وحدات", "5 units") ? 5 : has(a, "4 יח", "4 وحدات", "4 units") ? 4 : has(a, "3 יח", "3 وحدات", "3 units") ? 3 : null;
+    if (math !== null) add("רקע אקדמי", 2, math >= (t.mathReq || 3) ? 1 : 0.25,
+      "רקע המתמטיקה הוא אינדיקציה כללית בלבד. יש לבדוק את תנאי הקבלה המדויקים בכל מוסד.");
   }
-
   if (p.exams) {
-    maxScore += 1;
-    const calc = hasAny(p.exams, "חישוב", "נוסחאות", "לוג", "حسابات", "معادلات", "logic");
-    const read = hasAny(p.exams, "קריאה", "מחקר", "כתיבה", "قراءة", "أبحاث", "reading");
-    const proj = hasAny(p.exams, "פרויקט", "מעשי", "צוות", "مشاريع", "عملية", "hands-on");
-    const hit = (calc && (t.numbers || t.tech)) || (read && t.theoretical) || (proj && t.practical);
-    if (hit) score += 1;
-    items.push(`<strong>סגנון מבחנים (${escapeHtml(p.exams)}):</strong> ${hit ? "מתאים מאוד לאופן ההערכה והלימוד במסלול זה." : "יש לקחת בחשבון שהלימודים משלבים גם סוגי הערכה אחרים."}`);
+    const x = p.exams;
+    const modes = [
+      { hit: has(x, "חישוב", "נוסחאות", "לוג", "حسابات", "معادلات", "logic", "calculations"), match: t.numbers || t.tech },
+      { hit: has(x, "קריאה", "מחקר", "כתיבה", "قراءة", "أبحاث", "reading", "research"), match: t.theoretical },
+      { hit: has(x, "פרויקט", "מעשי", "צוות", "مشاريع", "عملية", "hands-on", "team projects"), match: t.practical }
+    ].filter(v => v.hit);
+    if (modes.length) add("סגנון לימוד", 2, modes.filter(v => v.match).length / modes.length,
+      "נבדקה התאמה כללית בין סגנון הלמידה שבחרת לבין אופי הלימודים בתחום.");
   }
-
   if (p.duration) {
-    maxScore += 2;
-    const wants3 = hasAny(p.duration, "3 שנים", "מהיר", "3 سنوات", "سريع", "3 years", "fast");
-    if (wants3 && !t.shortDegree) {
-      score += 0.5;
-      items.push(`<strong>אורך מסלול (${escapeHtml(p.duration)}):</strong> שימו לב — ההכשרה המלאה ב-${escapeHtml(fieldName)} אורכת יותר מ-3 שנים (${data.duration}).`);
-    } else {
-      score += 2;
-      items.push(`<strong>אורך מסלול (${escapeHtml(p.duration)}):</strong> משך הלימודים מתאים לציפיות הזמן שהגדרת.`);
-    }
+    const wantsFast = has(p.duration, "3 שנים", "מהיר", "3 سنوات", "سريع", "3 years", "fast");
+    const wantsLong = has(p.duration, "ארוך", "שני", "طويل", "ثان", "long", "master");
+    if (wantsFast || wantsLong) add("משך המסלול", 2,
+      wantsFast ? (t.shortDegree ? 1 : 0.2) : 0.85,
+      `משך המסלול המשוער: ${data.duration || "יש לוודא מול המוסד"}.`);
   }
-
   if (p.goals) {
-    maxScore += 2;
-    const wantsStability = hasAny(p.goals, "יציבות", "שכר", "استقرار", "راتب", "stability", "salary");
-    const wantsMeaning = hasAny(p.goals, "שליחות", "עזרה", "משמעות", "رسالة", "مساعدة", "meaning");
-    const hit = (wantsStability && t.stability) || (wantsMeaning && t.people);
-    score += hit ? 2 : 1;
-    items.push(`<strong>עדיפות בקריירה (${escapeHtml(p.goals)}):</strong> ${hit ? "התחום תומך ישירות במטרה המרכזית שציינת." : "כדאי לבחון התמחויות ספציפיות בתוך התחום שמשרתות מטרה זו."}`);
+    const x=p.goals;
+    const goals=[
+      { hit:has(x,"יציבות","שכר","استقرار","راتب","stability","salary"), match:t.stability },
+      { hit:has(x,"שליחות","עזרה","משמעות","رسالة","مساعدة","meaning","helping"), match:t.people },
+      { hit:has(x,"גמישות","איזון","مرونة","توازن","flexibility","balance"), match:t.workFriendly },
+      { hit:has(x,"ניהול","קידום","إدارة","تطور","management","promotion"), match:t.people || t.practical }
+    ].filter(v=>v.hit);
+    if(goals.length) add("עדיפות בקריירה",2,goals.filter(v=>v.match).length/goals.length,
+      "ההערכה מבוססת על העדיפויות שציינת ועל מאפיינים כלליים של התחום.");
   }
-
-  if (p.budget) {
-    maxScore += 2;
-    const needsGov = hasAny(p.budget, "מתוקצב", "אוניברסיט", "مدعوماً", "جامعياً", "subsidized");
-    const needsWork = hasAny(p.budget, "לעבוד", "חלקית", "للعمل", "جزئياً", "work");
-    const notes = [];
-    if (needsGov) notes.push("יש לתת עדיפות למכללות מתוקצבות (כמו MTA, רופין או בראודה) עם שכ\"ל אוניברסיטאי.");
-    if (needsWork && !t.workFriendly) notes.push("שימו לב שהשנה הראשונה אינטנסיבית וקשה לשלב בה עבודה משמעותית.");
-    if (needsWork && t.workFriendly) notes.push("עומס הלימודים מאפשר לרוב לשלב עבודה חלקית בהמשך התואר.");
-    score += (needsWork && !t.workFriendly) ? 1 : 2;
-    items.push(`<strong>תקציב ועבודה (${escapeHtml(p.budget)}):</strong> ${notes.join(" ") || "נשמר גמיש מול אפשרויות המוסדות."}`);
+  if(p.budget) {
+    const needsWork=has(p.budget,"לעבוד","חלקית","للعمل","جزئياً","work part-time");
+    if(needsWork) add("שילוב עבודה ולימודים",1,t.workFriendly ? 1 : 0.3,
+      "כדאי לבדוק את מערכת השעות והאפשרות לשלב עבודה במוסד שבחרת.");
+    else items.push("<strong>תקציב:</strong> יש להשוות שכר לימוד ומלגות בין מוסדות ספציפיים; אין ניקוד אוטומטי ללא נתונים מאומתים.");
   }
-
-  if (p.location) {
-    maxScore += 1;
-    const prefs = parseLocationPrefs(p.location);
-    const collegeCheck = filterCollegesByLocation(data.colleges || [], p.location);
-    if (prefs.closeOnly && data.colleges && data.colleges.length && collegeCheck.visible.length === 0) {
-      items.push(`<strong>מיקום ונסיעה (${escapeHtml(p.location)}):</strong> במאגר הנוכחי לא נמצאה מכללה מתוך הרשימה באזורך הקרוב — בדוק/י מוסדות מקומיים או שקול/י הרחבת טווח נסיעה.`);
-    } else {
-      score += 1;
-      items.push(`<strong>מיקום ונסיעה (${escapeHtml(p.location)}):</strong> ${collegeCheck.note || "מותאם להעדפת המיקום שלך."}`);
-    }
+  if(p.location) {
+    const prefs=parseLocationPrefs(p.location);
+    const filtered=filterCollegesByLocation(data.colleges || [], p.location);
+    if(prefs.closeOnly && prefs.region && (data.colleges || []).length) {
+      add("מיקום לימודים",1,filtered.visible.length ? 1 : 0,
+        filtered.visible.length ? "נמצאו מוסדות במאגר באזור שנבחר; זו אינה רשימה מלאה." : "לא נמצאו מוסדות מהמאגר באזור שבחרת; כדאי לבדוק מוסדות נוספים.");
+    } else items.push("<strong>מיקום:</strong> מומלץ לוודא בפועל את מרחק הנסיעה ואת זמינות המסלול.");
   }
-
-  if (p.prep) {
-    items.push(`<strong>נכונות למכינה (${escapeHtml(p.prep)}):</strong> נלקח בחשבון מול אפשרויות קבלה חלופיות.`);
-  }
-
-  const ratio = maxScore ? Math.round((score / maxScore) * 100) : null;
+  if(p.prep) items.push("<strong>מכינה:</strong> בדוק/י מסלולי קבלה חלופיים מול כל מוסד.");
+  // This is a transparent, heuristic guidance index, not a validated aptitude test.
+  const ratio = possible > 0 ? Math.round(100 * earned / possible) : null;
   return { items, ratio };
 }
 
@@ -862,119 +1402,127 @@ Rules:
   return JSON.parse(text);
 }
 
+function renderAiDna() {
+  const p=state.profile;
+  const answers=[p.tasks,p.exams,p.goals].join(' ').toLowerCase();
+  if(!answers.trim())return '';
+  const specs=[
+    ['think','מספר|דוחות|חישוב|לוג|أرقام|حسابات|logic|numbers|analysis','🔍'],
+    ['tech','קוד|טכנולוג|מערכות|برمجة|تكنولوجيا|coding|tech','💻'],
+    ['people','אנשים|טיפול|חינוך|עזרה|ناس|مساعدة|people|support','🤝'],
+    ['project','ניהול|צוות|פרויקט|إدارة|مشاريع|management|projects','🧭'],
+    ['read','קריאה|מחקר|כתיבה|قراءة|أبحاث|research|reading','📖']
+  ];
+  const rows=specs.map(([key,pattern,icon])=>{
+    const found=pattern.split('|').some(k=>answers.includes(k));
+    const label=l(key);
+    return `<div class="dna-metric"><span>${icon} ${escapeHtml(label)}</span><div class="dna-track" aria-label="${escapeHtml(label)}"><span style="width:${found?100:0}%"></span></div><small>${escapeHtml(l(found?'dnaMention':'dnaNotMention'))}</small></div>`;
+  }).join('');
+  return `<section class="dna-card" dir="${I18N[state.lang].dir}" aria-label="AI DNA"><div class="dna-heading"><span class="dna-glyph">✦</span><div><span class="dna-kicker">PARALLELME · AI DNA</span><h3>${escapeHtml(l('dnaTitle'))}</h3><p>${escapeHtml(l('dnaDesc'))}</p></div></div><div class="dna-grid">${rows}</div></section>`;
+}
+
+function ensureAiDnaStyles() {
+  if(document.getElementById("parallelme-dna-css")) return;
+  const style=document.createElement("style");
+  style.id="parallelme-dna-css";
+  style.textContent=`
+    #step-4 .summary-banner{overflow:hidden}
+    #parallelme-dna-host{display:block;margin:16px 0 22px}
+    .dna-card{margin-top:16px;padding:22px;border:1px solid rgba(237,203,130,.75);border-radius:22px;background:linear-gradient(125deg,rgba(255,255,255,.88),rgba(249,222,179,.54));box-shadow:0 14px 35px rgba(16,62,53,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);direction:inherit}
+    .dna-heading{display:flex;gap:14px;align-items:center;margin-bottom:17px}
+    .dna-glyph{width:52px;height:52px;display:grid;place-items:center;flex-shrink:0;background:#103e35;color:#edcb82;border-radius:17px;font-size:29px;box-shadow:0 8px 20px #103e3525}
+    .dna-kicker{font-size:.7rem;color:#896c3a;font-weight:800;letter-spacing:1.5px}
+    .dna-heading h3{color:#103e35;margin:3px 0;font-size:1.2rem}.dna-heading p{margin:0;color:#78524c;font-size:.83rem}
+    .dna-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .dna-metric{border:1px solid #ead3a8;background:#ffffffa8;padding:13px;border-radius:14px;display:grid;gap:8px;font-weight:700;color:#103e35;font-size:.88rem}
+    .dna-metric small{font-size:.72rem;color:#78524c;font-weight:400}
+    .dna-track{height:7px;border-radius:15px;overflow:hidden;background:#e9ddc5}.dna-track span{display:block;height:100%;background:linear-gradient(90deg,#1a5c4f,#edcb82);border-radius:15px}
+    @media(max-width:680px){.dna-card{padding:14px}.dna-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.dna-track span{transition:none}}
+  `;
+  document.head.appendChild(style);
+}
+
 async function renderComparison() {
   const aName = els.fieldA.value.trim() || "מקצוע ראשון";
   const bName = els.fieldB.value.trim() || "מקצוע שני";
 
+  ensureAiDnaStyles();
+  const dnaMarkup = renderAiDna();
+  let dnaHost = document.getElementById("parallelme-dna-host");
+  if (!dnaHost && els.summaryBanner) {
+    dnaHost = document.createElement("div");
+    dnaHost.id = "parallelme-dna-host";
+    els.summaryBanner.insertAdjacentElement("afterend", dnaHost);
+  }
+  if (dnaHost) dnaHost.innerHTML = dnaMarkup;
   const profileBits = [
-    state.profile.tasks && `משימות: ${state.profile.tasks}`,
-    state.profile.academics && `רקע: ${state.profile.academics}`,
-    state.profile.duration && `משך: ${state.profile.duration}`,
-    state.profile.location && `מיקום: ${state.profile.location}`
+    state.profile.tasks && `${l('tasks')}: ${localAnswer(state.profile.tasks)}`,
+    state.profile.academics && `${l('academics')}: ${localAnswer(state.profile.academics)}`,
+    state.profile.duration && `${l('durationShort')}: ${localAnswer(state.profile.duration)}`,
+    state.profile.location && `${l('location')}: ${localAnswer(state.profile.location)}`
   ].filter(Boolean);
-
-  if (getGeminiKey()) {
-    els.summaryBanner.innerHTML = "🤖 מנתח את שני התחומים בזמן אמת עם <strong>Gemini AI</strong> לפי 8 התשובות שלך...";
-    els.comparisonCards.innerHTML = "";
-    try {
-      const ai = await fetchGeminiComparison(aName, bName);
-      if (ai && ai.fieldA && ai.fieldB) {
-        state.aiResult = { aName, bName, ...ai };
-        els.summaryBanner.innerHTML = `🤖 <strong>ניתוח חי מ-Gemini AI:</strong> ${escapeHtml(ai.summaryLead || "")}`;
-        els.comparisonCards.innerHTML = [
-          renderCompareCard(aName, ai.fieldA, { ratio: ai.fieldA.fitRatio, items: (ai.fieldA.fitPoints || []).map(escapeHtml) }, "a", true),
-          renderCompareCard(bName, ai.fieldB, { ratio: ai.fieldB.fitRatio, items: (ai.fieldB.fitPoints || []).map(escapeHtml) }, "b", true)
-        ].join("");
-        return;
+  if(getGeminiKey()){
+    els.summaryBanner.innerHTML=escapeHtml(l('analyzing'));
+    els.comparisonCards.innerHTML='';
+    try{
+      const ai=await fetchGeminiComparison(aName,bName);
+      if(ai && ai.fieldA && ai.fieldB){
+        state.aiResult={aName,bName,...ai};
+        els.summaryBanner.innerHTML=`🤖 <strong>${escapeHtml(l('live'))}:</strong> ${escapeHtml(ai.summaryLead||'')}`;
+        els.comparisonCards.innerHTML=[
+          renderCompareCard(localFieldName(aName),ai.fieldA,{ratio:ai.fieldA.fitRatio,items:ai.fieldA.fitPoints||[]},'a',true),
+          renderCompareCard(localFieldName(bName),ai.fieldB,{ratio:ai.fieldB.fitRatio,items:ai.fieldB.fitPoints||[]},'b',true)
+        ].join('');return;
       }
-    } catch (err) {
-      els.summaryBanner.innerHTML = `⚠️ לא ניתן היה להתחבר ל-Gemini AI (${escapeHtml(err.message)}) — מוצגת השוואה מהמאגר המקומי.`;
+    }catch(err){els.summaryBanner.textContent=`${l('fallback')} (${err.message})`;}
+  }
+  state.aiResult=null;
+  const aData=getFieldData(aName),bData=getFieldData(bName);
+  const aFit=analyzeProfileFit(aName,aData),bFit=analyzeProfileFit(bName,bData);
+  let lead='';
+  if(aFit.ratio!=null && bFit.ratio!=null){
+    if(aFit.ratio===bFit.ratio)lead=`${l('similar')} (${aFit.ratio}%).`;
+    else {
+      const winner=aFit.ratio>bFit.ratio ? aName : bName;
+      const loser=aFit.ratio>bFit.ratio ? bName : aName;
+      const win=Math.max(aFit.ratio,bFit.ratio),lose=Math.min(aFit.ratio,bFit.ratio);
+      lead=`${localFieldName(winner)} (${win}%) ${l('better')} ${localFieldName(loser)} (${lose}%).`;
     }
   }
+  els.summaryBanner.textContent=profileBits.length ? `${l('profile')}: ${profileBits.join(' | ')}. ${lead}` : l('general');
+  els.comparisonCards.innerHTML=[
+    renderCompareCard(localFieldName(aName),localData(aName,aData),aFit,'a',false),
+    renderCompareCard(localFieldName(bName),localData(bName,bData),bFit,'b',false)
+  ].join('');
+}
 
-  state.aiResult = null;
-  const aData = getFieldData(aName);
-  const bData = getFieldData(bName);
-  const aFit = analyzeProfileFit(aName, aData);
-  const bFit = analyzeProfileFit(bName, bData);
 
-  let leadText = "";
-  if (aFit.ratio !== null && bFit.ratio !== null) {
-    if (aFit.ratio > bFit.ratio) {
-      leadText = ` — לפי הפרופיל שהזנת, <strong>${escapeHtml(aName)}</strong> (${aFit.ratio}%) מציג התאמה גבוהה יותר מ-<strong>${escapeHtml(bName)}</strong> (${bFit.ratio}%).`;
-    } else if (bFit.ratio > aFit.ratio) {
-      leadText = ` — לפי הפרופיל שהזנת, <strong>${escapeHtml(bName)}</strong> (${bFit.ratio}%) מציג התאמה גבוהה יותר מ-<strong>${escapeHtml(aName)}</strong> (${aFit.ratio}%).`;
-    } else {
-      leadText = ` — שני התחומים מציגים התאמה דומה (${aFit.ratio}%) לפרופיל שהזנת.`;
-    }
+function renderCompareCard(name,d,fit,variant,fromAi=false){
+  const result=fromAi?{visible:d.colleges||[],note:''}:filterCollegesByLocation(d.colleges||[],state.profile.location);
+  const safe=v=>escapeHtml(v==null?'':String(v));
+  const list=a=>'<ul>'+((Array.isArray(a)?a:[]).map(v=>'<li>'+safe(v).replaceAll('&lt;strong&gt;','<strong>').replaceAll('&lt;/strong&gt;','</strong>')+'</li>').join(''))+'</ul>';
+  const sec=(k,icon,content,opened=false)=>`<details class="luxury-section" ${opened?'open':''}><summary><span>${icon} ${safe(l(k))}</span><span class="luxury-arrow">⌄</span></summary><div class="luxury-content">${content}</div></details>`;
+  const line=(k,v)=>`<div class="luxury-info-line"><strong>${safe(l(k))}</strong><p>${safe(v)||safe(l('noData'))}</p></div>`;
+  const colleges=result.visible.map(c=>`<details class="luxury-college"><summary>🎓 ${safe(c.name)} — ${safe(c.city)}</summary><div class="luxury-content">${line('type',c.type)}${line('admission',c.admission)}${line('tuition',c.tuition)}${line('source',c.source)}</div></details>`).join('');
+  let personal=fit.items||[];
+  if(state.lang!=='he' && !fromAi){
+    personal=[state.lang==='ar'?'المؤشر التقريبي مبني على إجاباتك عن الاهتمامات والمهارات والقيود. وهو ليس اختبار قبول أو تقييمًا نفسيًا.':'The estimated index reflects your reported interests and constraints. It is not an admission prediction or psychological assessment.'];
   }
-
-  els.summaryBanner.innerHTML = profileBits.length
-    ? `מבוסס על הפרופיל שאישרת (${escapeHtml(profileBits.join(" | "))})${leadText}`
-    : "לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית.";
-
-  els.comparisonCards.innerHTML = [
-    renderCompareCard(aName, aData, aFit, "a", false),
-    renderCompareCard(bName, bData, bFit, "b", false)
-  ].join("");
+  return `<article class="result-card luxury-card ${variant}" dir="${I18N[state.lang].dir}"><div class="luxury-card-header"><span class="luxury-eyebrow">PARALLELME · FIELD ${variant.toUpperCase()}</span><h3>${safe(name)}</h3>${fit.ratio!=null?`<span class="luxury-fit">✦ ${safe(l('approxFit'))}: ${safe(fit.ratio)}%</span>`:''}</div>
+  ${sec('study','📚',line('duration',d.duration)+line('curriculum',d.curriculum)+line('workload',d.workload),true)}
+  ${sec('costs','💰',line('costsLabel',d.costs))}
+  ${sec('career','💼',line('careers',d.careers)+line('jobLocation',d.jobLocationNote))}
+  ${sec('personal','🧬',personal.length?list(personal):`<p>${safe(l('noAnswers'))}</p>`)}
+  ${sec('pros','✨',list(d.pros))}${sec('challenges','⚡',list(d.challenges))}${sec('questions','🔍',list(d.checkQuestions))}
+  ${(d.colleges||[]).length?sec('colleges','🏛️',colleges||`<p>${safe(l('noColleges'))}</p>`):''}</article>`;
 }
-
-function renderCompareCard(name, d, fit, variant, fromAi = false) {
-  const collegeResult = fromAi
-    ? { visible: d.colleges || [], note: "" }
-    : filterCollegesByLocation(d.colleges || [], state.profile.location);
-  return `
-    <article class="result-card ${variant}">
-      <h3>${escapeHtml(name)} ${fit.ratio !== null ? `<span class="college-badge">התאמה לפרופיל: ${fit.ratio}%</span>` : ""}</h3>
-      <ul class="meta-list">
-        <li><strong>משך לימודים:</strong> ${escapeHtml(d.duration)}</li>
-        <li><strong>תוכני לימוד:</strong> ${escapeHtml(d.curriculum)}</li>
-        <li><strong>עומס צפוי:</strong> ${escapeHtml(d.workload)}</li>
-        <li><strong>עלויות ומידע אמין:</strong> ${escapeHtml(d.costs)}</li>
-        <li><strong>אפשרויות המשך ועבודה:</strong> ${escapeHtml(d.careers)}</li>
-        <li><strong>פיזור משרות בארץ (מיקום עבודה):</strong> ${escapeHtml(d.jobLocationNote)}</li>
-      </ul>
-      <div class="sub-block">
-        <h4>התאמה אישית לפי התשובות שלך</h4>
-        ${fit.items.length
-          ? `<ul>${fit.items.map((x) => `<li>${x}</li>`).join("")}</ul>`
-          : `<p class="muted">לא מולאו תשובות בשלב ההיכרות — ניתן לחזור לשלב 1 או 2 כדי לקבל ניתוח אישי.</p>`}
-      </div>
-      <div class="sub-block">
-        <h4>יתרונות בולטים</h4>
-        <ul>${d.pros.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="sub-block">
-        <h4>אתגרים שכדאי להכיר</h4>
-        <ul>${d.challenges.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="sub-block">
-        <h4>שאלות שכדאי לבדוק</h4>
-        <ul>${d.checkQuestions.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-      </div>
-      ${d.colleges && d.colleges.length ? `
-      <div class="sub-block">
-        <h4>מכללות מתאימות (מקורות רשמיים)</h4>
-        ${collegeResult.note ? `<p class="muted">${escapeHtml(collegeResult.note)}</p>` : ""}
-        ${collegeResult.visible.length ? `
-        <div class="college-list">
-          ${collegeResult.visible.map((c) => `
-            <div class="college-item">
-              <div class="college-item-header">
-                <span>${escapeHtml(c.name)} (${escapeHtml(c.city || "")})</span>
-                <span class="college-badge">${escapeHtml(c.type)}</span>
-              </div>
-              <div><strong>תנאי קבלה:</strong> ${escapeHtml(c.admission)}</div>
-              <div><strong>שכר לימוד:</strong> ${escapeHtml(c.tuition)}</div>
-              <div class="muted"><strong>מקור רשמי:</strong> ${escapeHtml(c.source)}</div>
-            </div>
-          `).join("")}
-        </div>` : `<p class="muted">לא נמצאו מכללות מהמאגר באזור זה — ניתן לשנות בשלב 2 ל"מוכן לנסוע/לעבור" כדי לראות גם מכללות רחוקות.</p>`}
-      </div>` : ""}
-    </article>
-  `;
+function localTimeline(name, original, mode){
+  if(state.lang==='he') return original;
+  const row=FUTURE_TRANSLATIONS[name]?.[state.lang]?.[mode==='studentDay'?0:1];
+  if(!row) return original.map(item=>({...item,text:l('noTranslation')}));
+  return original.map((item,i)=>({...item,text:row[i] || l('noTranslation')}));
 }
-
 function renderFutures() {
   const aName = els.fieldA.value.trim() || "מקצוע ראשון";
   const bName = els.fieldB.value.trim() || "מקצוע שני";
@@ -984,14 +1532,14 @@ function renderFutures() {
   const key = state.careerMode === "student" ? "studentDay" : "careerDay";
 
   els.futuresGrid.innerHTML = [
-    renderFutureCard(aName, aData[key] || [], "a"),
-    renderFutureCard(bName, bData[key] || [], "b")
+    renderFutureCard(localFieldName(aName), localTimeline(aName, aData[key] || [],key), "a"),
+    renderFutureCard(localFieldName(bName), localTimeline(bName, bData[key] || [],key), "b")
   ].join("");
 
   els.futuresGrid.querySelectorAll(".future-video-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetName = btn.dataset.field;
-      const targetData = targetName === aName ? aData : bData;
+      const targetData = btn.closest(".result-card")?.classList.contains("a") ? aData : bData;
       openAiVideoForField(targetName, targetData);
     });
   });
@@ -1070,7 +1618,7 @@ els.nextQBtn.addEventListener("click", () => {
 els.voiceBtn.addEventListener("click", () => {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
-    alert("קלט קולי אינו נתמך בדפדפן זה. ניתן להקליד או לבחור מהתגיות.");
+    alert(state.lang === "ar" ? "الإدخال الصوتي غير مدعوم في هذا المتصفح، يمكنك الكتابة." : state.lang === "en" ? "Voice input is unavailable in this browser; please type instead." : "קלט קולי אינו נתמך בדפדפן זה. ניתן להקליד או לבחור מהתגיות.");
     return;
   }
   const recognition = new SpeechRecognition();
@@ -1089,7 +1637,7 @@ document.getElementById("clear-profile-btn").addEventListener("click", () => {
 });
 document.getElementById("save-profile-btn").addEventListener("click", () => {
   if (!els.consentCheck.checked) {
-    alert("יש לאשר שימוש בנתונים לפני השמירה.");
+    alert(state.lang === "ar" ? "يجب الموافقة على استخدام البيانات قبل حفظ الملف." : state.lang === "en" ? "Please consent to using your data before saving." : "יש לאשר שימוש בנתונים לפני השמירה.");
     return;
   }
   syncInputsToProfile();
@@ -1242,6 +1790,8 @@ let videoState = {
   voiceEnabled: true,
   rafId: null,
   avatarImg: null,
+  characterChoice: "female",
+  temporaryPhoto: null,
   sceneImages: {}
 };
 
@@ -1298,6 +1848,10 @@ function speakScene(text) {
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = state.lang === "ar" ? "ar-SA" : state.lang === "en" ? "en-US" : "he-IL";
+  const allVoices = window.speechSynthesis.getVoices();
+  const languagePrefix = utter.lang.slice(0, 2).toLowerCase();
+  const matchingVoices = allVoices.filter(v => v.lang.toLowerCase().startsWith(languagePrefix));
+  if (matchingVoices.length) utter.voice = matchingVoices[0];
   utter.rate = 0.96;
   utter.onend = () => { videoState.speechDone = true; };
   utter.onerror = () => { videoState.speechDone = true; };
@@ -1468,90 +2022,32 @@ Return ONLY JSON array of 6 objects: [{"theme":"wakeup|study|friends_coffee|work
     }
   }
 
-  if (lang === "ar") {
-    return [
-      {
-        theme: "wakeup",
-        time: "07:00",
-        title: "الاستيقاظ صباحاً — بداية يوم دراسي",
-        narration: `يرن المنبه مع شمس الصباح، فيقوم ${displayName} من السرير بنشاط ويتجهز للذهاب إلى الجامعة في مسار ${fieldName}.`
-      },
-      {
-        theme: "study",
-        time: "09:30",
-        title: `في المحاضرة — دراسة ${fieldName}`,
-        badges: details.courseList,
-        narration: `في قاعة المحاضرات يتعلم ${displayName} مواد مثل ${details.courses}، مع ${details.heavyStudy ? "عبء دراسي مكثف ومشاريع تتطلب تركيزاً يومياً" : "توازن جيد بين المحاضرات والقراءات"}.`
-      },
-      {
-        theme: "friends_coffee",
-        time: "11:15",
-        title: "استراحة القهوة مع الأصدقاء",
-        narration: `بين المحاضرات يلتقي ${displayName} مع أصدقائه في ساحة الجامعة ليشربوا القهوة معاً، يتبادلون الحديث ويستعدون لبقية اليوم.`
-      },
-      {
-        theme: "work_morning",
-        time: "08:00",
-        timeJump: `بعد ${details.years}...`,
-        title: `بعد ${details.years} — صباح في الطريق إلى العمل`,
-        narration: `بعد ${details.years} والتخرج، يستيقظ ${displayName} صباحاً بطاقة جديدة، يجهز حقيبته وينطلق نحو مكان عمله.`
-      },
-      {
-        theme: "work_coffee",
-        time: "10:30",
-        title: "في العمل مع فنجان القهوة",
-        narration: `في المكتب مع فنجان القهوة الدافئ، يركز ${displayName} على ${details.computerWork} وسط ${details.officeVibe}.`
-      },
-      {
-        theme: "evening",
-        time: details.homeTime,
-        title: "العودة إلى البيت مساءً",
-        narration: `قرابة الساعة ${details.homeTime} ينتهي يوم العمل، ليعود ${displayName} إلى البيت لأجواء دافئة ووقت هادئ مع العائلة.`
-      }
+  if(state.lang!=='he') {
+    const ar=state.lang==='ar';
+    const translated=localFieldName(fieldName);
+    const timeline=FUTURE_TRANSLATIONS[fieldName]?.[state.lang];
+    const studying=timeline?.[0] || (ar?['محاضرات ومختبرات','تدريبات جامعية','مراجعة الدروس']:['Lectures and labs','Campus tutorials','Study and review']);
+    const working=timeline?.[1] || (ar?['بداية العمل','مهام العمل','إنهاء اليوم']:['Starting work','Professional tasks','Finishing the day']);
+    const titles=ar?['صباح يوم دراسي','في الحرم الجامعي','نهاية يوم الدراسة','بداية الحياة المهنية','يوم عمل في التخصص','العودة إلى البيت']:
+      ['A student morning','On campus','End of the study day','Starting a career','A day at work','Returning home'];
+    const narrations=ar?[
+      `يبدأ ${displayName} صباحه ويستعد لرحلة تعلّم ${translated}، مع وقت للفطور والاستعداد للمحاضرات.`,
+      `يوم جامعي يجمع المحاضرات والتدريبات. ${studying[0]}، ثم ${studying[1]}.`,
+      `تنتهي الدراسة مع مراجعة للمادة: ${studying[2]}. هذا مثال توضيحي يختلف حسب جدول الطالب.`,
+      `بعد إكمال متطلبات التأهيل اللازمة، يبدأ ${displayName} مساره المهني في مجال ${translated}.`,
+      `في العمل يشارك في ${working[0]} و${working[1]}. تختلف المهام حسب الوظيفة والخبرة.`,
+      `بعد يوم العمل يحاول تخصيص وقت للراحة والعائلة؛ هذا سيناريو افتراضي وليس توقعًا مضمونًا.`
+    ]:[
+      `${displayName} starts the morning and prepares for a day of studying ${translated}.`,
+      `A day of lectures and tutorials: ${studying[0]}, then ${studying[1]}.`,
+      `The study day ends with ${studying[2]}. This is illustrative; actual schedules vary.`,
+      `After completing the necessary qualifications, ${displayName} begins a career in ${translated}.`,
+      `Work involves ${working[0]} and ${working[1]}. Duties vary by role and experience.`,
+      `After work, there is time for rest and family. This is an illustration, not a guaranteed prediction.`
     ];
-  }
-
-  if (lang === "en") {
-    return [
-      {
-        theme: "wakeup",
-        time: "07:00",
-        title: "Waking Up — Start of a Student Day",
-        narration: `As morning sunlight fills the room, ${displayName} gets out of bed, stretches, and gets ready to head to university for ${fieldName}.`
-      },
-      {
-        theme: "study",
-        time: "09:30",
-        title: `At University — Studying ${fieldName}`,
-        badges: details.courseList,
-        narration: `In class, ${displayName} dives into ${details.courses}, handling ${details.heavyStudy ? "a demanding workload of labs and assignments" : "a steady balance of lectures and readings"}.`
-      },
-      {
-        theme: "friends_coffee",
-        time: "11:15",
-        title: "Coffee Break with Friends",
-        narration: `Between lectures, ${displayName} meets up with friends at the campus cafe to grab coffee, laugh, and recharge together.`
-      },
-      {
-        theme: "work_morning",
-        time: "08:00",
-        timeJump: `After ${details.years}...`,
-        title: `After ${details.years} — Heading to Work`,
-        narration: `After ${details.years} of studying, ${displayName} wakes up in the morning as a graduate and heads out to start the workday.`
-      },
-      {
-        theme: "work_coffee",
-        time: "10:30",
-        title: "At Work with Morning Coffee",
-        narration: `At the desk with a warm cup of coffee, ${displayName} focuses on ${details.computerWork} in ${details.officeVibe}.`
-      },
-      {
-        theme: "evening",
-        time: details.homeTime,
-        title: "Returning Home in the Evening",
-        narration: `Around ${details.homeTime}, ${displayName} wraps up the workday and returns home for a cozy, relaxing evening.`
-      }
-    ];
+    const themes=['home','campus','evening','home','work','evening'];
+    const times=['07:30','10:30','18:00','08:00','13:30','19:00'];
+    return themes.map((theme,i)=>({theme,time:times[i],title:titles[i],narration:narrations[i]}));
   }
 
   return [
@@ -1762,13 +2258,10 @@ function drawSceneFrame(scene, progress, elapsedSec) {
   } else {
     videoCtx.fillStyle = "#3730a3";
     videoCtx.fillRect(badgeX - badgeR, badgeY - badgeR, badgeR * 2, badgeR * 2);
-    videoCtx.fillStyle = "#e0e7ff";
-    videoCtx.beginPath();
-    videoCtx.arc(badgeX, badgeY - 8, 11, 0, Math.PI * 2);
-    videoCtx.fill();
-    videoCtx.beginPath();
-    videoCtx.arc(badgeX, badgeY + 24, 20, Math.PI, 0);
-    videoCtx.fill();
+    videoCtx.textAlign = "center";
+    videoCtx.textBaseline = "middle";
+    videoCtx.font = "32px Segoe UI Emoji, Apple Color Emoji, sans-serif";
+    videoCtx.fillText(videoState.characterChoice === "male" ? "👨" : "👩", badgeX, badgeY);
   }
   videoCtx.restore();
 
@@ -1855,48 +2348,168 @@ function videoTick(now) {
   videoState.rafId = requestAnimationFrame(videoTick);
 }
 
-function toggleVideoPlayPause() {
-  if (!videoState.scenes.length) return;
-  if (videoState.playing) {
-    stopVideoPlayback(false);
-  } else {
-    const atEnd = videoState.sceneIndex >= videoState.scenes.length - 1 && videoState.pausedElapsedMs === 0 && Number(videoSeekBar?.value || 0) >= 595;
-    if (atEnd) videoState.sceneIndex = 0;
-    videoState.playing = true;
-    startCurrentScene(performance.now(), videoState.pausedElapsedMs);
-    videoState.rafId = requestAnimationFrame(videoTick);
+// Character selection is intentionally limited to the video experience.
+// It does not change any of the eight questions, saved interests, or chosen fields.
+const videoCharacterStrings = {
+  ar: {
+    heading:"مين بدك يكون بطل المحاكاة؟",
+    note:"التخصص مأخوذ تلقائيًا من المقارنة، والصوت حسب لغة الموقع.",
+    female:"👩 بنت", male:"👨 ولد", photo:"📷 استخدم صورتي",
+    choose:"اختار صورة من الجهاز", ready:"الصورة جاهزة للمعاينة",
+    privacy:"الصورة اختيارية وتُستخدم محليًا في معاينة الفيديو الحالية. لا يتم رفعها إلى خادم من هذا الخيار.",
+    start:"▶️ ابدأ المحاكاة", invalid:"اختار صورة بصيغة JPG أو PNG أو WebP (حتى 5 MB).",
+    status:"حضّرنا محاكاة توضيحية حسب اختياراتك. هذه صور متحركة بشكل بسيط وليست فيديو AI واقعيًا بعد.",
+    withPhoto:"تم إدخال صورتك في إطار داخل المشاهد، وليس تبديل وجه الممثل."
+  },
+  he: {
+    heading:"מי יופיע בהדמיית העתיד?",
+    note:"תחום הלימוד מגיע מההשוואה שבחרת, והקריינות בשפת האתר.",
+    female:"👩 אישה", male:"👨 גבר", photo:"📷 להשתמש בתמונה שלי",
+    choose:"בחר/י תמונה מהמכשיר", ready:"התמונה מוכנה לתצוגה",
+    privacy:"התמונה אופציונלית ומשמשת מקומית בתצוגת הווידאו הנוכחית. היא לא נשלחת לשרת דרך אפשרות זו.",
+    start:"▶️ התחלת הדמיה", invalid:"יש לבחור JPG, PNG או WebP עד 5MB.",
+    status:"ההדמיה מבוססת על הבחירות שלך. כרגע מוצגות תמונות עם תנועה פשוטה, לא וידאו AI מציאותי.",
+    withPhoto:"התמונה משולבת בתגית בפריים; אין החלפת פנים בסרטון."
+  },
+  en: {
+    heading:"Who should appear in your future simulation?",
+    note:"The field comes from your comparison; narration uses your site language.",
+    female:"👩 Woman", male:"👨 Man", photo:"📷 Use my own photo",
+    choose:"Select an image from your device", ready:"Photo ready for preview",
+    privacy:"Photo is optional and used locally for the current video preview. It is not uploaded to a server by this option.",
+    start:"▶️ Start simulation", invalid:"Select JPG, PNG or WebP, up to 5 MB.",
+    status:"This illustration uses your previous choices. It still uses gently animated images, not photorealistic AI video.",
+    withPhoto:"Your picture is shown in a small frame; no face replacement is performed."
   }
+};
+let selectedVideoField = null;
+let activeVideoRequest = 0;
+
+function mountVideoCharacterSelector() {
+  let picker = document.getElementById("parallelme-video-character-picker");
+  if (picker) return picker;
+  picker = document.createElement("section");
+  picker.id = "parallelme-video-character-picker";
+  picker.style.cssText = "border:1px solid #d3aa63;border-radius:18px;padding:18px;margin:12px 0;background:#fffaf0;color:#123b32";
+  const header = videoModal.querySelector(".modal-header");
+  header.insertAdjacentElement("afterend", picker);
+  return picker;
 }
-
-async function openAiVideoForField(fieldName, data) {
-  stopVideoPlayback(true);
-  document.getElementById("video-modal-title").textContent = `🎬 סרטון AI — ${fieldName}`;
-  videoStatusText.textContent = "מייצר תסריט אישי וממחיש את המסלול עם הפרופיל שלך...";
-  videoCaptionBox.textContent = "";
-  if (videoSeekBar) videoSeekBar.value = 0;
+function showVideoCharacterPicker(fieldName, data) {
+  stopVideoPlayback();
+  ++activeVideoRequest;
+  selectedVideoField = { fieldName, data };
+  videoState.temporaryPhoto = null;
+  videoState.avatarImg = null;
+  videoState.scenes = [];
+  videoState.characterChoice = "female";
+  const t = videoCharacterStrings[state.lang] || videoCharacterStrings.he;
+  const picker = mountVideoCharacterSelector();
+  picker.hidden = false;
+  const safeField = escapeHtml(localFieldName(fieldName));
+  picker.innerHTML = `
+    <h3 style="margin:0 0 8px;font-size:1.25rem">${t.heading}</h3>
+    <p style="margin:0 0 14px;font-size:.9rem">${t.note} <strong>${safeField}</strong></p>
+    <div style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px">
+      <label style="cursor:pointer;padding:10px;border:1px solid #d3aa63;border-radius:13px">
+        <input type="radio" name="pm-video-character" value="female" checked> ${t.female}
+      </label>
+      <label style="cursor:pointer;padding:10px;border:1px solid #d3aa63;border-radius:13px">
+        <input type="radio" name="pm-video-character" value="male"> ${t.male}
+      </label>
+      <label style="cursor:pointer;padding:10px;border:1px solid #d3aa63;border-radius:13px">
+        <input type="radio" name="pm-video-character" value="photo"> ${t.photo}
+      </label>
+    </div>
+    <div id="pm-video-photo-area" hidden style="margin-bottom:12px">
+      <label style="display:block;margin-bottom:8px">${t.choose}</label>
+      <input type="file" accept="image/jpeg,image/png,image/webp" id="pm-video-photo-input">
+      <img id="pm-video-photo-preview" alt="" hidden style="width:80px;height:80px;object-fit:cover;border-radius:14px;display:block;margin-top:8px">
+      <p style="font-size:.8rem;line-height:1.5">${t.privacy}</p>
+    </div>
+    <button type="button" class="btn primary" id="pm-video-start">${t.start}</button>`;
+  picker.querySelectorAll('input[name="pm-video-character"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+      videoState.characterChoice = radio.value;
+      picker.querySelector("#pm-video-photo-area").hidden = radio.value !== "photo";
+    });
+  });
+  const photoInput = picker.querySelector("#pm-video-photo-input");
+  photoInput.addEventListener("change", () => {
+    const file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      photoInput.value = "";
+      alert(t.invalid);
+      return;
+    }
+    const fr = new FileReader();
+    fr.onload = () => {
+      videoState.temporaryPhoto = String(fr.result || "");
+      const preview = picker.querySelector("#pm-video-photo-preview");
+      preview.src = videoState.temporaryPhoto;
+      preview.hidden = false;
+    };
+    fr.readAsDataURL(file);
+  });
+  picker.querySelector("#pm-video-start").addEventListener("click", () => {
+    if (videoState.characterChoice === "photo" && !videoState.temporaryPhoto) {
+      photoInput.focus();
+      return;
+    }
+    picker.hidden = true;
+    beginVideoSimulation(selectedVideoField.fieldName, selectedVideoField.data);
+  });
+  const stage = videoModal.querySelector(".video-stage");
+  const controls = videoModal.querySelector(".video-controls");
+  if (stage) stage.hidden = true;
+  if (controls) controls.hidden = true;
+  videoCaptionBox.hidden = true;
+  videoStatusText.textContent = "";
+  document.getElementById("video-modal-title").textContent =
+    `🎬 ${state.lang === "ar" ? "مستقبلك المحتمل" : state.lang === "en" ? "Your possible future" : "העתיד האפשרי שלך"} — ${localFieldName(fieldName)}`;
   videoModal.hidden = false;
-
+}
+async function beginVideoSimulation(fieldName, data) {
+  const ticket = ++activeVideoRequest;
+  const t = videoCharacterStrings[state.lang] || videoCharacterStrings.he;
+  const stage = videoModal.querySelector(".video-stage");
+  const controls = videoModal.querySelector(".video-controls");
+  if (stage) stage.hidden = false;
+  if (controls) controls.hidden = false;
+  videoCaptionBox.hidden = false;
+  videoStatusText.textContent = t.status;
   await loadSceneImages();
-  if (state.profile.avatarDataUrl) {
+  if (ticket !== activeVideoRequest || videoModal.hidden) return;
+  const photoUrl = videoState.characterChoice === "photo" ? videoState.temporaryPhoto : null;
+  if (photoUrl) {
     const img = new Image();
-    img.src = state.profile.avatarDataUrl;
-    await new Promise((res) => { img.onload = res; img.onerror = res; });
-    videoState.avatarImg = img;
+    img.src = photoUrl;
+    await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+    if (ticket !== activeVideoRequest || videoModal.hidden) return;
+    videoState.avatarImg = img.complete && img.naturalWidth > 0 ? img : null;
   } else {
     videoState.avatarImg = null;
   }
-
-  videoState.scenes = await generateVideoScenes(fieldName, data);
-  videoStatusText.textContent = state.profile.avatarDataUrl
-    ? "הסרטון מוכן! התמונה האישית שלך משולבת בסצנות."
-    : "הסרטון מוכן! (להוספת תמונה אישית משלך בסרטון, העלה/י תמונה ב-⚙️ הגדרות ← פרופיל אישי).";
+  const scenes = await generateVideoScenes(fieldName, data);
+  if (ticket !== activeVideoRequest || videoModal.hidden) return;
+  videoState.scenes = scenes;
+  if (photoUrl) videoStatusText.textContent = t.withPhoto;
   videoState.sceneIndex = 0;
   videoState.playing = true;
   startCurrentScene(performance.now(), 0);
   videoState.rafId = requestAnimationFrame(videoTick);
 }
+// Keep the original invocation used by the comparison and futures cards.
+function openAiVideoForField(fieldName, data) {
+  showVideoCharacterPicker(fieldName, data);
+}
 
 document.getElementById("close-video-modal").addEventListener("click", () => {
+  ++activeVideoRequest;
+  stopVideoPlayback();
+  videoState.temporaryPhoto = null;
+  videoState.avatarImg = null;
   stopVideoPlayback(true);
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   videoStage?.classList.remove("expanded");
@@ -1932,6 +2545,7 @@ videoSeekBar?.addEventListener("input", () => {
 function toggleVideoVoice() {
   videoState.voiceEnabled = !videoState.voiceEnabled;
   if (!videoState.voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+  document.getElementById("video-voice-btn").textContent = videoState.voiceEnabled ? (state.lang==="ar"?"🔊 تعليق صوتي":state.lang==="en"?"🔊 Narration":"🔊 קריינות") : (state.lang==="ar"?"🔇 صامت":state.lang==="en"?"🔇 Muted":"🔇 מושתק");
   document.getElementById("video-voice-btn").textContent = videoState.voiceEnabled ? "🔊 קריינות" : "🔇 מושתק";
   if (videoBarVoiceBtn) videoBarVoiceBtn.textContent = videoState.voiceEnabled ? "🔊" : "🔇";
 }
@@ -1956,7 +2570,7 @@ videoFullscreenBtn?.addEventListener("click", () => {
 
 document.getElementById("video-download-btn").addEventListener("click", () => {
   if (!videoCanvas.captureStream || typeof MediaRecorder === "undefined") {
-    alert("הורדת וידאו אינה נתמכת בדפדפן זה.");
+    alert(state.lang === "ar" ? "تنزيل الفيديو غير مدعوم في هذا المتصفح." : state.lang === "en" ? "Video download is not supported in this browser." : "הורדת וידאו אינה נתמכת בדפדפן זה.");
     return;
   }
   const stream = videoCanvas.captureStream(30);
@@ -1980,3 +2594,209 @@ document.getElementById("video-download-btn").addEventListener("click", () => {
   recorder.start();
   setTimeout(() => { if (recorder.state === "recording") recorder.stop(); }, 6000);
 });
+
+/* ParallelMe video: realistic stock-footage preview
+   This version uses pre-recorded third-party videos, not identity-consistent AI video.
+   No photo is sent to any video service. */
+(function () {
+  'use strict';
+  const COPY = {
+    ar: {
+      preparing: 'عم نجهّز مشاهد متحركة مناسبة للتخصص...', note: 'مشاهد تمثيلية حقيقية — مش فيديو مولّد لشكلك الشخصي.',
+      source: 'مصدر الفيديو الأصلي', unavailable: 'المقطع الخارجي ما اشتغل على جهازك. تقدري تفتحي مصدره أو تختاري فيديو من الجهاز.',
+      upload: '📁 اختاري فيديو من جهازك', replay: '↻ إعادة تشغيل المحاكاة', done: 'خلصت المحاكاة التوضيحية.',
+      download: 'تنزيل نسخة كاملة مع الصوت غير متوفر بعد. التسجيل القديم كان للصور الثابتة، لذلك أوقفناه مؤقتًا.',
+      privacy: 'الصورة اللي رفعتيها بتظهر كمعاينة صغيرة فقط، وما بنرسلها لخدمة الفيديو.'
+    },
+    he: {
+      preparing: 'מכינים קטעי וידאו מצולמים לתחום הלימוד...', note: 'קטעי וידאו אמיתיים להמחשה — לא וידאו שנוצר עם פניך.',
+      source: 'מקור סרטון הווידאו', unavailable: 'לא הצלחנו לנגן את הקטע החיצוני. אפשר לפתוח את המקור או לבחור וידאו מהמכשיר.',
+      upload: '📁 בחירת וידאו מהמכשיר', replay: '↻ הפעלה מחדש', done: 'ההדמיה להמחשה הסתיימה.',
+      download: 'הורדת וידאו עם קריינות אינה זמינה עדיין; ההקלטה הקודמת כללה תמונות בלבד והושבתה זמנית.',
+      privacy: 'התמונה שהעלית מוצגת רק כתצוגה קטנה ולא נשלחת לשירות וידאו.'
+    },
+    en: {
+      preparing: 'Preparing real moving footage for your field...', note: 'Real filmed illustrative clips — not a generated video of your face.',
+      source: 'Original footage source', unavailable: 'Could not play the external clip. Open its source or choose a video from your device.',
+      upload: '📁 Select a video from your device', replay: '↻ Replay simulation', done: 'Your illustrative preview has ended.',
+      download: 'Downloading a completed film with narration is not available yet. The old still-image recorder is temporarily disabled.',
+      privacy: 'Your uploaded picture is shown as a thumbnail only and is never sent to a video service.'
+    }
+  };
+  // Confirmed Pexels stock-video *page* IDs. The download endpoint may block hotlinking,
+  // in which case users see a truthful message and working source/upload controls.
+  const LIBRARY = {
+    study: { female: 5676169, male: 5676120 },
+    medicine: { female: 6010763, male: 8413486 },
+    office: { female: 7165688, male: 7651605 },
+    technology: { female: 8145102, male: 4170233 },
+    general: { female: 8141175, male: 3254199 }
+  };
+  let active = false;
+  let panel = null;
+  let media = null;
+  let localUrl = null;
+  let timer = 0;
+  let nonce = 0;
+  let entries = [];
+  let at = 0;
+  function strings() { return COPY[state.lang] || COPY.he; }
+  function videoLink(id) { return `https://www.pexels.com/download/video/${id}/`; }
+  function sourceLink(id) { return `https://www.pexels.com/video/${id}/`; }
+  function category(field) {
+    const f = String(field || '').toLowerCase();
+    if (/רפואה|طب|medicine|doctor|סיעוד|تمريض|nursing/.test(f)) return 'medicine';
+    if (/מחשב|תוכנה|برمج|حاسوب|computer|software|technology|tech|הנדסת/.test(f)) return 'technology';
+    return 'office';
+  }
+  function cleanMedia() {
+    clearTimeout(timer);
+    if (media) { media.pause(); media.removeAttribute('src'); media.remove(); media = null; }
+    if (localUrl) { URL.revokeObjectURL(localUrl); localUrl = null; }
+  }
+  function stop() {
+    active = false;
+    nonce++;
+    cleanMedia();
+    if (panel) { panel.remove(); panel = null; }
+    if (typeof stopVideoPlayback === 'function') stopVideoPlayback();
+    videoCanvas.hidden = false;
+  }
+  function makePanel() {
+    const stage = videoModal.querySelector('.video-stage');
+    if (!stage) return null;
+    videoCanvas.hidden = true;
+    stage.hidden = false;
+    panel = document.createElement('div');
+    panel.className = 'parallelme-real-video';
+    panel.style.cssText = 'position:relative;aspect-ratio:16 / 9;min-height:250px;background:#0a211c;color:white;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center';
+    stage.appendChild(panel);
+    return panel;
+  }
+  function el(tag, attrs = {}, text = '') {
+    const e = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => {
+      if (k === 'style') e.style.cssText = v;
+      else e.setAttribute(k, v);
+    });
+    if (text) e.textContent = text;
+    return e;
+  }
+  function message(text, id) {
+    panel.querySelector('.pm-loading')?.remove();
+    const box = el('div', { class: 'pm-loading', style: 'z-index:2;position:relative;text-align:center;padding:25px;max-width:550px' }, text);
+    const link = el('a', { href: sourceLink(id), target: '_blank', rel: 'noopener noreferrer', style: 'display:block;margin-top:10px;color:#efcd86;text-decoration:underline' }, strings().source);
+    box.appendChild(link);
+    if (text === strings().unavailable) {
+      const label = el('label', { style: 'display:block;cursor:pointer;background:#e5c182;color:#103e35;border-radius:9px;padding:10px;margin-top:15px' }, strings().upload);
+      const picker = el('input', { type: 'file', accept: 'video/mp4,video/webm,video/ogg', style: 'display:none' });
+      label.appendChild(picker);
+      picker.addEventListener('change', () => {
+        const file = picker.files?.[0];
+        if (!file || file.size > 100 * 1024 * 1024) return;
+        if (localUrl) URL.revokeObjectURL(localUrl);
+        const fileUrl = URL.createObjectURL(file);
+        play(fileUrl, id, true);
+        localUrl = fileUrl;
+      });
+      box.appendChild(label);
+    }
+    panel.appendChild(box);
+  }
+  function describe(scene) {
+    const text = [scene?.title, scene?.narration].filter(Boolean).join(' — ');
+    const caption = panel.querySelector('.pm-caption');
+    if (caption) caption.textContent = text;
+    videoCaptionBox.textContent = text;
+  }
+  function next() {
+    if (!active) return;
+    at++;
+    if (at >= entries.length) {
+      cleanMedia();
+      videoStatusText.textContent = strings().done;
+      const replay = el('button', { type: 'button', class: 'btn secondary', style: 'margin:15px;z-index:6' }, strings().replay);
+      replay.addEventListener('click', () => { replay.remove(); at = 0; play(videoLink(entries[0].id), entries[0].id); });
+      panel.appendChild(replay);
+      return;
+    }
+    play(videoLink(entries[at].id), entries[at].id);
+  }
+  function play(src, id, local = false) {
+    if (!active || !panel) return;
+    const ticket = ++nonce;
+    if (local) { clearTimeout(timer); if (media) { media.pause(); media.remove(); media = null; } }
+    else cleanMedia();
+    message(strings().preparing, id);
+    const v = el('video', { playsinline: '', preload: 'auto', muted: '', style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1' });
+    v.autoplay = true;
+    v.muted = true;
+    v.src = src;
+    let started = false;
+    function startedPlaying() {
+      if (started || ticket !== nonce || !active) return;
+      started = true;
+      panel.querySelector('.pm-loading')?.remove();
+      v.play().catch(() => { v.controls = true; });
+      videoStatusText.textContent = strings().note;
+      describe(entries[at].scene);
+      speakScene(entries[at].scene?.narration || '');
+      timer = setTimeout(next, 7500);
+    }
+    v.addEventListener('loadeddata', startedPlaying, { once: true });
+    v.addEventListener('error', () => {
+      if (ticket !== nonce || !active) return;
+      clearTimeout(timer);
+      message(strings().unavailable, id);
+      videoStatusText.textContent = strings().unavailable;
+    });
+    panel.insertBefore(v, panel.firstChild);
+    media = v;
+    timer = setTimeout(() => { if (!started && ticket === nonce && active) { message(strings().unavailable, id); } }, 10000);
+  }
+  // The pre-existing picker calls beginVideoSimulation; override only this entry point.
+  beginVideoSimulation = async function (fieldName, data) {
+    stop();
+    active = true;
+    const ticket = nonce;
+    const gender = videoState.characterChoice === 'male' ? 'male' : 'female';
+    const type = category(fieldName);
+    videoModal.querySelector('.video-controls').hidden = false;
+    videoCaptionBox.hidden = false;
+    videoStatusText.textContent = strings().preparing;
+    if (!makePanel()) { active = false; return; }
+    let scenes = [];
+    try { scenes = await generateVideoScenes(fieldName, data); } catch (_) {}
+    if (nonce !== ticket || !active || videoModal.hidden) return;
+    const defaults = [{ title: fieldName, narration: '' }];
+    if (!Array.isArray(scenes) || !scenes.length) scenes = defaults;
+    entries = [
+      { id: LIBRARY.study[gender], scene: scenes[1] || scenes[0] },
+      { id: LIBRARY[type][gender], scene: scenes[4] || scenes[1] || scenes[0] },
+      { id: LIBRARY.office[gender], scene: scenes[5] || scenes[2] || scenes[0] }
+    ];
+    at = 0;
+    const caption = el('div', { class: 'pm-caption', style: 'position:absolute;bottom:10px;left:2%;right:2%;border-radius:10px;text-align:center;background:rgba(0,0,0,.75);color:white;font-size:clamp(13px,2vw,17px);padding:10px;z-index:3' });
+    panel.appendChild(caption);
+    if (videoState.characterChoice === 'photo' && videoState.temporaryPhoto) {
+      const thumbnail = el('img', { src: videoState.temporaryPhoto, alt: 'Your uploaded portrait preview', style: 'position:absolute;top:10px;right:10px;width:68px;height:68px;object-fit:cover;border-radius:50%;border:3px solid #edcb82;z-index:4' });
+      panel.appendChild(thumbnail);
+      videoStatusText.textContent = strings().privacy;
+    }
+    play(videoLink(entries[0].id), entries[0].id);
+  };
+  document.getElementById('close-video-modal')?.addEventListener('click', stop, true);
+  document.getElementById('video-play-btn')?.addEventListener('click', e => {
+    if (!active) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (media) {
+      if (media.paused) media.play().catch(() => { media.controls = true; });
+      else media.pause();
+    }
+  }, true);
+  document.getElementById('video-download-btn')?.addEventListener('click', e => {
+    if (!active) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    alert(strings().download);
+  }, true);
+})();

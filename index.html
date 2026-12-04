@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ParallelMe AI — יועץ AI אישי לבחירה בין שני תחומי לימוד</title>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 <link rel="stylesheet" href="intro.css?v=1" />
 </head>
 <body>
@@ -20,6 +20,41 @@
         <span data-i18n="settingsBtn">הגדרות</span>
       </button>
     </div>
+
+   
+<style>
+  .campus-link-area {
+    text-align: center;
+    margin: 18px 0;
+  }
+  .campus-main-link {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #123b32, #245849);
+    color: #f5d393;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid #d3aa63;
+    box-shadow: 0 6px 20px #123b3222;
+  }
+  .campus-main-link:hover {
+    transform: translateY(-2px);
+  }
+  .campus-ar, .campus-en { display: none; }
+  html[lang="ar"] .campus-he { display: none; }
+  html[lang="ar"] .campus-ar { display: inline; }
+  html[lang="en"] .campus-he { display: none; }
+  html[lang="en"] .campus-en { display: inline; }
+</style>
+
+<div class="campus-link-area">
+  <a href="campus.html" class="campus-main-link">
+    <span class="campus-he">🏛️ מדריך אוניברסיטאות ומכללות</span>
+    <span class="campus-ar">🏛️ دليل الجامعات والكليات</span>
+    <span class="campus-en">🏛️ Universities & Colleges Guide</span>
+  </a>
+</div>
 
     <section class="hero-banner">
       <div class="hero-overlay">
