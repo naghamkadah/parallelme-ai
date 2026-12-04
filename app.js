@@ -680,105 +680,81 @@ function analyzeProfileFit(fieldName, data) {
   const p = state.profile;
   const t = inferTraits(fieldName, data);
   const items = [];
-  let score = 0;
-  let maxScore = 0;
-
-  const hasAny = (val, ...words) => {
-    const v = (val || "").toLowerCase();
-    return words.some((w) => v.includes(w));
+  let earned = 0;
+  let possible = 0;
+  const norm = (x) => String(x || "").toLowerCase();
+  const has = (x, ...tokens) => tokens.some(w => norm(x).includes(w));
+  const add = (label, weight, fraction, explanation) => {
+    if (fraction === null) return;
+    earned += weight * Math.min(1, Math.max(0, fraction));
+    possible += weight;
+    items.push(`<strong>${label}:</strong> ${escapeHtml(explanation)}`);
   };
-
-  if (p.tasks) {
-    maxScore += 2;
-    const likesPeople = hasAny(p.tasks, "אנשים", "טיפול", "חינוך", "ناس", "people");
-    const likesNumbers = hasAny(p.tasks, "מספר", "דוחות", "כספ", "أرقام", "مالية", "numbers");
-    const likesTech = hasAny(p.tasks, "קוד", "טכנולוג", "מערכות", "برمجة", "تكنولوجيا", "coding", "tech");
-    const likesMgmt = hasAny(p.tasks, "ניהול", "צוות", "פרויקט", "إدارة", "مشاريع", "managing");
-    const hit = (likesPeople && t.people) || (likesNumbers && t.numbers) || (likesTech && t.tech) || (likesMgmt && t.people && t.numbers);
-    score += hit ? 2 : 1;
-    items.push(`<strong>סוג משימות (${escapeHtml(p.tasks)}):</strong> ${hit ? `התאמה חזקה לאופי העבודה היומיומי ב-${escapeHtml(fieldName)}.` : `כדאי לבדוק אילו תפקידים ב-${escapeHtml(fieldName)} קרובים יותר לסוג המשימות שבחרת.`}`);
+  const task = norm(p.tasks);
+  if (task) {
+    const interests = [
+      { hit: has(task, "אנשים", "טיפול", "חינוך", "ناس", "علاج", "تعليم", "people", "supporting"), match: t.people },
+      { hit: has(task, "מספר", "דוחות", "כספ", "أرقام", "مالية", "numbers", "financial"), match: t.numbers },
+      { hit: has(task, "קוד", "תכנות", "טכנולוג", "برمجة", "تكنولوجيا", "coding", "tech"), match: t.tech },
+      { hit: has(task, "ניהול", "צוות", "פרויקט", "إدارة", "مشاريع", "managing", "projects"), match: t.people || t.practical }
+    ].filter(x => x.hit);
+    if (interests.length) {
+      const matches = interests.filter(x => x.match).length;
+      add("סוג משימות", 3, matches / interests.length,
+        `${matches} מתוך ${interests.length} תחומי עניין שבחרת מתחברים למאפייני ${fieldName}.`);
+    }
   }
-
   if (p.academics) {
-    maxScore += 2;
-    const math5 = hasAny(p.academics, "5 יח", "5 وحدات", "5 units");
-    const math4 = hasAny(p.academics, "4 יח", "4 وحدات", "4 units");
-    const math3 = hasAny(p.academics, "3 יח", "3 وحدات", "3 units");
-    const userMath = math5 ? 5 : math4 ? 4 : math3 ? 3 : null;
-    if (userMath !== null) {
-      if (userMath >= (t.mathReq || 3)) {
-        score += 2;
-        items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> רמת המתמטיקה שלך עומדת בדרישת הסף הבסיסית של רוב המכללות בתחום.`);
-      } else {
-        score += 0.5;
-        items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> שימו לב — ב-${escapeHtml(fieldName)} נדרשות לרוב ${t.mathReq} יח"ל מתמטיקה (יידרש שיפור או מכינה).`);
-      }
-    } else {
-      score += 1;
-      items.push(`<strong>רקע אקדמי (${escapeHtml(p.academics)}):</strong> מומלץ לבדוק התאמה מדויקת במחשבון הקבלה של המכללה.`);
-    }
+    const a = p.academics;
+    const math = has(a, "5 יח", "5 وحدات", "5 units") ? 5 : has(a, "4 יח", "4 وحدات", "4 units") ? 4 : has(a, "3 יח", "3 وحدات", "3 units") ? 3 : null;
+    if (math !== null) add("רקע אקדמי", 2, math >= (t.mathReq || 3) ? 1 : 0.25,
+      "רקע המתמטיקה הוא אינדיקציה כללית בלבד. יש לבדוק את תנאי הקבלה המדויקים בכל מוסד.");
   }
-
   if (p.exams) {
-    maxScore += 1;
-    const calc = hasAny(p.exams, "חישוב", "נוסחאות", "לוג", "حسابات", "معادلات", "logic");
-    const read = hasAny(p.exams, "קריאה", "מחקר", "כתיבה", "قراءة", "أبحاث", "reading");
-    const proj = hasAny(p.exams, "פרויקט", "מעשי", "צוות", "مشاريع", "عملية", "hands-on");
-    const hit = (calc && (t.numbers || t.tech)) || (read && t.theoretical) || (proj && t.practical);
-    if (hit) score += 1;
-    items.push(`<strong>סגנון מבחנים (${escapeHtml(p.exams)}):</strong> ${hit ? "מתאים מאוד לאופן ההערכה והלימוד במסלול זה." : "יש לקחת בחשבון שהלימודים משלבים גם סוגי הערכה אחרים."}`);
+    const x = p.exams;
+    const modes = [
+      { hit: has(x, "חישוב", "נוסחאות", "לוג", "حسابات", "معادلات", "logic", "calculations"), match: t.numbers || t.tech },
+      { hit: has(x, "קריאה", "מחקר", "כתיבה", "قراءة", "أبحاث", "reading", "research"), match: t.theoretical },
+      { hit: has(x, "פרויקט", "מעשי", "צוות", "مشاريع", "عملية", "hands-on", "team projects"), match: t.practical }
+    ].filter(v => v.hit);
+    if (modes.length) add("סגנון לימוד", 2, modes.filter(v => v.match).length / modes.length,
+      "נבדקה התאמה כללית בין סגנון הלמידה שבחרת לבין אופי הלימודים בתחום.");
   }
-
   if (p.duration) {
-    maxScore += 2;
-    const wants3 = hasAny(p.duration, "3 שנים", "מהיר", "3 سنوات", "سريع", "3 years", "fast");
-    if (wants3 && !t.shortDegree) {
-      score += 0.5;
-      items.push(`<strong>אורך מסלול (${escapeHtml(p.duration)}):</strong> שימו לב — ההכשרה המלאה ב-${escapeHtml(fieldName)} אורכת יותר מ-3 שנים (${data.duration}).`);
-    } else {
-      score += 2;
-      items.push(`<strong>אורך מסלול (${escapeHtml(p.duration)}):</strong> משך הלימודים מתאים לציפיות הזמן שהגדרת.`);
-    }
+    const wantsFast = has(p.duration, "3 שנים", "מהיר", "3 سنوات", "سريع", "3 years", "fast");
+    const wantsLong = has(p.duration, "ארוך", "שני", "طويل", "ثان", "long", "master");
+    if (wantsFast || wantsLong) add("משך המסלול", 2,
+      wantsFast ? (t.shortDegree ? 1 : 0.2) : 0.85,
+      `משך המסלול המשוער: ${data.duration || "יש לוודא מול המוסד"}.`);
   }
-
   if (p.goals) {
-    maxScore += 2;
-    const wantsStability = hasAny(p.goals, "יציבות", "שכר", "استقرار", "راتب", "stability", "salary");
-    const wantsMeaning = hasAny(p.goals, "שליחות", "עזרה", "משמעות", "رسالة", "مساعدة", "meaning");
-    const hit = (wantsStability && t.stability) || (wantsMeaning && t.people);
-    score += hit ? 2 : 1;
-    items.push(`<strong>עדיפות בקריירה (${escapeHtml(p.goals)}):</strong> ${hit ? "התחום תומך ישירות במטרה המרכזית שציינת." : "כדאי לבחון התמחויות ספציפיות בתוך התחום שמשרתות מטרה זו."}`);
+    const x=p.goals;
+    const goals=[
+      { hit:has(x,"יציבות","שכר","استقرار","راتب","stability","salary"), match:t.stability },
+      { hit:has(x,"שליחות","עזרה","משמעות","رسالة","مساعدة","meaning","helping"), match:t.people },
+      { hit:has(x,"גמישות","איזון","مرونة","توازن","flexibility","balance"), match:t.workFriendly },
+      { hit:has(x,"ניהול","קידום","إدارة","تطور","management","promotion"), match:t.people || t.practical }
+    ].filter(v=>v.hit);
+    if(goals.length) add("עדיפות בקריירה",2,goals.filter(v=>v.match).length/goals.length,
+      "ההערכה מבוססת על העדיפויות שציינת ועל מאפיינים כלליים של התחום.");
   }
-
-  if (p.budget) {
-    maxScore += 2;
-    const needsGov = hasAny(p.budget, "מתוקצב", "אוניברסיט", "مدعوماً", "جامعياً", "subsidized");
-    const needsWork = hasAny(p.budget, "לעבוד", "חלקית", "للعمل", "جزئياً", "work");
-    const notes = [];
-    if (needsGov) notes.push("יש לתת עדיפות למכללות מתוקצבות (כמו MTA, רופין או בראודה) עם שכ\"ל אוניברסיטאי.");
-    if (needsWork && !t.workFriendly) notes.push("שימו לב שהשנה הראשונה אינטנסיבית וקשה לשלב בה עבודה משמעותית.");
-    if (needsWork && t.workFriendly) notes.push("עומס הלימודים מאפשר לרוב לשלב עבודה חלקית בהמשך התואר.");
-    score += (needsWork && !t.workFriendly) ? 1 : 2;
-    items.push(`<strong>תקציב ועבודה (${escapeHtml(p.budget)}):</strong> ${notes.join(" ") || "נשמר גמיש מול אפשרויות המוסדות."}`);
+  if(p.budget) {
+    const needsWork=has(p.budget,"לעבוד","חלקית","للعمل","جزئياً","work part-time");
+    if(needsWork) add("שילוב עבודה ולימודים",1,t.workFriendly ? 1 : 0.3,
+      "כדאי לבדוק את מערכת השעות והאפשרות לשלב עבודה במוסד שבחרת.");
+    else items.push("<strong>תקציב:</strong> יש להשוות שכר לימוד ומלגות בין מוסדות ספציפיים; אין ניקוד אוטומטי ללא נתונים מאומתים.");
   }
-
-  if (p.location) {
-    maxScore += 1;
-    const prefs = parseLocationPrefs(p.location);
-    const collegeCheck = filterCollegesByLocation(data.colleges || [], p.location);
-    if (prefs.closeOnly && data.colleges && data.colleges.length && collegeCheck.visible.length === 0) {
-      items.push(`<strong>מיקום ונסיעה (${escapeHtml(p.location)}):</strong> במאגר הנוכחי לא נמצאה מכללה מתוך הרשימה באזורך הקרוב — בדוק/י מוסדות מקומיים או שקול/י הרחבת טווח נסיעה.`);
-    } else {
-      score += 1;
-      items.push(`<strong>מיקום ונסיעה (${escapeHtml(p.location)}):</strong> ${collegeCheck.note || "מותאם להעדפת המיקום שלך."}`);
-    }
+  if(p.location) {
+    const prefs=parseLocationPrefs(p.location);
+    const filtered=filterCollegesByLocation(data.colleges || [], p.location);
+    if(prefs.closeOnly && prefs.region && (data.colleges || []).length) {
+      add("מיקום לימודים",1,filtered.visible.length ? 1 : 0,
+        filtered.visible.length ? "נמצאו מוסדות במאגר באזור שנבחר; זו אינה רשימה מלאה." : "לא נמצאו מוסדות מהמאגר באזור שבחרת; כדאי לבדוק מוסדות נוספים.");
+    } else items.push("<strong>מיקום:</strong> מומלץ לוודא בפועל את מרחק הנסיעה ואת זמינות המסלול.");
   }
-
-  if (p.prep) {
-    items.push(`<strong>נכונות למכינה (${escapeHtml(p.prep)}):</strong> נלקח בחשבון מול אפשרויות קבלה חלופיות.`);
-  }
-
-  const ratio = maxScore ? Math.round((score / maxScore) * 100) : null;
+  if(p.prep) items.push("<strong>מכינה:</strong> בדוק/י מסלולי קבלה חלופיים מול כל מוסד.");
+  // This is a transparent, heuristic guidance index, not a validated aptitude test.
+  const ratio = possible > 0 ? Math.round(100 * earned / possible) : null;
   return { items, ratio };
 }
 
@@ -862,10 +838,52 @@ Rules:
   return JSON.parse(text);
 }
 
+function renderAiDna() {
+  const p=state.profile;
+  const text=Object.values({tasks:p.tasks,exams:p.exams,goals:p.goals}).join(" ").toLowerCase();
+  if(!text.trim()) return "";
+  const specs=[
+    ["חשיבה אנליטית","מספר|דוחות|חישוב|לוג|أرقام|حسابات|logic|numbers|analysis", "🔍"],
+    ["חשיבה טכנולוגית","קוד|טכנולוג|מערכות|برمجة|تكنولوجيا|coding|tech", "💻"],
+    ["עבודה עם אנשים","אנשים|טיפול|חינוך|עזרה|ناس|مساعدة|people|support", "🤝"],
+    ["פרויקטים וניהול","ניהול|צוות|פרויקט|إدارة|مشاريع|management|projects", "🧭"],
+    ["קריאה ומחקר","קריאה|מחקר|כתיבה|قراءة|أبحاث|research|reading", "📖"]
+  ];
+  const rows=specs.map(([label,pattern,icon])=>{
+    const tokens=pattern.split("|");
+    const evidenced=tokens.some(k=>text.includes(k));
+    return `<div class="dna-metric"><span>${icon} ${label}</span><div class="dna-track" aria-label="${label}"><span style="width:${evidenced?92:16}%"></span></div><small>${evidenced?"הוזכר בתשובות":"לא צוין במפורש"}</small></div>`;
+  }).join("");
+  return `<section class="dna-card" aria-label="AI DNA"><div class="dna-heading"><span class="dna-glyph">✦</span><div><span class="dna-kicker">PARALLELME · AI DNA</span><h3>מפת תחומי העניין שלך</h3><p>רמזים מהתשובות שלך, לא אבחון אישיות או מבחן כישורים.</p></div></div><div class="dna-grid">${rows}</div></section>`;
+}
+
+function ensureAiDnaStyles() {
+  if(document.getElementById("parallelme-dna-css")) return;
+  const style=document.createElement("style");
+  style.id="parallelme-dna-css";
+  style.textContent=`
+    #step-4 .summary-banner{overflow:hidden}
+    .dna-card{margin-top:16px;padding:22px;border:1px solid rgba(237,203,130,.75);border-radius:22px;background:linear-gradient(125deg,rgba(255,255,255,.88),rgba(249,222,179,.54));box-shadow:0 14px 35px rgba(16,62,53,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);direction:rtl}
+    .dna-heading{display:flex;gap:14px;align-items:center;margin-bottom:17px}
+    .dna-glyph{width:52px;height:52px;display:grid;place-items:center;flex-shrink:0;background:#103e35;color:#edcb82;border-radius:17px;font-size:29px;box-shadow:0 8px 20px #103e3525}
+    .dna-kicker{font-size:.7rem;color:#896c3a;font-weight:800;letter-spacing:1.5px}
+    .dna-heading h3{color:#103e35;margin:3px 0;font-size:1.2rem}.dna-heading p{margin:0;color:#78524c;font-size:.83rem}
+    .dna-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .dna-metric{border:1px solid #ead3a8;background:#ffffffa8;padding:13px;border-radius:14px;display:grid;gap:8px;font-weight:700;color:#103e35;font-size:.88rem}
+    .dna-metric small{font-size:.72rem;color:#78524c;font-weight:400}
+    .dna-track{height:7px;border-radius:15px;overflow:hidden;background:#e9ddc5}.dna-track span{display:block;height:100%;background:linear-gradient(90deg,#1a5c4f,#edcb82);border-radius:15px}
+    @media(max-width:680px){.dna-card{padding:14px}.dna-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.dna-track span{transition:none}}
+  `;
+  document.head.appendChild(style);
+}
+
 async function renderComparison() {
   const aName = els.fieldA.value.trim() || "מקצוע ראשון";
   const bName = els.fieldB.value.trim() || "מקצוע שני";
 
+  ensureAiDnaStyles();
+  const dnaMarkup = renderAiDna();
   const profileBits = [
     state.profile.tasks && `משימות: ${state.profile.tasks}`,
     state.profile.academics && `רקע: ${state.profile.academics}`,
@@ -880,7 +898,7 @@ async function renderComparison() {
       const ai = await fetchGeminiComparison(aName, bName);
       if (ai && ai.fieldA && ai.fieldB) {
         state.aiResult = { aName, bName, ...ai };
-        els.summaryBanner.innerHTML = `🤖 <strong>ניתוח חי מ-Gemini AI:</strong> ${escapeHtml(ai.summaryLead || "")}`;
+        els.summaryBanner.innerHTML = `🤖 <strong>ניתוח חי מ-Gemini AI:</strong> ${escapeHtml(ai.summaryLead || "")}${dnaMarkup}`;
         els.comparisonCards.innerHTML = [
           renderCompareCard(aName, ai.fieldA, { ratio: ai.fieldA.fitRatio, items: (ai.fieldA.fitPoints || []).map(escapeHtml) }, "a", true),
           renderCompareCard(bName, ai.fieldB, { ratio: ai.fieldB.fitRatio, items: (ai.fieldB.fitPoints || []).map(escapeHtml) }, "b", true)
@@ -910,8 +928,8 @@ async function renderComparison() {
   }
 
   els.summaryBanner.innerHTML = profileBits.length
-    ? `מבוסס על הפרופיל שאישרת (${escapeHtml(profileBits.join(" | "))})${leadText}`
-    : "לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית.";
+    ? `מבוסס על הפרופיל שאישרת (${escapeHtml(profileBits.join(" | "))})${leadText}${dnaMarkup}`
+    : `לא הוזנו פרטי פרופיל בשלב 1 — מוצגת השוואה מאוזנת כללית.${dnaMarkup}`;
 
   els.comparisonCards.innerHTML = [
     renderCompareCard(aName, aData, aFit, "a", false),
@@ -967,7 +985,7 @@ function renderCompareCard(name, d, fit, variant, fromAi = false) {
         <h3>${safe(name)}</h3>
         ${fit.ratio != null ? `
           <span class="luxury-fit">
-            ✦ התאמה לפרופיל: ${safe(fit.ratio)}%
+            ✦ מדד התאמה משוער: ${safe(fit.ratio)}%
           </span>
         ` : ""}
       </div>
@@ -1009,7 +1027,7 @@ function renderCompareCard(name, d, fit, variant, fromAi = false) {
     </article>
   `;
 }
-  function renderFutures() {
+function renderFutures() {
   const aName = els.fieldA.value.trim() || "מקצוע ראשון";
   const bName = els.fieldB.value.trim() || "מקצוע שני";
   const useAi = state.aiResult && state.aiResult.aName === aName && state.aiResult.bName === bName;
