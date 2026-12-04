@@ -2388,3 +2388,209 @@ document.getElementById("video-download-btn").addEventListener("click", () => {
   recorder.start();
   setTimeout(() => { if (recorder.state === "recording") recorder.stop(); }, 6000);
 });
+
+/* ParallelMe video: realistic stock-footage preview
+   This version uses pre-recorded third-party videos, not identity-consistent AI video.
+   No photo is sent to any video service. */
+(function () {
+  'use strict';
+  const COPY = {
+    ar: {
+      preparing: 'عم نجهّز مشاهد متحركة مناسبة للتخصص...', note: 'مشاهد تمثيلية حقيقية — مش فيديو مولّد لشكلك الشخصي.',
+      source: 'مصدر الفيديو الأصلي', unavailable: 'المقطع الخارجي ما اشتغل على جهازك. تقدري تفتحي مصدره أو تختاري فيديو من الجهاز.',
+      upload: '📁 اختاري فيديو من جهازك', replay: '↻ إعادة تشغيل المحاكاة', done: 'خلصت المحاكاة التوضيحية.',
+      download: 'تنزيل نسخة كاملة مع الصوت غير متوفر بعد. التسجيل القديم كان للصور الثابتة، لذلك أوقفناه مؤقتًا.',
+      privacy: 'الصورة اللي رفعتيها بتظهر كمعاينة صغيرة فقط، وما بنرسلها لخدمة الفيديو.'
+    },
+    he: {
+      preparing: 'מכינים קטעי וידאו מצולמים לתחום הלימוד...', note: 'קטעי וידאו אמיתיים להמחשה — לא וידאו שנוצר עם פניך.',
+      source: 'מקור סרטון הווידאו', unavailable: 'לא הצלחנו לנגן את הקטע החיצוני. אפשר לפתוח את המקור או לבחור וידאו מהמכשיר.',
+      upload: '📁 בחירת וידאו מהמכשיר', replay: '↻ הפעלה מחדש', done: 'ההדמיה להמחשה הסתיימה.',
+      download: 'הורדת וידאו עם קריינות אינה זמינה עדיין; ההקלטה הקודמת כללה תמונות בלבד והושבתה זמנית.',
+      privacy: 'התמונה שהעלית מוצגת רק כתצוגה קטנה ולא נשלחת לשירות וידאו.'
+    },
+    en: {
+      preparing: 'Preparing real moving footage for your field...', note: 'Real filmed illustrative clips — not a generated video of your face.',
+      source: 'Original footage source', unavailable: 'Could not play the external clip. Open its source or choose a video from your device.',
+      upload: '📁 Select a video from your device', replay: '↻ Replay simulation', done: 'Your illustrative preview has ended.',
+      download: 'Downloading a completed film with narration is not available yet. The old still-image recorder is temporarily disabled.',
+      privacy: 'Your uploaded picture is shown as a thumbnail only and is never sent to a video service.'
+    }
+  };
+  // Confirmed Pexels stock-video *page* IDs. The download endpoint may block hotlinking,
+  // in which case users see a truthful message and working source/upload controls.
+  const LIBRARY = {
+    study: { female: 5676169, male: 5676120 },
+    medicine: { female: 6010763, male: 8413486 },
+    office: { female: 7165688, male: 7651605 },
+    technology: { female: 8145102, male: 4170233 },
+    general: { female: 8141175, male: 3254199 }
+  };
+  let active = false;
+  let panel = null;
+  let media = null;
+  let localUrl = null;
+  let timer = 0;
+  let nonce = 0;
+  let entries = [];
+  let at = 0;
+  function strings() { return COPY[state.lang] || COPY.he; }
+  function videoLink(id) { return `https://www.pexels.com/download/video/${id}/`; }
+  function sourceLink(id) { return `https://www.pexels.com/video/${id}/`; }
+  function category(field) {
+    const f = String(field || '').toLowerCase();
+    if (/רפואה|طب|medicine|doctor|סיעוד|تمريض|nursing/.test(f)) return 'medicine';
+    if (/מחשב|תוכנה|برمج|حاسوب|computer|software|technology|tech|הנדסת/.test(f)) return 'technology';
+    return 'office';
+  }
+  function cleanMedia() {
+    clearTimeout(timer);
+    if (media) { media.pause(); media.removeAttribute('src'); media.remove(); media = null; }
+    if (localUrl) { URL.revokeObjectURL(localUrl); localUrl = null; }
+  }
+  function stop() {
+    active = false;
+    nonce++;
+    cleanMedia();
+    if (panel) { panel.remove(); panel = null; }
+    if (typeof stopVideoPlayback === 'function') stopVideoPlayback();
+    videoCanvas.hidden = false;
+  }
+  function makePanel() {
+    const stage = videoModal.querySelector('.video-stage');
+    if (!stage) return null;
+    videoCanvas.hidden = true;
+    stage.hidden = false;
+    panel = document.createElement('div');
+    panel.className = 'parallelme-real-video';
+    panel.style.cssText = 'position:relative;aspect-ratio:16 / 9;min-height:250px;background:#0a211c;color:white;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center';
+    stage.appendChild(panel);
+    return panel;
+  }
+  function el(tag, attrs = {}, text = '') {
+    const e = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => {
+      if (k === 'style') e.style.cssText = v;
+      else e.setAttribute(k, v);
+    });
+    if (text) e.textContent = text;
+    return e;
+  }
+  function message(text, id) {
+    panel.querySelector('.pm-loading')?.remove();
+    const box = el('div', { class: 'pm-loading', style: 'z-index:2;position:relative;text-align:center;padding:25px;max-width:550px' }, text);
+    const link = el('a', { href: sourceLink(id), target: '_blank', rel: 'noopener noreferrer', style: 'display:block;margin-top:10px;color:#efcd86;text-decoration:underline' }, strings().source);
+    box.appendChild(link);
+    if (text === strings().unavailable) {
+      const label = el('label', { style: 'display:block;cursor:pointer;background:#e5c182;color:#103e35;border-radius:9px;padding:10px;margin-top:15px' }, strings().upload);
+      const picker = el('input', { type: 'file', accept: 'video/mp4,video/webm,video/ogg', style: 'display:none' });
+      label.appendChild(picker);
+      picker.addEventListener('change', () => {
+        const file = picker.files?.[0];
+        if (!file || file.size > 100 * 1024 * 1024) return;
+        if (localUrl) URL.revokeObjectURL(localUrl);
+        const fileUrl = URL.createObjectURL(file);
+        play(fileUrl, id, true);
+        localUrl = fileUrl;
+      });
+      box.appendChild(label);
+    }
+    panel.appendChild(box);
+  }
+  function describe(scene) {
+    const text = [scene?.title, scene?.narration].filter(Boolean).join(' — ');
+    const caption = panel.querySelector('.pm-caption');
+    if (caption) caption.textContent = text;
+    videoCaptionBox.textContent = text;
+  }
+  function next() {
+    if (!active) return;
+    at++;
+    if (at >= entries.length) {
+      cleanMedia();
+      videoStatusText.textContent = strings().done;
+      const replay = el('button', { type: 'button', class: 'btn secondary', style: 'margin:15px;z-index:6' }, strings().replay);
+      replay.addEventListener('click', () => { replay.remove(); at = 0; play(videoLink(entries[0].id), entries[0].id); });
+      panel.appendChild(replay);
+      return;
+    }
+    play(videoLink(entries[at].id), entries[at].id);
+  }
+  function play(src, id, local = false) {
+    if (!active || !panel) return;
+    const ticket = ++nonce;
+    if (local) { clearTimeout(timer); if (media) { media.pause(); media.remove(); media = null; } }
+    else cleanMedia();
+    message(strings().preparing, id);
+    const v = el('video', { playsinline: '', preload: 'auto', muted: '', style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1' });
+    v.autoplay = true;
+    v.muted = true;
+    v.src = src;
+    let started = false;
+    function startedPlaying() {
+      if (started || ticket !== nonce || !active) return;
+      started = true;
+      panel.querySelector('.pm-loading')?.remove();
+      v.play().catch(() => { v.controls = true; });
+      videoStatusText.textContent = strings().note;
+      describe(entries[at].scene);
+      speakScene(entries[at].scene?.narration || '');
+      timer = setTimeout(next, 7500);
+    }
+    v.addEventListener('loadeddata', startedPlaying, { once: true });
+    v.addEventListener('error', () => {
+      if (ticket !== nonce || !active) return;
+      clearTimeout(timer);
+      message(strings().unavailable, id);
+      videoStatusText.textContent = strings().unavailable;
+    });
+    panel.insertBefore(v, panel.firstChild);
+    media = v;
+    timer = setTimeout(() => { if (!started && ticket === nonce && active) { message(strings().unavailable, id); } }, 10000);
+  }
+  // The pre-existing picker calls beginVideoSimulation; override only this entry point.
+  beginVideoSimulation = async function (fieldName, data) {
+    stop();
+    active = true;
+    const ticket = nonce;
+    const gender = videoState.characterChoice === 'male' ? 'male' : 'female';
+    const type = category(fieldName);
+    videoModal.querySelector('.video-controls').hidden = false;
+    videoCaptionBox.hidden = false;
+    videoStatusText.textContent = strings().preparing;
+    if (!makePanel()) { active = false; return; }
+    let scenes = [];
+    try { scenes = await generateVideoScenes(fieldName, data); } catch (_) {}
+    if (nonce !== ticket || !active || videoModal.hidden) return;
+    const defaults = [{ title: fieldName, narration: '' }];
+    if (!Array.isArray(scenes) || !scenes.length) scenes = defaults;
+    entries = [
+      { id: LIBRARY.study[gender], scene: scenes[1] || scenes[0] },
+      { id: LIBRARY[type][gender], scene: scenes[4] || scenes[1] || scenes[0] },
+      { id: LIBRARY.office[gender], scene: scenes[5] || scenes[2] || scenes[0] }
+    ];
+    at = 0;
+    const caption = el('div', { class: 'pm-caption', style: 'position:absolute;bottom:10px;left:2%;right:2%;border-radius:10px;text-align:center;background:rgba(0,0,0,.75);color:white;font-size:clamp(13px,2vw,17px);padding:10px;z-index:3' });
+    panel.appendChild(caption);
+    if (videoState.characterChoice === 'photo' && videoState.temporaryPhoto) {
+      const thumbnail = el('img', { src: videoState.temporaryPhoto, alt: 'Your uploaded portrait preview', style: 'position:absolute;top:10px;right:10px;width:68px;height:68px;object-fit:cover;border-radius:50%;border:3px solid #edcb82;z-index:4' });
+      panel.appendChild(thumbnail);
+      videoStatusText.textContent = strings().privacy;
+    }
+    play(videoLink(entries[0].id), entries[0].id);
+  };
+  document.getElementById('close-video-modal')?.addEventListener('click', stop, true);
+  document.getElementById('video-play-btn')?.addEventListener('click', e => {
+    if (!active) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (media) {
+      if (media.paused) media.play().catch(() => { media.controls = true; });
+      else media.pause();
+    }
+  }, true);
+  document.getElementById('video-download-btn')?.addEventListener('click', e => {
+    if (!active) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    alert(strings().download);
+  }, true);
+})();
