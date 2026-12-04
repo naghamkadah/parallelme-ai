@@ -919,63 +919,97 @@ async function renderComparison() {
   ].join("");
 }
 
+
 function renderCompareCard(name, d, fit, variant, fromAi = false) {
   const collegeResult = fromAi
     ? { visible: d.colleges || [], note: "" }
     : filterCollegesByLocation(d.colleges || [], state.profile.location);
+
+  const safe = (value) => escapeHtml(value == null ? "" : String(value));
+  const list = (items) => (Array.isArray(items) ? items : [])
+    .map(item => "<li>" + safe(item) + "</li>").join("");
+
+  const section = (title, icon, content, opened = false) => `
+    <details class="luxury-section" ${opened ? "open" : ""}>
+      <summary>
+        <span>${icon} ${title}</span>
+        <span class="luxury-arrow">⌄</span>
+      </summary>
+      <div class="luxury-content">${content}</div>
+    </details>
+  `;
+
+  const line = (label, value) => `
+    <div class="luxury-info-line">
+      <strong>${label}</strong>
+      <p>${safe(value) || "מידע לא זמין"}</p>
+    </div>
+  `;
+
+  const colleges = collegeResult.visible.map(c => `
+    <details class="luxury-college">
+      <summary>🎓 ${safe(c.name)} — ${safe(c.city)}</summary>
+      <div class="luxury-content">
+        ${line("סוג מוסד", c.type)}
+        ${line("תנאי קבלה", c.admission)}
+        ${line("שכר לימוד", c.tuition)}
+        ${line("מקור רשמי", c.source)}
+      </div>
+    </details>
+  `).join("");
+
   return `
-    <article class="result-card ${variant}">
-      <h3>${escapeHtml(name)} ${fit.ratio !== null ? `<span class="college-badge">התאמה לפרופיל: ${fit.ratio}%</span>` : ""}</h3>
-      <ul class="meta-list">
-        <li><strong>משך לימודים:</strong> ${escapeHtml(d.duration)}</li>
-        <li><strong>תוכני לימוד:</strong> ${escapeHtml(d.curriculum)}</li>
-        <li><strong>עומס צפוי:</strong> ${escapeHtml(d.workload)}</li>
-        <li><strong>עלויות ומידע אמין:</strong> ${escapeHtml(d.costs)}</li>
-        <li><strong>אפשרויות המשך ועבודה:</strong> ${escapeHtml(d.careers)}</li>
-        <li><strong>פיזור משרות בארץ (מיקום עבודה):</strong> ${escapeHtml(d.jobLocationNote)}</li>
-      </ul>
-      <div class="sub-block">
-        <h4>התאמה אישית לפי התשובות שלך</h4>
-        ${fit.items.length
-          ? `<ul>${fit.items.map((x) => `<li>${x}</li>`).join("")}</ul>`
-          : `<p class="muted">לא מולאו תשובות בשלב ההיכרות — ניתן לחזור לשלב 1 או 2 כדי לקבל ניתוח אישי.</p>`}
+    <article class="result-card luxury-card ${variant}">
+      <div class="luxury-card-header">
+        <span class="luxury-eyebrow">
+          PARALLELME · FIELD ${variant.toUpperCase()}
+        </span>
+        <h3>${safe(name)}</h3>
+        ${fit.ratio != null ? `
+          <span class="luxury-fit">
+            ✦ התאמה לפרופיל: ${safe(fit.ratio)}%
+          </span>
+        ` : ""}
       </div>
-      <div class="sub-block">
-        <h4>יתרונות בולטים</h4>
-        <ul>${d.pros.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="sub-block">
-        <h4>אתגרים שכדאי להכיר</h4>
-        <ul>${d.challenges.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="sub-block">
-        <h4>שאלות שכדאי לבדוק</h4>
-        <ul>${d.checkQuestions.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-      </div>
-      ${d.colleges && d.colleges.length ? `
-      <div class="sub-block">
-        <h4>מכללות מתאימות (מקורות רשמיים)</h4>
-        ${collegeResult.note ? `<p class="muted">${escapeHtml(collegeResult.note)}</p>` : ""}
-        ${collegeResult.visible.length ? `
-        <div class="college-list">
-          ${collegeResult.visible.map((c) => `
-            <div class="college-item">
-              <div class="college-item-header">
-                <span>${escapeHtml(c.name)} (${escapeHtml(c.city || "")})</span>
-                <span class="college-badge">${escapeHtml(c.type)}</span>
-              </div>
-              <div><strong>תנאי קבלה:</strong> ${escapeHtml(c.admission)}</div>
-              <div><strong>שכר לימוד:</strong> ${escapeHtml(c.tuition)}</div>
-              <div class="muted"><strong>מקור רשמי:</strong> ${escapeHtml(c.source)}</div>
-            </div>
-          `).join("")}
-        </div>` : `<p class="muted">לא נמצאו מכללות מהמאגר באזור זה — ניתן לשנות בשלב 2 ל"מוכן לנסוע/לעבור" כדי לראות גם מכללות רחוקות.</p>`}
-      </div>` : ""}
+
+      ${section("לימודים ומסלול אקדמי", "📚",
+        line("משך לימודים", d.duration) +
+        line("תוכני לימוד", d.curriculum) +
+        line("עומס צפוי", d.workload), true)}
+
+      ${section("עלויות לימודים", "💰",
+        line("עלויות ומידע על שכר לימוד", d.costs))}
+
+      ${section("קריירה ושוק העבודה", "💼",
+        line("אפשרויות המשך ועבודה", d.careers) +
+        line("פיזור משרות בארץ", d.jobLocationNote))}
+
+      ${section("התאמה אישית", "🧬",
+        fit.items && fit.items.length
+          ? "<ul>" + list(fit.items) + "</ul>"
+          : "<p>לא מולאו מספיק תשובות לניתוח אישי.</p>")}
+
+      ${section("יתרונות בולטים", "✨",
+        "<ul>" + list(d.pros) + "</ul>")}
+
+      ${section("אתגרים שכדאי להכיר", "⚡",
+        "<ul>" + list(d.challenges) + "</ul>")}
+
+      ${section("שאלות שכדאי לבדוק", "🔍",
+        "<ul>" + list(d.checkQuestions) + "</ul>")}
+
+      ${d.colleges && d.colleges.length
+        ? section("מכללות ומוסדות לימוד", "🏛️",
+          (collegeResult.note
+            ? "<p>" + safe(collegeResult.note) + "</p>"
+            : "") +
+          (colleges ||
+            "<p>לא נמצאו מוסדות באזור שנבחר. ניתן לעדכן את העדפת המיקום בפרופיל.</p>"))
+        : ""}
     </article>
   `;
 }
-
-function renderFutures() {
+  function renderFutures() {
   const aName = els.fieldA.value.trim() || "מקצוע ראשון";
   const bName = els.fieldB.value.trim() || "מקצוע שני";
   const useAi = state.aiResult && state.aiResult.aName === aName && state.aiResult.bName === bName;
