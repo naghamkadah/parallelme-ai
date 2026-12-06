@@ -365,6 +365,9 @@
 
     applyLanguage(previous.language);
     goToStep(previous.step);
+    document.getElementById("parallelme-intro")?.remove();
+document.documentElement.classList.remove("intro-is-visible");
+document.body.classList.remove("intro-is-visible");
   }
 })();
 </script>
