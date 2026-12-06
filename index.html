@@ -329,7 +329,13 @@
   </div>
 
   <script src="app.js?v=14"></script>
-<script src="intro.js?v=1"></script>
+<script>
+if (!sessionStorage.getItem("parallelme_campus_return")) {
+  const introScript = document.createElement("script");
+  introScript.src = "intro.js?v=1";
+  document.head.appendChild(introScript);
+}
+</script>
 
 <script>
 (function () {
