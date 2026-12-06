@@ -330,5 +330,44 @@
 
   <script src="app.js?v=14"></script>
 <script src="intro.js?v=1"></script>
+
+<script>
+(function () {
+  const KEY = "parallelme_campus_return";
+  const campusLink = document.querySelector('a[href="campus.html"]');
+
+  if (campusLink) {
+    campusLink.addEventListener("click", function () {
+      saveCurrentQuestion();
+      saveProfileToStorage();
+
+      sessionStorage.setItem(KEY, JSON.stringify({
+        step: state.step,
+        question: state.qIndex,
+        language: state.lang,
+        fieldA: els.fieldA.value,
+        fieldB: els.fieldB.value,
+        careerMode: state.careerMode
+      }));
+    });
+  }
+
+  const saved = sessionStorage.getItem(KEY);
+
+  if (saved) {
+    sessionStorage.removeItem(KEY);
+    const previous = JSON.parse(saved);
+
+    state.qIndex = previous.question;
+    state.careerMode = previous.careerMode;
+    els.fieldA.value = previous.fieldA;
+    els.fieldB.value = previous.fieldB;
+
+    applyLanguage(previous.language);
+    goToStep(previous.step);
+  }
+})();
+</script>
+
 </body>
 </html>
