@@ -380,3 +380,127 @@ document.body.classList.remove("intro-is-visible");
 
 </body>
 </html>
+
+<style>
+#future-doors-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 900;
+  background: #103e35;
+  color: #edcb82;
+  border: 2px solid #edcb82;
+  border-radius: 40px;
+  padding: 14px 22px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 8px 30px #0004;
+}
+#future-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle, #22564a, #061b1b);
+  color: #fff9ea;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+}
+#future-portal.show { display: flex; }
+.portal-pair {
+  display: flex;
+  gap: 35px;
+  margin: 35px 0;
+  width: 100%;
+  justify-content: center;
+}
+.portal-door {
+  width: min(38vw, 230px);
+  height: 290px;
+  border: 6px solid #7ee2c4;
+  border-radius: 120px 120px 12px 12px;
+  background: radial-gradient(circle, #398e84, #103e35);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 35px #45dabb88;
+  transition: transform .4s;
+}
+.portal-door:nth-child(2) {
+  border-color: #edcb82;
+  background: radial-gradient(circle, #b58a4b, #433027);
+  box-shadow: 0 0 35px #edcb8288;
+}
+.portal-door:hover { transform: scale(1.08); }
+#portal-message {
+  font-size: 22px;
+  line-height: 1.7;
+  max-width: 600px;
+}
+.portal-close {
+  background: #edcb82;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  cursor: pointer;
+}
+@media(max-width:600px) {
+  .portal-pair { gap: 14px; }
+  .portal-door { height: 220px; font-size: 15px; }
+}
+</style>
+
+<button id="future-doors-btn" type="button">
+  🚪 بوّابات المستقبل
+</button>
+
+<div id="future-portal">
+  <h1>✨ اختاري مستقبلك</h1>
+  <p id="portal-message">قدامك طريقين... أي واحد بتختاري؟</p>
+  <div class="portal-pair">
+    <button class="portal-door" id="portal-one"></button>
+    <button class="portal-door" id="portal-two"></button>
+  </div>
+  <button class="portal-close" id="portal-close">رجوع للموقع</button>
+</div>
+
+<script>
+(function () {
+  const portal = document.getElementById("future-portal");
+  const message = document.getElementById("portal-message");
+  const doorOne = document.getElementById("portal-one");
+  const doorTwo = document.getElementById("portal-two");
+
+  document.getElementById("future-doors-btn")
+    .addEventListener("click", function () {
+      doorOne.textContent =
+        document.getElementById("field-a").value || "المستقبل الأول";
+      doorTwo.textContent =
+        document.getElementById("field-b").value || "المستقبل الثاني";
+      message.textContent = "قدامك طريقين... أي واحد بتختاري؟";
+      portal.style.background =
+        "radial-gradient(circle, #22564a, #061b1b)";
+      portal.classList.add("show");
+    });
+
+  [doorOne, doorTwo].forEach(function (door, index) {
+    door.addEventListener("click", function () {
+      const field = door.textContent;
+      message.textContent =
+        "✨ دخلتِ عالم " + field +
+        " — تخيّلي كيف ممكن تكون حياتك بهالمسار!";
+      portal.style.background = index === 0
+        ? "radial-gradient(circle, #287b75, #061b1b)"
+        : "radial-gradient(circle, #a47738, #211525)";
+    });
+  });
+
+  document.getElementById("portal-close")
+    .addEventListener("click", function () {
+      portal.classList.remove("show");
+    });
+})();
+</script>
