@@ -27,6 +27,21 @@
 .pm-detail-card a{color:#f0d28e;text-underline-offset:4px}
 @media(max-width:680px){.pm-highlight-strip,.pm-detail-grid,.pm-paths{grid-template-columns:1fr}.pm-detail-card.wide{grid-column:auto}.pm-vista{min-height:255px}.pm-detail-card{padding:17px}}
 @media(prefers-reduced-motion:reduce){.pm-vista .halo{animation:none}}
+
+/* Verified visual communication facts — integrated with portal */
+#pmVerifiedDesign[hidden]{display:none!important}
+#pmVerifiedDesign{margin-top:30px;padding:22px;border:1px solid #b4d4ab76;border-radius:20px;background:linear-gradient(135deg,#092c27,#144a3d)}
+#pmVerifiedDesign h3{color:#f0d18e;font-size:clamp(20px,3vw,27px);margin:8px 0 12px}
+#pmVerifiedDesign p,#pmVerifiedDesign li{color:#d9eae1;line-height:1.8}
+#pmVerifiedDesign .vd-schools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pmVerifiedDesign .vd-school{padding:15px;background:#0a2925;border:1px solid #80bd9a77;border-radius:14px}
+#pmVerifiedDesign a{color:#fae0a3;text-decoration:underline;text-underline-offset:3px}
+#pmVerifiedDesign label{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#e5e4cb}
+#pmVerifiedDesign input{width:100%;font:inherit;background:#071e1c;color:#fff;padding:10px;border:1px solid #7bd2ad;border-radius:10px}
+#pmVerifiedDesign .vd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pmVerifiedDesign .vd-result{font-weight:800;font-size:clamp(24px,4vw,36px);color:#f3d495;text-align:center;padding:13px;margin:12px 0;background:#0b352f;border:1px solid #b89e6388;border-radius:13px}
+#pmVerifiedDesign .vd-note{font-size:13px;color:#b9d0c4}
+@media(max-width:700px){#pmVerifiedDesign .vd-schools,#pmVerifiedDesign .vd-fields{grid-template-columns:1fr}}
 </style></head>
 <body><div class="ambient"></div><div class="halo"></div><div class="layout"><header class="top"><div class="logo">✦ PARALLEL<b>ME</b> AI</div><div class="top-right"><button class="mini active" id="ar" onclick="setLang('ar')">عربي</button><button class="mini" id="he" onclick="setLang('he')">עברית</button><button class="mini" id="en" onclick="setLang('en')">English</button><button class="mini sound" id="audioBtn" onclick="toggleSound()">🔇 <span id="soundText">صوت</span></button></div></header><div class="progress" id="progress"></div>
 
@@ -47,6 +62,7 @@
   </div>
   <h3 class="pm-section-header" id="pmExploreHeading"></h3>
   <div class="pm-detail-grid" id="pmMoreDetails"></div>
+<div id="pmVerifiedDesign" hidden aria-live="polite"></div>
   <div class="actions" style="margin-top:30px"><button class="button outline" data-t="backDoors" onclick="go('doors')">← رجوع للبوّابات</button><button class="button primary" data-t="toSim" onclick="startSimulation()">🎬 شوف حياتك المحتملة</button></div>
   <p class="small" data-t="disclaimer">المشاهد أمثلة تخيّلية للتوضيح، مش توقع أو ضمان لمستقبلك.</p>
 </div></section>
@@ -112,6 +128,41 @@ function buildExplore(){
    card('🏛️',tt('وين ممكن تدرس؟','איפה אפשר ללמוד?','Where can you study?'),'<p>'+tt('دليل المؤسسات بساعدك تستكشف خيارات، لكن لازم تتحقق من موقع كل جامعة أو كلية إذا عندها هاد التخصص وشروطه الحالية.','מדריך המוסדות מסייע לחקור אפשרויות. יש לאמת באתר המוסד שהמסלול מוצע ושמה תנאיו.','Explore institutions, then verify the program and latest terms on their official websites.')+'</p><a href="campus.html" target="_blank" rel="noopener noreferrer">'+tt('افتح دليل الجامعات والكليات ↗','פתחו מדריך מוסדות לימוד ↗','Explore institutions ↗')+'</a>',true)
   ];
   el('pmMoreDetails').innerHTML=cards.join('');
+  renderVerifiedDesign();
+}
+
+
+/* Verified guide for one field. The other majors retain original content. */
+const PM_VISCOM_TEXT = {"ar":{"title":"الاتصال البصري","sub":"دليل عملي للتخصص في إسرائيل — بيانات مع مصادر رسمية","about":"شو هو التخصص؟","aboutv":"بتتعلم كيف تحوّل فكرة أو رسالة إلى تصميم واضح: هوية بصرية، تطبيقات ومواقع، رسومات، محتوى متحرك وإعلانات. الشغل مش مجرد الرسم؛ فيه بحث وفهم للمستخدم وتجربة الأفكار.","study":"شو بتدرس فعلًا؟","studyv":["أساسيات التصميم والتكوين والألوان","الطباعة والحروف (טיפוגרפיה)","تصميم الهوية البصرية والإعلانات","واجهات وتجربة المستخدم UX/UI","مشاريع ستوديو وتطوير ملف أعمال (פורטפוליו)"],"day":"كيف ممكن يكون يومك؟","dayv":"مثال توضيحي: محاضرة تصميم، مراجعة مشروع مع المحاضر، تعديل نموذج واجهة، ثم عرض النتائج أمام زملائك. بعد التخرج: اجتماع مع عميل، البحث في احتياجاته، تصميم نسخ تجريبية وتعديلها بعد الملاحظات.","schools":"وين ممكن تدرس؟","fees":"قديش رح تكلف؟","base":"قسط سنوي أساسي مرجعي","period":"عدد سنوات الدراسة","monthly":"مصاريف شهرية تقديرية (₪)","months":"أشهر المصاريف في السنة","extra":"رسوم ومعدات سنوية تقديرية (₪)","total":"مجموع تقديري خلال اللقب","only":"الحساب مثال توضيحي لمؤسسة ممولة وبرنامج كامل. القسط الفعلي قد يختلف، خصوصًا حسب رسوم المؤسسة، المواد وعدد الساعات؛ التكاليف المعيشية اللي بتحطها أنت مش أسعار رسمية.","admission":"شو شروط القبول؟","admissionv":"بتختلف حسب المؤسسة. غالبًا في مراحل فحص للقدرة الإبداعية وملف أعمال أو تمارين/مقابلات؛ لا نفترض معدل بجروت أو بسيخومتري ثابت. افتح صفحة القبول الرسمية لكل مؤسسة قبل التقديم.","work":"شو ممكن تشتغل؟","workv":["مصمم/ة هوية بصرية أو براندينغ","مصمم/ة UX/UI للمواقع والتطبيقات","مصمم/ة محتوى رقمي ومواد تسويقية","مصمم/ة حركة ورسوم متحركة بعد اكتساب المهارات"],"challenge":"شو التحديات الواقعية؟","challengev":"فيه مشاريع كثيرة، ملاحظات وتعديلات متكررة، ومنافسة على الوظائف. ملف الأعمال والخبرة التطبيقية مهمان جدًا. الشهادة لحالها ما بتضمن وظيفة أو راتب معيّن.","sources":"روابط الجامعات والمصادر الرسمية","note":"البيانات محدثة للمراجعة في ديسمبر 2026. شروط القبول والمنح تتبدّل؛ افتح الرابط الرسمي قبل القرار.","status":"المعلومات المؤكدة","unknown":"بيانات بدها فحص مباشر: رسوم التسجيل الخاصة، رسوم الأدوات، السكن والمنح حسب أهليتك.","return":"الرجوع لتجربة ParallelMe","scholar":"المنح: ما بنعرض قيمة أو أهلية بدون مصدر رسمي لكل مؤسسة؛ راجع قسم מלגות بالموقع الرسمي."},"he":{"title":"תקשורת חזותית","sub":"מדריך שימושי ללימודים בישראל — עם מקורות רשמיים","about":"מהו התחום?","aboutv":"לומדים לתרגם מסר או רעיון לעיצוב חזותי: מיתוג, אתרים ואפליקציות, איור, אנימציה ופרסום. זה לא רק ציור; יש גם מחקר משתמשים, פיתוח רעיונות ובדיקת פתרונות.","study":"מה לומדים בפועל?","studyv":["יסודות העיצוב, קומפוזיציה וצבע","טיפוגרפיה","מיתוג ופרסום","ממשקים וחוויית משתמש UX/UI","פרויקטים בסטודיו ופיתוח תיק עבודות"],"day":"איך נראה יום אפשרי?","dayv":"דוגמה להמחשה: שיעור סטודיו, ביקורת עבודות, עריכת אבטיפוס למסך והצגה בכיתה. לאחר הלימודים: פגישה עם לקוח, מחקר צרכים, פיתוח חלופות ושינויים בעקבות משוב.","schools":"היכן לומדים?","fees":"כמה זה יעלה?","base":"שכר לימוד בסיסי שנתי לדוגמה","period":"שנות לימוד","monthly":"הוצאות חודשיות משוערות (₪)","months":"חודשי הוצאות בשנה","extra":"ציוד ותשלומים נלווים משוערים לשנה (₪)","total":"סה״כ משוער לתואר","only":"חישוב להמחשה בלבד לתוכנית מלאה במוסד מתוקצב. שכר הלימוד בפועל תלוי במוסד, בהיקף לימודים ובחיובים נלווים; הוצאות המחיה לפי בחירת המשתמש ולא נתון רשמי.","admission":"מה תנאי הקבלה?","admissionv":"הדרישות שונות בכל מוסד, לרבות תרגילי מיון, תיק עבודות או ראיון. אין כאן הנחה לציון בגרות או פסיכומטרי אחיד; יש לבדוק באתר המוסד.","work":"מה אפשר לעשות אחרי התואר?","workv":["עיצוב זהות מותג ומיתוג","עיצוב חוויית משתמש וממשקים UX/UI","עיצוב תוכן דיגיטלי וחומרי שיווק","עיצוב תנועה ואנימציה עם הכשרה מתאימה"],"challenge":"מה האתגרים?","challengev":"ריבוי פרויקטים, סבבי תיקון ותחרות. תיק עבודות וניסיון מעשי חשובים מאוד; התואר אינו מבטיח עבודה או שכר מסוים.","sources":"מקורות רשמיים","note":"המידע נבדק בדצמבר 2026. יש לאמת דרישות ומלגות לפני הגשת מועמדות.","status":"מידע מאומת","unknown":"צריך לבדוק ישירות: דמי הרשמה, ציוד, מגורים ומלגות לפי זכאות.","return":"חזרה ל-ParallelMe","scholar":"מלגות: לא מוצגים סכומים ותנאי זכאות ללא מקור רשמי לכל מוסד; מומלץ לבדוק במדור המלגות."},"en":{"title":"Visual Communication","sub":"A practical guide to studying in Israel — backed by official sources","about":"What is this field?","aboutv":"Learn to communicate ideas through visual design: branding, websites and apps, illustration, motion and advertising. It is more than drawing; it involves user research, developing concepts and testing design solutions.","study":"What will you study?","studyv":["Design foundations, composition and color","Typography","Branding and advertising","User interfaces and UX/UI","Studio projects and portfolio development"],"day":"What could a day look like?","dayv":"Illustrative example: a studio class, a design critique, refining an app prototype and presenting it to classmates. At work: client discussions, user research, design alternatives and feedback-driven revisions.","schools":"Where can you study?","fees":"What will it cost?","base":"Reference annual base tuition","period":"Years of study","monthly":"Estimated monthly expenses (₪)","months":"Expense months per year","extra":"Estimated annual supplies and fees (₪)","total":"Estimated total degree cost","only":"Illustrative calculation for a full-time, publicly funded programme. Actual tuition depends on the institution, enrollment and additional fees. Living expenses are your assumptions, not official quotes.","admission":"What are the admission requirements?","admissionv":"Requirements vary by institution and may include creative assessment tasks, a portfolio and interviews. Do not assume a universal school grade or psychometric threshold; verify with each institution.","work":"What can you do after graduation?","workv":["Brand identity and visual designer","UX/UI designer for apps and sites","Digital content and marketing designer","Motion designer with suitable skills"],"challenge":"What are the real challenges?","challengev":"Multiple projects, frequent rounds of revision, and competitive hiring. A strong portfolio and practical experience matter. A degree does not guarantee employment or a particular salary.","sources":"Official sources","note":"Information reviewed December 2026. Confirm application terms and scholarships directly before applying.","status":"Verified information","unknown":"Check with institutions: application charges, specialist supplies, accommodation and eligibility-based grants.","return":"Back to ParallelMe","scholar":"Scholarships: no award amount or eligibility is stated without a programme-specific official source; check each institution’s grants section."}};
+function renderVerifiedDesign(){
+  const node=document.getElementById('pmVerifiedDesign');
+  if(!node)return;
+  if(!activeMajor||activeMajor.id!=='design'){node.hidden=true;node.replaceChildren();return;}
+  const tr=PM_VISCOM_TEXT[language]||PM_VISCOM_TEXT.ar;
+  const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${e(label)} ↗</a>`;
+  const schools=[
+    {name:'Shenkar · שנקר',description:'4 years · B.Des',url:'https://www.shenkar.ac.il/design/bachelors/visual_communication/',ad:'https://www.shenkar.ac.il/design/bachelors/visual_communication/admission/'},
+    {name:'Bezalel · בצלאל',description:'4 years',url:'https://www.bezalel.ac.il/academics/bachelor_degree/viscom',ad:'https://www.bezalel.ac.il/academics/bachelor_degree/viscom/program'},
+    {name:'University of Haifa · אוניברסיטת חיפה',description:'4 years',url:'https://admissions.haifa.ac.il/nb-haifa-design/program/2937/',ad:'https://design.haifa.ac.il/visual-communication/'}
+  ];
+  node.hidden=false;
+  node.innerHTML=`<h3>🏛️ ${e(tr.schools)}</h3>
+    <p class="vd-note">${e(tr.note)}</p>
+    <div class="vd-schools">${schools.map(s=>`<div class="vd-school"><strong>${e(s.name)}</strong><p>${s.description}</p>${link(s.url,tr.sources)}<p>${link(s.ad,tr.admission)}</p></div>`).join('')}</div>
+    <h3>💰 ${e(tr.fees)}</h3><p>${e(tr.base)}: <b>12,203 ₪</b> (2026/27 · ${language==='ar'?'مرجع لمؤسسة ممولة، مش فاتورة مؤسسة معيّنة':language==='he'?'המחשה למוסד מתוקצב, לא חיוב למוסד מסוים':'publicly funded reference, not a school invoice'})</p>
+    <div class="vd-fields"><label>${e(tr.period)}<input id="vd-years" type="number" min="1" max="7" value="4"></label><label>${e(tr.monthly)}<input id="vd-monthly" type="number" min="0" max="20000" value="1800"></label><label>${e(tr.months)}<input id="vd-months" type="number" min="0" max="12" value="10"></label><label>${e(tr.extra)}<input id="vd-extra" type="number" min="0" max="20000" value="2500"></label></div>
+    <h3>${e(tr.total)}</h3><div id="vd-result" class="vd-result"></div><p class="vd-note">${e(tr.only)}</p><p class="vd-note">${e(tr.unknown)}</p><p>${e(tr.scholar)}</p>
+    <p>${link('https://www.shenkar.ac.il/student-services/tuition-office/regulations/',tr.sources+' · Shenkar')}</p>
+    <p>${link('https://www.bezalel.ac.il/academic_administration/tuition',tr.fees+' · Bezalel')}</p>`;
+  const calculate=()=>{
+    const v=id=>Number(document.getElementById(id)?.value||0);
+    const y=Math.min(7,Math.max(0,v('vd-years')));
+    const months=Math.min(12,Math.max(0,v('vd-months')));
+    const amount=12203*y+Math.max(0,v('vd-monthly'))*months*y+Math.max(0,v('vd-extra'))*y;
+    document.getElementById('vd-result').textContent=amount.toLocaleString('en-US')+' ₪';
+  };
+  node.querySelectorAll('input').forEach(input=>input.addEventListener('input',calculate));calculate();
 }
 
 function startSimulation(){scene=0;go('simulation')}
