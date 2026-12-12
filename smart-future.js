@@ -55,7 +55,14 @@ function estimate(c){const tokens=detect(reads());let value=0,matches=[];for(con
 const traitLabels={ar:{people:'التعامل مع الناس',helping:'مساعدة الآخرين',numbers:'الأرقام والتحليل',tech:'التكنولوجيا',business:'الإدارة والأعمال',reading:'القراءة والبحث',science:'العلوم',creative:'الإبداع',projects:'المشاريع',finance:'الأمور المالية',logic:'التفكير المنطقي',practical:'التطبيق العملي',detail:'الدقة',stability:'الاستقرار',long:'الدراسة المطوّلة'},he:{people:'עבודה עם אנשים',helping:'עזרה לאחרים',numbers:'נתונים וניתוח',tech:'טכנולוגיה',business:'עסקים וניהול',reading:'קריאה ומחקר',science:'מדעים',creative:'יצירתיות',projects:'פרויקטים',finance:'כספים',logic:'חשיבה לוגית',practical:'עשייה מעשית',detail:'דיוק',stability:'יציבות',long:'לימודים ממושכים'},en:{people:'people',helping:'helping others',numbers:'numbers and analysis',tech:'technology',business:'management',reading:'reading and research',science:'science',creative:'creativity',projects:'projects',finance:'finance',logic:'logic',practical:'hands-on work',detail:'precision',stability:'stability',long:'longer studies'}};
 function reason(c){const matches=estimate(c).reasons.slice(0,3); if(!matches.length)return T('empty');return (lang()==='ar'?'لأن إجاباتك بتشير لاهتمامك بـ ':lang()==='he'?'כי התשובות מרמזות על עניין ב':'Your answers suggest interest in ')+matches.map(x=>traitLabels[lang()][x]).join('، ')+'.';}
 function ranked(){return C.map(estimate).sort((a,b)=>b.score-a.score||a.major.id.localeCompare(b.major.id));}
-function documentFrame(){if(panel)return;panel=document.createElement('div');panel.id='sf-experience';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');document.body.append(panel)}
+function documentFrame() {
+  if (panel) return;
+  panel = document.createElement('section');
+  panel.id = 'sf-experience';
+  panel.setAttribute('aria-label', 'ParallelMe Future Experience');
+  document.querySelector('.card-container').appendChild(panel);
+}
+
 function open(){documentFrame();document.documentElement.classList.add('sf-is-open');panel.hidden=false;page='recommendations';showRecommendations()}
 function close(){if(panel)panel.hidden=true;document.documentElement.classList.remove('sf-is-open');}
 function button(label,callback,cls='sf-btn'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',callback);return b}
