@@ -28,3 +28,106 @@ html.sf-is-open,html.sf-is-open body{overflow:hidden}
 #sf-experience .sf-fit{background:#175344;border-radius:14px;padding:15px;color:#e5f5ed;line-height:1.8}#sf-experience .sf-detail{border:1px solid #7ab79d88;border-radius:14px;margin:12px 0;background:#153f39}#sf-experience .sf-detail summary{cursor:pointer;padding:16px;color:#f6d79d;font-weight:800}#sf-experience .sf-detail-text{white-space:pre-line;padding:4px 16px 18px;color:#e4f2ed;line-height:1.9}#sf-experience .sf-ref-link{display:inline-block;color:#ffe1a0;margin-top:15px;text-decoration:underline}#sf-experience .sf-disclaimer{width:min(760px,100%);margin:18px auto;font-size:13px;color:#d2e1d7;line-height:1.8}
 @media(max-width:650px){#sf-experience .sf-profile{grid-template-columns:1fr}#sf-experience .sf-cards{grid-template-columns:1fr}#sf-experience .sf-doors{grid-template-columns:repeat(2,minmax(0,1fr))}#sf-experience .sf-door{height:260px;border-width:4px}}
 @media(prefers-reduced-motion:reduce){#sf-experience *{animation:none!important;transition:none!important}}
+
+/* PARALLELME — CINEMATIC QUESTION EXPERIENCE */
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, #215d4c 0%, transparent 33%),
+    radial-gradient(circle at 85% 70%, #55452f 0%, transparent 35%),
+    linear-gradient(145deg, #061715, #0b3029 60%, #061819);
+  background-attachment: fixed;
+  color: #ecf9f2;
+}
+
+.topbar,
+.card-container {
+  background: rgba(9, 36, 32, 0.88);
+  border: 1px solid rgba(137, 225, 190, 0.32);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+.hero-banner {
+  background:
+    radial-gradient(circle at center, #206854 0%, transparent 60%),
+    linear-gradient(135deg, #09221f, #164437);
+  border: 1px solid #6ac6a466;
+}
+
+.hero-overlay h2,
+.panel-header h2,
+.brand h1 {
+  color: #f1d597;
+}
+
+.hero-overlay p,
+.panel-header .muted,
+.brand p {
+  color: #d5e9df;
+}
+
+#step-1 .question-box {
+  background: linear-gradient(145deg, #164839, #092521);
+  border: 1px solid #83dec077;
+  border-radius: 24px;
+  box-shadow: 0 0 35px #50ddb51c;
+  padding: clamp(18px, 4vw, 32px);
+}
+
+#step-1 .question-box h3 {
+  color: #fff2cb;
+  font-size: clamp(21px, 3vw, 29px);
+}
+
+#step-1 .question-counter {
+  color: #81efc5;
+}
+
+#step-1 .choice-card {
+  background: rgba(15, 63, 51, 0.9);
+  border: 1px solid #80bfa477;
+  color: #f0fff7;
+  border-radius: 15px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+#step-1 .choice-card:hover {
+  background: #205f4e;
+  border-color: #7df3c6;
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #73eec63b;
+}
+
+#step-1 .choice-card.selected {
+  background: #246b56;
+  border: 2px solid #f1d18a;
+  color: #ffe6aa;
+  box-shadow: 0 0 22px #e9c78145;
+}
+
+#step-1 #question-input {
+  background: #092820;
+  border: 1px solid #8acbb0;
+  color: #ffffff;
+}
+
+#step-1 .progress-track {
+  background: #123d33;
+}
+
+#step-1 .progress-fill {
+  background: linear-gradient(90deg, #5feec0, #eaca85);
+  box-shadow: 0 0 14px #60eac0;
+}
+
+#step-1 .btn.primary {
+  background: linear-gradient(135deg, #eaca85, #edb96b);
+  color: #123b32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #step-1 .choice-card {
+    transition: none;
+  }
+}
