@@ -131,3 +131,48 @@ body {
     transition: none;
   }
 }
+
+/* Keep future stages inside the original website */
+
+html.sf-is-open,
+html.sf-is-open body {
+  overflow: auto;
+}
+
+.sf-is-open #step-1 {
+  display: none;
+}
+
+.sf-is-open .stepper {
+  display: none;
+}
+
+.sf-is-open .card-container {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#sf-experience {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  width: 100%;
+  overflow: visible;
+  border-radius: 24px;
+}
+
+#sf-experience::before {
+  position: absolute;
+  border-radius: inherit;
+}
+
+#sf-experience .sf-shell {
+  width: 100%;
+  margin: 0 auto;
+}
+
+#sf-experience .sf-top-actions .sf-quiet {
+  display: none;
+}
